@@ -1,7 +1,7 @@
 // ==========================================
 // Engineered by IqwanEngine (I.E)
 // File: src/components/hero/ExecutiveHero.tsx
-// Purpose: Executive Hero with Profile Avatar, Bullet Capabilities & Direct Contact
+// Purpose: Executive Hero with Localized Profile Avatar, Bullet Capabilities & Direct Contact
 // ==========================================
 "use client";
 
@@ -20,7 +20,7 @@ import {
   TelemetryBadge,
 } from "@/components/ui";
 import type { Messages } from "@/data/messages";
-import { PROFILE_MEDIA } from "@/data/portfolioEvidence";
+import { getProfileMedia } from "@/data/portfolioEvidence";
 import { buildLocalePath } from "@/lib/i18n";
 import type { SupportedLocale } from "@/types/project";
 
@@ -32,6 +32,7 @@ export interface ExecutiveHeroProps {
 export function ExecutiveHero({ locale, messages }: ExecutiveHeroProps) {
   const [briefModalOpen, setBriefModalOpen] = useState(false);
   const hero = messages.homePage.hero;
+  const profile = getProfileMedia(locale);
 
   const summaryPoints =
     hero.profileSummaryPoints ??
@@ -115,16 +116,16 @@ export function ExecutiveHero({ locale, messages }: ExecutiveHeroProps) {
                   {/* EXECUTIVE AVATAR & IDENTITY */}
                   <div className="flex items-center gap-4 border-b border-[var(--border-hairline)] pb-4">
                     <img
-                      src={encodeURI(PROFILE_MEDIA.avatarUrl)}
-                      alt={PROFILE_MEDIA.name}
+                      src={encodeURI(profile.avatarUrl)}
+                      alt={profile.name}
                       className="h-16 w-16 shrink-0 rounded-md border border-[var(--accent-gold)]/60 bg-zinc-900 object-cover object-top"
                     />
                     <div className="min-w-0">
                       <p className="truncate text-base font-semibold text-[var(--text-primary)]">
-                        {PROFILE_MEDIA.name}
+                        {profile.name}
                       </p>
                       <p className="mt-0.5 font-mono text-xs text-[var(--accent-gold)]">
-                        {PROFILE_MEDIA.role}
+                        {profile.role}
                       </p>
                       <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
                         Selangor, Malaysia • UTC+8

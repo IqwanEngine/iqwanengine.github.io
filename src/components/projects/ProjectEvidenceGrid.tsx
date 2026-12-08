@@ -1,11 +1,11 @@
 // ==========================================
 // Engineered by IqwanEngine (I.E)
 // File: src/components/projects/ProjectEvidenceGrid.tsx
-// Purpose: Visual Proof Showcase Grid with Category Filters & Image Lightbox
+// Purpose: Visual Proof Showcase Grid with Bilingual Support & Image Lightbox
 // ==========================================
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Container,
   Panel,
@@ -13,7 +13,10 @@ import {
   Section,
   TelemetryBadge,
 } from "@/components/ui";
-import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolioEvidence";
+import {
+  getPortfolioProjects,
+  type ProjectItem,
+} from "@/data/portfolioEvidence";
 import type { SupportedLocale } from "@/types/project";
 
 const CATEGORIES = [
@@ -36,11 +39,25 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
   } | null>(null);
 
   const isMalay = locale === "ms";
+  const projects = getPortfolioProjects(locale);
 
   const filteredProjects =
     selectedCategory === "ALL"
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === selectedCategory);
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setLightboxImage(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxImage]);
 
   const handleNextImage = (project: ProjectItem) => {
     setActiveImageIdx((prev) => {
@@ -56,13 +73,25 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
     <Section
       id="evidence"
       spacing="spacious"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)]"
+      className="relative isolate overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)]"
     >
-      <Container>
-        {/* SECTION HEADER */}
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2">
-            <p className="font-mono text-xs tracking-[0.16em] text-[var(--accent-gold)] uppercase">
+      {/* Ambient Telemetry Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
+      >
+        <div className="h-[26rem] w-[52rem] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.09)_0%,transparent_70%)] blur-3xl" />
+      </div>
+
+      <Container className="space-y-10">
+        {/* SECTION HEADER & FILTER BAR */}
+        <div className="flex flex-col gap-6 border-b border-[var(--border-hairline)] pb-7 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[var(--accent-gold)] uppercase">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)]"
+              />
               {isMalay
                 ? "BUKTI SISTEM SEBENAR // PRODUCTION & R&D"
                 : "DEPLOYED SYSTEMS // VISUAL EVIDENCE"}
@@ -75,21 +104,23 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
           </div>
 
           {/* CATEGORY FILTER TABS */}
-          <div className="flex flex-wrap gap-2">
+          <div className="inline-flex flex-wrap items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 shadow-[0_12px_28px_-20px_rgba(0,0,0,0.75)]">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
+              const label = cat === "ALL" && isMalay ? "SEMUA" : cat;
+
               return (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`cursor-pointer rounded border px-3 py-1.5 font-mono text-[11px] tracking-wider transition ${
+                  className={`cursor-pointer rounded-[var(--radius-sm)] border px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.1em] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
                     active
-                      ? "border-[var(--accent-gold)] bg-[var(--accent-gold)]/15 text-[var(--accent-gold)]"
-                      : "border-[var(--border-hairline)] bg-zinc-900/60 text-[var(--text-muted)] hover:border-zinc-600 hover:text-[var(--text-primary)]"
+                      ? "border-[var(--accent-gold)]/70 bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] shadow-[0_0_16px_-6px_rgba(212,175,55,0.45)]"
+                      : "border-transparent bg-transparent text-[var(--text-muted)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-obsidian)]/70 hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  {cat}
+                  {label}
                 </button>
               );
             })}
@@ -105,9 +136,18 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
             const encodedImg = currentImg ? encodeURI(currentImg) : "";
 
             return (
-              <Panel key={project.id} className="flex flex-col overflow-hidden">
+              <Panel
+                key={project.id}
+                className="group relative flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-gold)]/45 hover:shadow-[0_22px_48px_-24px_rgba(0,0,0,0.8)]"
+              >
+                {/* Top Specular Hairline */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/45 to-transparent opacity-65 transition-opacity duration-200 group-hover:opacity-100"
+                />
+
                 {/* SCREENSHOT PREVIEW */}
-                <div className="group relative aspect-video w-full overflow-hidden border-b border-[var(--border-hairline)] bg-zinc-950">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)]">
                   {encodedImg && (
                     <img
                       src={encodedImg}
@@ -118,15 +158,41 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
                           title: project.title,
                         })
                       }
-                      className="h-full w-full cursor-zoom-in object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full cursor-zoom-in object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
                   )}
 
-                  {/* TOP BADGES */}
-                  <div className="pointer-events-none absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                  {/* Subtle Contrast Scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/25"
+                  />
+
+                  {/* TOP BADGE */}
+                  <div className="pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-1.5">
                     <TelemetryBadge variant="gold">
                       {project.status}
                     </TelemetryBadge>
+                  </div>
+
+                  {/* SUBTLE ZOOM INDICATOR ON HOVER */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-white/15 bg-black/65 text-zinc-200 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100"
+                  >
+                    <svg
+                      viewBox="0 0 16 16"
+                      className="h-3.5 w-3.5"
+                      fill="none"
+                    >
+                      <path
+                        d="M10 2.5H13.5V6M6 13.5H2.5V10M13.5 2.5L9.25 6.75M2.5 13.5L6.75 9.25"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </div>
 
                   {/* MULTI-SCREENSHOT SWITCHER */}
@@ -134,36 +200,66 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
                     <button
                       type="button"
                       onClick={() => handleNextImage(project)}
-                      className="absolute right-2.5 bottom-2.5 cursor-pointer rounded border border-zinc-700 bg-black/80 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-sm transition hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+                      className="absolute right-3 bottom-3 z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-zinc-200 backdrop-blur-md transition-all duration-150 hover:border-[var(--accent-gold)]/80 hover:bg-black/90 hover:text-[var(--accent-gold)]"
                     >
-                      IMG {currentIdx + 1}/{project.images.length} ▸
+                      <span>
+                        IMG {currentIdx + 1}/{project.images.length}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[var(--accent-gold)]"
+                      >
+                        ▸
+                      </span>
                     </button>
                   )}
                 </div>
 
                 {/* PROJECT DETAILS */}
-                <PanelBody className="flex flex-1 flex-col justify-between space-y-4">
-                  <div className="space-y-2.5">
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                      {project.category}
-                    </p>
-                    <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                <PanelBody className="flex flex-1 flex-col gap-4 p-5">
+                  {/* Category & Title */}
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+                      />
+                      <p className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                        {project.category}
+                      </p>
+                      <span
+                        aria-hidden="true"
+                        className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
+                      />
+                    </div>
+                    <h3 className="text-base leading-snug font-semibold tracking-tight text-[var(--text-primary)]">
                       {project.title}
                     </h3>
-                    <p className="font-mono text-xs text-[var(--accent-gold)]">
+                  </div>
+
+                  {/* Telemetry Metrics Callout */}
+                  <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3.5 py-2.5">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/75 transition-colors duration-200 group-hover:bg-[var(--accent-gold)]"
+                    />
+                    <p className="pl-1 font-mono text-xs leading-relaxed text-[var(--accent-gold)]">
                       {project.metrics}
-                    </p>
-                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      {project.summary}
                     </p>
                   </div>
 
-                  <div className="space-y-3 border-t border-[var(--border-hairline)] pt-3">
+                  {/* Summary */}
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                    {project.summary}
+                  </p>
+
+                  {/* Tech Stack & Live Action */}
+                  <div className="mt-auto flex flex-col gap-3.5 border-t border-[var(--border-hairline)] pt-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded border border-[var(--border-hairline)] bg-zinc-900/70 px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+                          className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)] transition-colors duration-150 group-hover:border-[var(--border-active)]"
                         >
                           {tech}
                         </span>
@@ -175,9 +271,12 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-gold)] transition hover:underline"
+                        className="inline-flex w-full items-center justify-between rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--bg-obsidian)] px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider text-[var(--accent-gold)] transition-all duration-150 hover:border-[var(--accent-gold)] hover:bg-[var(--accent-gold)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                       >
-                        {isMalay ? "BUKA SISTEM LIVE" : "LAUNCH LIVE SYSTEM"} ↗
+                        <span>
+                          {isMalay ? "BUKA SISTEM LIVE" : "LAUNCH LIVE SYSTEM"}
+                        </span>
+                        <span aria-hidden="true">↗</span>
                       </a>
                     )}
                   </div>
@@ -191,30 +290,48 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
       {/* IMAGE ZOOM LIGHTBOX MODAL */}
       {lightboxImage && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.title}
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] max-w-5xl overflow-hidden rounded-lg border border-[var(--accent-gold)]/50 bg-zinc-950 shadow-2xl"
+            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--accent-gold)]/45 bg-[var(--bg-obsidian)] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)]"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-2.5">
-              <p className="font-mono text-xs text-[var(--accent-gold)]">
-                {lightboxImage.title}
-              </p>
+            {/* Top Specular Hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/60 to-transparent"
+            />
+
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-4 py-3 sm:px-5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-gold)]"
+                />
+                <p className="truncate font-mono text-xs font-semibold tracking-wide text-[var(--text-primary)]">
+                  {lightboxImage.title}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setLightboxImage(null)}
-                className="cursor-pointer font-mono text-xs text-zinc-400 hover:text-white"
+                className="shrink-0 cursor-pointer rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold)]/60 hover:text-[var(--accent-gold)]"
               >
-                [ ESC / CLOSE ✕ ]
+                {isMalay ? "ESC / TUTUP ✕" : "ESC / CLOSE ✕"}
               </button>
             </div>
-            <img
-              src={lightboxImage.src}
-              alt={lightboxImage.title}
-              className="max-h-[80vh] w-auto object-contain"
-            />
+
+            <div className="flex flex-1 items-center justify-center overflow-auto bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:16px_16px] p-3 sm:p-5">
+              <img
+                src={lightboxImage.src}
+                alt={lightboxImage.title}
+                className="max-h-[76vh] w-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] object-contain shadow-2xl"
+              />
+            </div>
           </div>
         </div>
       )}
