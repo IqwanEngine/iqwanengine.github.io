@@ -124,8 +124,22 @@ export function GuardrailSimulator({
         ? "warning"
         : "blocked";
 
+  const verdictAccentLine =
+    badgeVariant === "operational"
+      ? "via-[var(--status-operational)]/55"
+      : badgeVariant === "warning"
+        ? "via-[var(--status-warning)]/60"
+        : "via-red-500/60";
+
+  const verdictHttpColor =
+    badgeVariant === "operational"
+      ? "text-[var(--status-operational)]"
+      : badgeVariant === "warning"
+        ? "text-[var(--status-warning)]"
+        : "text-red-400";
+
   return (
-    <Panel className="border-[var(--border-active)] bg-[var(--bg-surface)]">
+    <Panel className="overflow-hidden border-[var(--border-active)] bg-[var(--bg-surface)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
       <PanelHeader
         title={`${copy.code} — ${copy.title}`}
         meta={
@@ -133,17 +147,39 @@ export function GuardrailSimulator({
         }
       />
 
-      <PanelBody className="space-y-6">
+      <PanelBody className="relative flex flex-col gap-6 overflow-hidden p-5 sm:p-7">
+        {/* Top Specular Hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/45 to-transparent"
+        />
+
         {/* Mandatory Simulation Mode Banner */}
         <div
           role="note"
-          className="rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-dim)] px-3.5 py-2.5 font-mono text-xs text-[var(--accent-gold)]"
+          className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-dim)] px-4 py-3"
         >
-          {simulationBanner}
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]"
+          />
+          <div className="flex items-start gap-2.5 pl-1">
+            <span
+              aria-hidden="true"
+              className="relative mt-1 flex h-2 w-2 shrink-0"
+            >
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-gold)] opacity-55" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-gold)]" />
+            </span>
+            <p className="font-mono text-xs leading-relaxed text-[var(--accent-gold)]">
+              {simulationBanner}
+            </p>
+          </div>
         </div>
 
-        <div className="space-y-1.5">
-          <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+        {/* Module Header */}
+        <div className="max-w-3xl space-y-2">
+          <h3 className="text-lg font-semibold tracking-tight text-[var(--text-primary)] sm:text-xl">
             {copy.title}
           </h3>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -152,16 +188,39 @@ export function GuardrailSimulator({
         </div>
 
         {/* Explicit UX Demo Only / Not-a-WAF Disclaimer */}
-        <div className="rounded-[var(--radius-sm)] border border-[var(--status-warning)]/45 bg-[var(--status-warning-dim)] px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[var(--status-warning)]">
-          {copy.uxDemoDisclaimer}
+        <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--status-warning)]/35 bg-[var(--status-warning-dim)] px-4 py-3">
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--status-warning)]"
+          />
+          <div className="flex items-start gap-2.5 pl-1">
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-warning)]"
+            />
+            <p className="font-mono text-xs leading-relaxed text-[var(--status-warning)]">
+              {copy.uxDemoDisclaimer}
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left Column: Preset Test Cases & Custom Input */}
-          <div className="space-y-5 lg:col-span-6">
-            <div className="space-y-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4">
-              <div className="font-mono text-xs font-semibold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
-                {copy.presetsHeading}
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            {/* Presets Container */}
+            <div className="flex flex-col gap-3.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5">
+              <div className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
+                />
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                  {copy.presetsHeading}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
+                />
               </div>
 
               <div className="grid gap-2.5">
@@ -173,21 +232,46 @@ export function GuardrailSimulator({
                       type="button"
                       onClick={() => handleSelectPreset(preset)}
                       aria-pressed={isSelected}
-                      className={`w-full cursor-pointer rounded-[var(--radius-sm)] border p-3 text-left font-mono text-xs transition-colors ${
+                      className={`group relative w-full cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border p-3.5 text-left font-mono text-xs transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
                         isSelected
-                          ? "border-[var(--accent-gold)] bg-[var(--bg-elevated)]"
-                          : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-active)]"
+                          ? "border-[var(--accent-gold)]/70 bg-[var(--bg-elevated)] shadow-[0_10px_26px_-16px_rgba(212,175,55,0.35)]"
+                          : "border-[var(--border-hairline)] bg-[var(--bg-surface)]/75 hover:border-[var(--border-active)] hover:bg-[var(--bg-surface)]"
                       }`}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-[var(--text-primary)]">
+                      {/* Active Left Indicator Bar */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-y-0 left-0 w-0.5 transition-colors duration-150 ${
+                          isSelected
+                            ? "bg-[var(--accent-gold)]"
+                            : "bg-transparent group-hover:bg-[var(--border-active)]"
+                        }`}
+                      />
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pl-1">
+                        <span className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
+                              isSelected
+                                ? "bg-[var(--accent-gold)]"
+                                : "bg-[var(--border-active)] group-hover:bg-[var(--text-muted)]"
+                            }`}
+                          />
                           {locale === "ms" ? preset.labelMs : preset.labelEn}
                         </span>
-                        <span className="text-[11px] text-[var(--accent-gold)]">
+                        <span
+                          className={`rounded-[var(--radius-sm)] border px-2 py-0.5 text-[10px] tracking-wider ${
+                            isSelected
+                              ? "border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/12 text-[var(--accent-gold)]"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-obsidian)] text-[var(--text-muted)] group-hover:text-[var(--accent-gold)]"
+                          }`}
+                        >
                           {preset.expectedOutputLabel}
                         </span>
                       </div>
-                      <div className="mt-1.5 truncate text-[11px] text-[var(--text-secondary)]">
+
+                      <div className="mt-2.5 truncate rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/90 px-2.5 py-1.5 pl-3 text-[11px] text-[var(--text-secondary)]">
                         <code>{preset.sampleInput}</code>
                       </div>
                     </button>
@@ -199,13 +283,17 @@ export function GuardrailSimulator({
             {/* Custom Input Form */}
             <form
               onSubmit={handleCustomEvaluate}
-              className="space-y-3.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4"
+              className="flex flex-col gap-4 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5"
             >
-              <div>
+              <div className="flex flex-col gap-2">
                 <label
                   htmlFor="guardrail-custom-input"
-                  className="mb-1.5 block font-mono text-xs font-semibold text-[var(--text-secondary)]"
+                  className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-[var(--text-secondary)] uppercase"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)]"
+                  />
                   {copy.customInputLabel}
                 </label>
                 <input
@@ -215,14 +303,14 @@ export function GuardrailSimulator({
                   value={inputText}
                   placeholder={copy.customInputPlaceholder}
                   onChange={(e) => setInputText(e.target.value)}
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--text-primary)]"
+                  className="w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40"
                 />
-                <p className="mt-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                <p className="font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
                   {copy.customInputHelp}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border-hairline)] pt-3.5">
                 <Button type="submit" variant="primary" size="sm">
                   {copy.evaluateButton}
                 </Button>
@@ -247,13 +335,24 @@ export function GuardrailSimulator({
           </div>
 
           {/* Right Column: Verdict Output & Mandatory Production Security Boundaries */}
-          <div className="space-y-5 lg:col-span-6">
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            {/* Live Verdict Telemetry Card */}
             <div
               aria-live="polite"
-              className="space-y-4 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4"
+              className="relative flex flex-col gap-4 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
+              {/* Dynamic Verdict Specular Hairline */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${verdictAccentLine} to-transparent`}
+              />
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rotate-45 bg-[var(--accent-gold)]"
+                  />
                   {copy.outputHeading}
                 </span>
                 <TelemetryBadge variant={badgeVariant}>
@@ -261,82 +360,115 @@ export function GuardrailSimulator({
                 </TelemetryBadge>
               </div>
 
-              <dl className="grid gap-2.5 font-mono text-xs sm:grid-cols-2">
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
-                  <dt className="text-[11px] text-[var(--text-muted)]">
+              <dl className="grid gap-3 font-mono text-xs sm:grid-cols-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3">
+                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
                     {copy.httpStatusLabel}
                   </dt>
-                  <dd className="tabular-nums mt-0.5 font-semibold text-[var(--text-primary)]">
+                  <dd
+                    className={`mt-1 text-sm font-semibold tabular-nums ${verdictHttpColor}`}
+                  >
                     HTTP {result.httpCode}
                   </dd>
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
-                  <dt className="text-[11px] text-[var(--text-muted)]">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3">
+                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
                     {copy.ruleCategoryLabel}
                   </dt>
-                  <dd className="mt-0.5 font-semibold text-[var(--text-primary)]">
+                  <dd className="mt-1 font-semibold text-[var(--text-primary)]">
                     {result.category}
                   </dd>
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
-                  <dt className="text-[11px] text-[var(--text-muted)]">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3">
+                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
                     {copy.matchedRuleLabel}
                   </dt>
-                  <dd className="mt-0.5 text-[var(--accent-gold)]">
+                  <dd className="mt-1 font-medium text-[var(--accent-gold)]">
                     {result.matchedRuleId}
                   </dd>
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
-                  <dt className="text-[11px] text-[var(--text-muted)]">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3">
+                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
                     {copy.windowCounterLabel}
                   </dt>
-                  <dd className="tabular-nums mt-0.5 text-[var(--text-primary)]">
+                  <dd className="mt-1 font-semibold tabular-nums text-[var(--text-primary)]">
                     {result.requestCountInWindow} /{" "}
                     {result.maxRequestsPerWindow} reqs
                   </dd>
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 sm:col-span-2">
-                  <dt className="text-[11px] text-[var(--text-muted)]">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 p-3.5 sm:col-span-2">
+                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
                     {copy.sanitizedPreviewLabel}
                   </dt>
-                  <dd className="mt-1 break-all font-mono text-xs text-[var(--text-primary)]">
+                  <dd className="mt-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3 py-2 font-mono text-xs break-all text-[var(--text-primary)]">
                     <code>{result.sanitizedPreview}</code>
                   </dd>
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 sm:col-span-2">
-                  <dt className="text-[11px] text-[var(--text-muted)]">
-                    {copy.explanationLabel}
-                  </dt>
-                  <dd className="mt-1 leading-relaxed text-[var(--text-secondary)]">
-                    {locale === "ms"
-                      ? result.explanationMs
-                      : result.explanationEn}
-                  </dd>
+                <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 p-3.5 sm:col-span-2">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/70"
+                  />
+                  <div className="pl-1.5">
+                    <dt className="text-[10px] tracking-[0.12em] text-[var(--accent-gold)] uppercase">
+                      {copy.explanationLabel}
+                    </dt>
+                    <dd className="mt-1.5 font-sans text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {locale === "ms"
+                        ? result.explanationMs
+                        : result.explanationEn}
+                    </dd>
+                  </div>
                 </div>
               </dl>
             </div>
 
             {/* Mandatory Production Security Limitations Notice (V4 Section 7.5) */}
-            <div className="space-y-3 rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-obsidian)] p-4">
-              <div className="font-mono text-xs font-semibold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
-                {copy.boundariesHeading}
+            <div className="relative flex flex-col gap-3.5 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-obsidian)] p-4 sm:p-5">
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/75"
+              />
+
+              <div className="flex items-center gap-2.5 pl-1">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
+                />
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                  {copy.boundariesHeading}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
+                />
               </div>
-              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+
+              <p className="pl-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {copy.boundariesLead}
               </p>
-              <ul className="list-inside list-disc space-y-1.5 font-mono text-xs text-[var(--text-primary)]">
+
+              <ul className="space-y-2 pl-1 font-mono text-xs text-[var(--text-primary)]">
                 {copy.boundariesBullets.map((item) => (
-                  <li key={item} className="leading-relaxed">
-                    {item}
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 leading-relaxed"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]/75"
+                    />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <p className="border-t border-[var(--border-hairline)] pt-2.5 font-mono text-[11px] text-[var(--text-muted)]">
+
+              <p className="border-t border-[var(--border-hairline)] pt-3 pl-1 font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
                 {copy.boundariesClosing}
               </p>
             </div>
@@ -344,10 +476,16 @@ export function GuardrailSimulator({
         </div>
       </PanelBody>
 
-      <PanelFooter className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-mono text-xs text-[var(--text-muted)]">
-          {`MODE: ${result.mode} // UX DEMONSTRATION ONLY (NON-WAF)`}
-        </span>
+      <PanelFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/65 px-5 py-3.5 sm:px-7">
+        <div className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+          />
+          <span className="font-mono text-xs text-[var(--text-muted)]">
+            {`MODE: ${result.mode} // UX DEMONSTRATION ONLY (NON-WAF)`}
+          </span>
+        </div>
         <Button
           type="button"
           variant="secondary"
