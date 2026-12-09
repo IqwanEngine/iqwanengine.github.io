@@ -1,3 +1,8 @@
+// ==========================================
+// Engineered by IqwanEngine (I.E)
+// File: src/lib/metadata.ts
+// Purpose: Localized SEO, OpenGraph & Official IqwanEngine Favicon Metadata
+// ==========================================
 import type { Metadata } from "next";
 import { getMessages } from "@/data/messages";
 import {
@@ -15,6 +20,8 @@ const pageSubPaths: Record<PageKey, string> = {
   security: "/security",
   contact: "/contact",
 };
+
+const BRAND_ICON_PATH = encodeURI("/images/IE Blue Original-No BG.webp");
 
 export function createLocalizedMetadata(
   locale: SupportedLocale,
@@ -47,6 +54,11 @@ export function createLocalizedMetadata(
     metadataBase: new URL(resolveCanonicalSiteUrl()),
     title: titles[page],
     description: descriptions[page],
+    icons: {
+      icon: [{ url: BRAND_ICON_PATH, type: "image/webp" }],
+      shortcut: [BRAND_ICON_PATH],
+      apple: [{ url: BRAND_ICON_PATH, type: "image/webp" }],
+    },
     robots: preview
       ? { index: false, follow: false }
       : { index: true, follow: true },
