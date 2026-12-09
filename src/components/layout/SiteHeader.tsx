@@ -24,16 +24,19 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
       }
     };
+
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
 
   const homePath = buildLocalePath(locale);
+
   const navItems = [
     {
       label: messages.nav.systems,
@@ -75,103 +78,87 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-sm)] focus:border focus:border-[var(--accent-gold)] focus:bg-[var(--bg-elevated)] focus:px-3.5 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--text-primary)] focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-[var(--focus-ring)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:border focus:border-[var(--accent-gold)] focus:bg-[var(--bg-elevated)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[var(--text-primary)] focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-[var(--focus-ring)]"
       >
         {messages.accessibility.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/90 shadow-[0_12px_36px_-22px_rgba(0,0,0,0.85)] backdrop-blur-md">
-        {/* Top Specular Hairline */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/45 to-transparent"
-        />
-
+      <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/95 shadow-[0_4px_16px_-12px_rgba(0,0,0,0.65)] backdrop-blur-xl">
         <Container>
-          <div className="flex h-[4.25rem] items-center justify-between gap-4">
-            {/* Brand Lockup */}
+          <div className="flex h-16 items-center justify-between gap-5 lg:h-[4.5rem]">
+            {/* Brand */}
             <Link
               href={homePath}
-              className="group relative flex items-center gap-3 rounded-[var(--radius-sm)] py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+              className="group flex shrink-0 items-center gap-3 rounded-sm py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
             >
               <span
                 aria-hidden="true"
-                className="flex h-7 w-1 shrink-0 rounded-full bg-gradient-to-b from-[var(--accent-gold)] via-[var(--accent-gold)]/60 to-transparent transition-all duration-200 group-hover:from-[var(--accent-gold)] group-hover:to-[var(--accent-gold)]/40"
+                className="h-8 w-[3px] shrink-0 rounded-full bg-[var(--accent-gold)]/80 transition-all duration-200 group-hover:h-9 group-hover:bg-[var(--accent-gold)]"
               />
+
               <span className="flex flex-col">
-                <span className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--accent-gold)] sm:text-sm">
+                <span className="text-sm font-semibold tracking-[0.055em] text-[var(--text-primary)] transition-colors duration-200 group-hover:text-[var(--accent-gold)] sm:text-[15px]">
                   {siteConfig.brandLockup}
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.13em] text-[var(--text-muted)] transition-colors duration-150 group-hover:text-[var(--text-secondary)]">
+
+                <span className="mt-0.5 text-[10px] font-medium tracking-[0.11em] text-[var(--text-muted)]">
                   {siteConfig.brandSubtitle}
                 </span>
               </span>
             </Link>
 
-            {/* Desktop Primary Navigation */}
+            {/* Desktop Navigation */}
             <nav
               aria-label={messages.nav.primaryNavLabel}
-              className="hidden items-center gap-2 lg:flex"
+              className="hidden items-center gap-5 xl:gap-7 lg:flex"
             >
-              <div className="flex items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
-                {navItems.map((item) => {
-                  const isActive =
-                    item.matchPath !== null && pathname === item.matchPath;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className={cn(
-                        "inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 font-mono text-xs tracking-wide transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]",
-                        isActive
-                          ? "border-[var(--accent-gold)]/55 bg-[var(--bg-elevated)] font-semibold text-[var(--accent-gold)] shadow-[0_0_16px_-8px_rgba(212,175,55,0.5)]"
-                          : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-obsidian)]/70 hover:text-[var(--text-primary)]",
-                      )}
-                    >
-                      {isActive ? (
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
-                        />
-                      ) : null}
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </div>
+              {navItems.map((item) => {
+                const isActive =
+                  item.matchPath !== null && pathname === item.matchPath;
 
-              {socialItems.length > 0 ? (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="mx-1 h-4 w-px bg-[var(--border-hairline)]"
-                  />
-                  <div className="flex items-center gap-1">
-                    {socialItems.map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-transparent px-2.5 py-1.5 font-mono text-[11px] tracking-wide text-[var(--text-muted)] transition-all duration-150 hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)]/80 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
-                      >
-                        <span>{item.label}</span>
-                        <span
-                          aria-hidden="true"
-                          className="text-[10px] text-[var(--accent-gold)]/75"
-                        >
-                          ↗
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </>
-              ) : null}
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "relative inline-flex h-16 items-center whitespace-nowrap text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]",
+                      "after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:rounded-full after:transition-transform after:duration-200",
+                      isActive
+                        ? "text-[var(--accent-gold)] after:scale-x-100 after:bg-[var(--accent-gold)]"
+                        : "text-[var(--text-secondary)] after:scale-x-0 after:bg-[var(--accent-gold)] hover:text-[var(--text-primary)] hover:after:scale-x-100",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
 
-            {/* Desktop Right Actions */}
-            <div className="hidden items-center gap-3 lg:flex">
+            {/* Desktop Actions */}
+            <div className="hidden shrink-0 items-center gap-4 lg:flex">
+              {socialItems.length > 0 ? (
+                <div className="flex items-center gap-3 border-r border-[var(--border-hairline)] pr-4">
+                  {socialItems.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className="text-[11px] text-[var(--accent-gold)]/80"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+
               <Button
                 type="button"
                 variant="primary"
@@ -180,10 +167,7 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
               >
                 {messages.nav.executiveBrief}
               </Button>
-              <span
-                aria-hidden="true"
-                className="h-5 w-px bg-[var(--border-hairline)]"
-              />
+
               <LanguageSwitcher
                 locale={locale}
                 messages={messages.languageSwitcher}
@@ -191,11 +175,12 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
             </div>
 
             {/* Mobile Controls */}
-            <div className="flex items-center gap-2.5 lg:hidden">
+            <div className="flex shrink-0 items-center gap-3 lg:hidden">
               <LanguageSwitcher
                 locale={locale}
                 messages={messages.languageSwitcher}
               />
+
               <button
                 type="button"
                 aria-expanded={mobileMenuOpen}
@@ -207,37 +192,37 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
                 }
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 className={cn(
-                  "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]",
+                  "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]",
                   mobileMenuOpen
-                    ? "border-[var(--accent-gold)]/70 bg-[var(--accent-gold)]/15 text-[var(--accent-gold)]"
-                    : "border-[var(--border-active)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]/60 hover:text-[var(--accent-gold)]",
+                    ? "border-[var(--accent-gold)]/60 bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]"
+                    : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]/50 hover:text-[var(--accent-gold)]",
                 )}
               >
                 {mobileMenuOpen ? (
                   <svg
                     aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    className="h-[18px] w-[18px]"
                     fill="none"
                   >
                     <path
-                      d="M4 4L12 12M12 4L4 12"
+                      d="M5 5L15 15M15 5L5 15"
                       stroke="currentColor"
-                      strokeWidth="1.5"
+                      strokeWidth="1.6"
                       strokeLinecap="round"
                     />
                   </svg>
                 ) : (
                   <svg
                     aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    className="h-[18px] w-[18px]"
                     fill="none"
                   >
                     <path
-                      d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5"
+                      d="M3 5.5H17M3 10H17M3 14.5H17"
                       stroke="currentColor"
-                      strokeWidth="1.5"
+                      strokeWidth="1.6"
                       strokeLinecap="round"
                     />
                   </svg>
@@ -247,25 +232,23 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
           </div>
         </Container>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Navigation */}
         {mobileMenuOpen ? (
           <div
             id="mobile-navigation-drawer"
-            className="relative border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md lg:hidden"
+            className="border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)] shadow-[0_16px_28px_-16px_rgba(0,0,0,0.7)] lg:hidden"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/35 to-transparent"
-            />
             <Container>
               <nav
                 aria-label={messages.nav.mobileNavLabel}
-                className="flex flex-col gap-2 py-4"
+                className="flex flex-col py-3"
               >
-                <div className="flex flex-col gap-1">
+                {/* Navigation Links */}
+                <div className="flex flex-col">
                   {navItems.map((item) => {
                     const isActive =
                       item.matchPath !== null && pathname === item.matchPath;
+
                     return (
                       <Link
                         key={item.href}
@@ -273,48 +256,44 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          "relative flex items-center justify-between overflow-hidden rounded-[var(--radius-sm)] border px-3.5 py-2.5 font-mono text-xs tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]",
+                          "flex min-h-12 items-center justify-between border-b border-[var(--border-hairline)]/70 px-3 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--focus-ring)]",
                           isActive
-                            ? "border-[var(--accent-gold)]/45 bg-[var(--bg-elevated)] font-semibold text-[var(--accent-gold)]"
-                            : "border-transparent bg-[var(--bg-obsidian)]/40 text-[var(--text-secondary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]",
+                            ? "text-[var(--accent-gold)]"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]/60 hover:text-[var(--text-primary)]",
                         )}
                       >
+                        <span className="flex items-center gap-3">
+                          {isActive ? (
+                            <span
+                              aria-hidden="true"
+                              className="h-4 w-[2px] rounded-full bg-[var(--accent-gold)]"
+                            />
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              className="h-4 w-[2px] rounded-full bg-transparent"
+                            />
+                          )}
+
+                          {item.label}
+                        </span>
+
                         {isActive ? (
                           <span
                             aria-hidden="true"
-                            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]"
-                          />
+                            className="text-xs text-[var(--accent-gold)]"
+                          >
+                            ✓
+                          </span>
                         ) : null}
-                        <span className="flex items-center gap-2.5 pl-0.5">
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              "h-1.5 w-1.5 rounded-full",
-                              isActive
-                                ? "bg-[var(--accent-gold)]"
-                                : "bg-[var(--border-active)]",
-                            )}
-                          />
-                          <span>{item.label}</span>
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "text-[10px]",
-                            isActive
-                              ? "text-[var(--accent-gold)]"
-                              : "text-[var(--text-muted)]",
-                          )}
-                        >
-                          ▸
-                        </span>
                       </Link>
                     );
                   })}
                 </div>
 
+                {/* Social Links */}
                 {socialItems.length > 0 ? (
-                  <div className="grid grid-cols-2 gap-2 border-t border-[var(--border-hairline)] pt-3">
+                  <div className="flex gap-5 border-b border-[var(--border-hairline)] py-4 px-3">
                     {socialItems.map((item) => (
                       <a
                         key={item.href}
@@ -322,12 +301,13 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3 py-2 font-mono text-xs tracking-wide text-[var(--text-muted)] transition-colors hover:border-[var(--accent-gold)]/45 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
                       >
-                        <span>{item.label}</span>
+                        {item.label}
+
                         <span
                           aria-hidden="true"
-                          className="text-[10px] text-[var(--accent-gold)]/80"
+                          className="text-[11px] text-[var(--accent-gold)]"
                         >
                           ↗
                         </span>
@@ -336,7 +316,8 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
                   </div>
                 ) : null}
 
-                <div className="border-t border-[var(--border-hairline)] pt-3">
+                {/* Mobile CTA */}
+                <div className="pt-4 pb-2">
                   <Button
                     type="button"
                     variant="primary"
