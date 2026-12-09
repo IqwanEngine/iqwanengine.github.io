@@ -3,7 +3,7 @@ import type { Messages } from "./types";
 export const msMessages: Messages = {
   meta: {
     siteName: "HAIRUL IQWAN // I.E",
-    homeTitle: "HAIRUL IQWAN // I.E — Seni Bina Sistem & Automasi",
+    homeTitle: "Hairul Iqwan | Systems Architect & AI Automation",
     homeDescription:
       "Saya mereka bentuk dan membangunkan sistem praktikal merangkumi automasi aliran kerja, teknologi kuantitatif, infrastruktur web dan AI gunaan.",
     projectsTitle: "Kajian Kes Kejuruteraan | HAIRUL IQWAN // I.E",

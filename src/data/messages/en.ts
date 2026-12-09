@@ -3,7 +3,7 @@ import type { Messages } from "./types";
 export const enMessages: Messages = {
   meta: {
     siteName: "HAIRUL IQWAN // I.E",
-    homeTitle: "HAIRUL IQWAN // I.E — Systems Architecture & Automation",
+    homeTitle: "Hairul Iqwan | Systems Architect & AI Automation",
     homeDescription:
       "I design and build practical systems across workflow automation, quantitative technology, web infrastructure and applied AI.",
     projectsTitle: "Engineering Case Studies | HAIRUL IQWAN // I.E",
