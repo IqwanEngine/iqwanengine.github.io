@@ -6,11 +6,14 @@
   <title>Hairul Iqwan // I.E — Redirecting</title>
   <meta name="description" content="Redirecting to the official Hairul Iqwan // I.E portfolio.">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="refresh" content="3; url=https://hairuliqwan-portfolio.vercel.app/">
+  <!-- Fallback only for users with JS disabled; never races the JS countdown -->
+  <meta http-equiv="refresh" content="5; url=https://hairuliqwan-portfolio.vercel.app/">
   <link rel="canonical" href="https://hairuliqwan-portfolio.vercel.app/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Non-blocking font load: system fonts render first -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
   <style>
     :root {
       --obsidian:    #09090B;
@@ -236,7 +239,7 @@
       border-radius: inherit;
       box-shadow: 0 0 8px rgba(212,175,55,0.6);
       overflow: hidden;
-      animation: progress-fill 3s linear forwards;
+      transition: width 0.1s linear;
     }
     .progress__bar::after {
       content: "";
@@ -246,10 +249,6 @@
       left: -40%;
       background: linear-gradient(90deg, transparent, rgba(255,240,184,0.9), transparent);
       animation: bar-shimmer 1.2s ease-in-out infinite;
-    }
-    @keyframes progress-fill {
-      from { width: 0%; }
-      to   { width: 100%; }
     }
     @keyframes bar-shimmer {
       to { left: 140%; }
@@ -312,8 +311,8 @@
         animation: none !important;
         transition: none !important;
       }
-      .progress__bar { width: 100%; }
       .aurora { display: none; }
+      .progress__bar::after { display: none; }
     }
 
     /* ---------- MOBILE : ringankan aurora ---------- */
@@ -336,12 +335,14 @@
     <p class="message">Welcome — redirecting to the official portfolio.</p>
     <div
       class="progress"
+      id="progress"
       role="progressbar"
       aria-label="Redirect progress"
       aria-valuemin="0"
       aria-valuemax="100"
+      aria-valuenow="0"
     >
-      <div class="progress__bar"></div>
+      <div class="progress__bar" id="bar"></div>
     </div>
     <p class="status" id="status">AUTO REDIRECT IN <span class="count" id="count">3</span> SECONDS</p>
     <p class="fallback">
@@ -349,24 +350,58 @@
     </p>
   </main>
 
+  <noscript><style>.progress__bar { width: 100%; }</style></noscript>
+
   <script>
     (function () {
-      var countEl  = document.getElementById("count");
-      var statusEl = document.getElementById("status");
-      var left = 3;
+      var TARGET_URL  = "https://hairuliqwan-portfolio.vercel.app/";
+      var COUNTDOWN_MS = 3000; // 3 -> 2 -> 1 -> 0
+      var TOTAL_MS     = 3500; // 3s countdown + 0.5s "opening" beat
 
-      var timer = setInterval(function () {
-        left -= 1;
-        if (left > 0) {
-          countEl.textContent = left;
+      var countEl    = document.getElementById("count");
+      var statusEl   = document.getElementById("status");
+      var barEl      = document.getElementById("bar");
+      var progressEl = document.getElementById("progress");
+
+      var start = Date.now();
+      var opening = false;
+      var redirected = false;
+      var tick = null;
+
+      function redirect() {
+        if (redirected) return;
+        redirected = true;
+        if (tick !== null) clearInterval(tick);
+        window.location.replace(TARGET_URL);
+      }
+
+      function update() {
+        var elapsed = Date.now() - start;
+        var pct = Math.min(100, (elapsed / TOTAL_MS) * 100);
+
+        if (barEl) barEl.style.width = pct + "%";
+        if (progressEl) progressEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+
+        if (elapsed < COUNTDOWN_MS) {
+          var secs = Math.ceil((COUNTDOWN_MS - elapsed) / 1000);
+          if (countEl) countEl.textContent = String(secs);
           return;
         }
-        clearInterval(timer);
-        statusEl.textContent = "OPENING PORTFOLIO…";
-        window.setTimeout(function () {
-          window.location.replace("https://hairuliqwan-portfolio.vercel.app/");
-        }, 200);
-      }, 1000);
+
+        if (!opening) {
+          opening = true;
+          if (countEl) countEl.textContent = "0";
+          if (statusEl) statusEl.textContent = "OPENING PORTFOLIO…";
+        }
+
+        if (elapsed >= TOTAL_MS) redirect();
+      }
+
+      tick = setInterval(update, 50);
+      update();
+
+      // Safety net: the redirect must never be blocked by a stalled timer.
+      window.setTimeout(redirect, TOTAL_MS + 250);
     })();
   </script>
 </body>
