@@ -126,8 +126,7 @@ export function auditEnvironmentSecurity(
 }
 
 /**
- * Reference SQL & access-control requirements for external Supabase provisioning
- * (Portfolio v4 Section 4.7, 8.1, 8.5 & 9.5).
+ * Reference SQL & access-control requirements for external Supabase provisioning.
  * IMPORTANT: Having this specification in the repository does NOT activate RLS automatically;
  * the owner must apply and test these policies in the target Supabase project before launch.
  */

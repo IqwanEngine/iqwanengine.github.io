@@ -13,7 +13,7 @@ import {
 } from '@/components/ui';
 
 /**
- * Safe client error boundary (Portfolio v4 Step 8).
+ * Safe client error boundary.
  * Never renders stack traces, internal module paths, or sensitive error payloads in the browser.
  */
 export default function LocaleErrorBoundary({

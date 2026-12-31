@@ -1,5 +1,5 @@
 /**
- * Server-only runtime boundary guard (Portfolio v4 Section 8.1.A & 9.2).
+ * Server-only runtime boundary guard.
  * Prevents accidental execution of server-side adapters, cryptographic helpers,
  * or secret-handling modules inside a browser runtime.
  */

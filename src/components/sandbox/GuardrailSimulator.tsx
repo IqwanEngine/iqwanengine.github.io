@@ -428,7 +428,7 @@ export function GuardrailSimulator({
               </dl>
             </div>
 
-            {/* Mandatory Production Security Limitations Notice (V4 Section 7.5) */}
+            {/* Production Security Limitations Notice */}
             <div className="relative flex flex-col gap-3.5 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-obsidian)] p-4 sm:p-5">
               <span
                 aria-hidden="true"

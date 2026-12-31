@@ -8,7 +8,6 @@ import {
 
 /**
  * Next.js 16 Proxy (`src/proxy.ts`) — Nonce-based Content Security Policy & Security Headers
- * (Portfolio v4 Section 8.2).
  *
  * Architectural Note on Rendering & Caching:
  * Generating a fresh, unpredictable cryptographic nonce per HTML request requires

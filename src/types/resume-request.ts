@@ -63,7 +63,7 @@ export interface ResumeOutboxRecord {
 }
 
 /**
- * Durable data model for Executive Brief requests (Portfolio v4 Section 9.5).
+ * Durable data model for Executive Brief requests.
  * Plaintext OTP/verification tokens are NEVER stored here — only `verification_hash`.
  */
 export interface ResumeRequestRecord {

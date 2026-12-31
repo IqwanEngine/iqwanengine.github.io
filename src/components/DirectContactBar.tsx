@@ -5,7 +5,7 @@
 // ==========================================
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { CONTACT_CHANNELS } from "@/data/portfolioEvidence";
 
 interface DirectContactBarProps {

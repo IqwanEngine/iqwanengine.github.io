@@ -17,7 +17,7 @@ export interface CspBuildOptions {
 const STRICT_ORIGIN_PATTERN = /^https:\/\/[a-z0-9.-]+(?::\d{1,5})?$/i;
 
 /**
- * Validates third-party CSP origins strictly (Portfolio v4 Section 8.2).
+ * Validates third-party CSP origins strictly.
  * Rejects wildcard `*`, bare scheme sources (`https:`, `http:`), paths, or malformed origins.
  */
 export function sanitizeCspOrigins(origins?: string[]): string[] {
@@ -133,7 +133,7 @@ export function buildContentSecurityPolicy(options: CspBuildOptions): string {
 }
 
 /**
- * Standard response security headers (Portfolio v4 Section 8.2).
+ * Standard response security headers.
  * Note: HSTS intentionally uses `max-age=31536000` without `includeSubDomains` or `preload`
  * until the domain owner confirms HTTPS readiness across all subdomains.
  */

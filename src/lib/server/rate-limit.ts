@@ -62,7 +62,7 @@ export function isRateLimitRedisConfigured(): boolean {
 }
 
 /**
- * Privacy minimization (Portfolio v4 Section 4.7 & Section 8.5):
+ * Privacy minimization:
  * Hashes any raw IP / header value into a non-reversible truncated identifier
  * so raw IP addresses are never retained in memory or logs.
  */

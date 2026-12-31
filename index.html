@@ -3,14 +3,371 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hairul Iqwan // Redirecting...</title>
-  <meta http-equiv="refresh" content="0; url=https://hairuliqwan-portfolio.vercel.app/">
+  <title>Hairul Iqwan // I.E — Redirecting</title>
+  <meta name="description" content="Redirecting to the official Hairul Iqwan // I.E portfolio.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="3; url=https://hairuliqwan-portfolio.vercel.app/">
   <link rel="canonical" href="https://hairuliqwan-portfolio.vercel.app/">
-  <script>
-    window.location.replace("https://hairuliqwan-portfolio.vercel.app/");
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian:    #09090B;
+      --surface:     #111114;
+      --hairline:    #27272A;
+      --text-primary:   #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted:     #71717A;
+      --accent:    #D4AF37;
+      --accent-hi: #F5DE8B;
+      --accent-lo: #8A6A14;
+      --font-sans: Inter, system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ---------- BACKGROUND : grid subtle ---------- */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---------- BACKGROUND : aurora blobs ---------- */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .aurora span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+    .aurora .a1 {
+      width: 45vmax; height: 45vmax;
+      top: -15vmax; left: -10vmax;
+      background: radial-gradient(circle, rgba(212,175,55,0.30), transparent 65%);
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .aurora .a2 {
+      width: 40vmax; height: 40vmax;
+      bottom: -15vmax; right: -10vmax;
+      background: radial-gradient(circle, rgba(120,90,200,0.18), transparent 65%);
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+    .aurora .a3 {
+      width: 30vmax; height: 30vmax;
+      top: 40%; left: 55%;
+      background: radial-gradient(circle, rgba(212,175,55,0.16), transparent 65%);
+      animation: drift3 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+    @keyframes drift2 { to { transform: translate(-7vmax, -5vmax) scale(1.10); } }
+    @keyframes drift3 { to { transform: translate(-10vmax, -8vmax) scale(1.20); } }
+
+    /* ---------- BACKGROUND : vignette ---------- */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ---------- PANEL ---------- */
+    .panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 28px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      animation:
+        panel-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+        panel-glow 4s ease-in-out 0.7s infinite;
+    }
+
+    /* corner accents emas */
+    .panel::before,
+    .panel::after {
+      content: "";
+      position: absolute;
+      width: 14px; height: 14px;
+      border-color: var(--accent);
+      border-style: solid;
+      border-width: 0;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .panel::before {
+      top: -1px; left: -1px;
+      border-top-width: 1px;
+      border-left-width: 1px;
+      border-top-left-radius: 10px;
+    }
+    .panel::after {
+      bottom: -1px; right: -1px;
+      border-bottom-width: 1px;
+      border-right-width: 1px;
+      border-bottom-right-radius: 10px;
+    }
+
+    @keyframes panel-in {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    }
+    @keyframes panel-glow {
+      0%, 100% {
+        box-shadow:
+          0 20px 60px -20px rgba(0,0,0,0.7),
+          0 0 0 0 rgba(212,175,55,0);
+      }
+      50% {
+        box-shadow:
+          0 20px 60px -20px rgba(0,0,0,0.7),
+          0 0 40px -10px rgba(212,175,55,0.18);
+      }
+    }
+
+    /* ---------- EYEBROW + pulsing dot ---------- */
+    .eyebrow {
+      margin: 0 0 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fade-up 0.6s ease 0.15s backwards;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* ---------- BRAND + gold glow pulse ---------- */
+    .brand {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      color: var(--text-primary);
+      animation:
+        fade-up 0.6s ease 0.25s backwards,
+        brand-glow 4s ease-in-out 1s infinite;
+    }
+    @keyframes brand-glow {
+      0%, 100% { text-shadow: 0 0 0 transparent; }
+      50%       { text-shadow: 0 0 22px rgba(212,175,55,0.45); }
+    }
+
+    /* ---------- MESSAGE ---------- */
+    .message {
+      margin: 12px 0 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      animation: fade-up 0.6s ease 0.35s backwards;
+    }
+
+    /* ---------- PROGRESS ---------- */
+    .progress {
+      margin-top: 24px;
+      height: 3px;
+      width: 100%;
+      background: var(--hairline);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      animation: fade-up 0.6s ease 0.45s backwards;
+    }
+    .progress__bar {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-lo), var(--accent), var(--accent-hi));
+      border-radius: inherit;
+      box-shadow: 0 0 8px rgba(212,175,55,0.6);
+      overflow: hidden;
+      animation: progress-fill 3s linear forwards;
+    }
+    .progress__bar::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 40%;
+      left: -40%;
+      background: linear-gradient(90deg, transparent, rgba(255,240,184,0.9), transparent);
+      animation: bar-shimmer 1.2s ease-in-out infinite;
+    }
+    @keyframes progress-fill {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+    @keyframes bar-shimmer {
+      to { left: 140%; }
+    }
+
+    /* ---------- STATUS ---------- */
+    .status {
+      margin: 10px 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: fade-up 0.6s ease 0.55s backwards;
+    }
+    .status .count {
+      color: var(--accent-hi);
+      font-weight: 500;
+    }
+
+    /* ---------- FALLBACK ---------- */
+    .fallback {
+      margin: 22px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--text-secondary);
+      animation: fade-up 0.6s ease 0.65s backwards;
+    }
+    .fallback a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .fallback a::after {
+      content: " →";
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .fallback a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent-hi);
+    }
+    .fallback a:hover::after { transform: translateX(3px); }
+    .fallback a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ---------- ENTRANCE ---------- */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(8px); }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .progress__bar { width: 100%; }
+      .aurora { display: none; }
+    }
+
+    /* ---------- MOBILE : ringankan aurora ---------- */
+    @media (max-width: 600px) {
+      .aurora span { filter: blur(60px); opacity: 0.45; }
+      .aurora .a3 { display: none; }
+    }
+  </style>
 </head>
-<body style="background:#09090B; color:#FAFAFA; font-family:sans-serif; text-align:center; padding-top:20vh;">
-  <p>Mengalihkan ke portfolio rasmi... <a href="https://hairuliqwan-portfolio.vercel.app/" style="color:#D4AF37;">Klik di sini</a> jika tidak dialihkan secara automatik.</p>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="a1"></span>
+    <span class="a2"></span>
+    <span class="a3"></span>
+  </div>
+
+  <main class="panel" aria-labelledby="brand">
+    <p class="eyebrow">REDIRECT // OFFICIAL PORTFOLIO</p>
+    <h1 class="brand" id="brand">HAIRUL IQWAN // I.E</h1>
+    <p class="message">Welcome — redirecting to the official portfolio.</p>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Redirect progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="progress__bar"></div>
+    </div>
+    <p class="status" id="status">AUTO REDIRECT IN <span class="count" id="count">3</span> SECONDS</p>
+    <p class="fallback">
+      Not redirected? <a href="https://hairuliqwan-portfolio.vercel.app/">Continue manually</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var countEl  = document.getElementById("count");
+      var statusEl = document.getElementById("status");
+      var left = 3;
+
+      var timer = setInterval(function () {
+        left -= 1;
+        if (left > 0) {
+          countEl.textContent = left;
+          return;
+        }
+        clearInterval(timer);
+        statusEl.textContent = "OPENING PORTFOLIO…";
+        window.setTimeout(function () {
+          window.location.replace("https://hairuliqwan-portfolio.vercel.app/");
+        }, 200);
+      }, 1000);
+    })();
+  </script>
 </body>
 </html>

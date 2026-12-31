@@ -28,8 +28,8 @@ export const MAX_COOKIE_LIFETIME_SECONDS = 30 * 24 * 60 * 60; // 30 days max
 const COOKIE_NAME_PATTERN = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 
 /**
- * Enforces secure cookie attributes (Portfolio v4 Step 8).
- * Note: Portfolio V4 sets zero tracking, analytics, or session cookies by default.
+ * Enforces secure cookie attributes.
+ * The site sets zero tracking, analytics, or session cookies by default.
  * Any operational cookie set by a server route MUST pass through this builder.
  */
 export function buildSecureCookieOptions(

@@ -4,20 +4,17 @@ export interface SiteConfig {
   buildVersion: string;
   siteUrl: string;
   /**
-   * TODO(owner-verification): Populate with verified LinkedIn profile URL
-   * once confirmed by Hairul Iqwan. Null omits the link rather than rendering
-   * a placeholder or `#` dead link.
+   * Optional verified LinkedIn profile URL. Null omits the link rather than
+   * rendering a placeholder or `#` dead link.
    */
   linkedinUrl: string | null;
   /**
-   * TODO(owner-verification): Populate with verified GitHub profile URL
-   * once confirmed by Hairul Iqwan. Null omits the link rather than rendering
-   * a placeholder or `#` dead link.
+   * Optional verified GitHub profile URL. Null omits the link rather than
+   * rendering a placeholder or `#` dead link.
    */
   githubUrl: string | null;
   /**
-   * TODO(owner-verification): Populate with verified professional email
-   * address once confirmed by Hairul Iqwan.
+   * Optional verified professional email address. Null omits the link.
    */
   contactEmail: string | null;
 }

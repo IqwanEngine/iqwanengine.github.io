@@ -60,7 +60,7 @@ export type RetentionAction =
 
 /**
  * Evaluates whether a stored Executive Brief request record has exceeded its
- * permitted retention window (Portfolio v4 Section 4.7 & Section 8.5):
+ * permitted retention window:
  * - `SENT`: purged 30 days after `sent_at` (or `updated_at` fallback).
  * - `EXPIRED`: purged 7 days after `verification_expires_at` so unverified PII is minimized.
  * - Any stale unresolved record: hard-capped at `maxOperationalRetentionDays` (90 days).

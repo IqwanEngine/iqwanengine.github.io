@@ -43,7 +43,7 @@ const capturedLogs: SecurityLogEntry[] = [];
 
 /**
  * Scrubs PII, raw IP addresses, bearer tokens, emails, and potential 6-digit OTPs
- * from free-form log strings (Portfolio v4 Section 8.5 & Section 9.5).
+ * from free-form log strings.
  */
 export function scrubSensitiveString(input: string): string {
   return input
