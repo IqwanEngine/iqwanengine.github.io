@@ -46,61 +46,34 @@ export interface Messages {
   executiveBriefModal: {
     title: string;
     description: string;
+    detailsStepBadge: string;
     fullNameLabel: string;
     fullNamePlaceholder: string;
     emailLabel: string;
     emailPlaceholder: string;
-    honeypotLabel: string;
     submitButton: string;
-    submittingButton: string;
     closeLabel: string;
     privacyNotice: string;
-    identityBoundaryNote: string;
     validation: {
       nameRequired: string;
       nameTooShort: string;
       emailRequired: string;
       emailInvalid: string;
-      codeRequired: string;
-      codeInvalid: string;
-    };
-    verificationStep: {
-      stepBadge: string;
-      codeLabel: string;
-      codePlaceholder: string;
-      verifyButton: string;
-      verifyingButton: string;
-      resendButton: string;
-      resendingButton: string;
-      backToEditButton: string;
-      mockPreviewLabel: string;
-      mockPreviewDisclaimer: string;
-      useCodeButton: string;
-    };
-    confirmedStep: {
-      stepBadge: string;
-      heading: string;
-      slaNotice: string;
-      requestIdLabel: string;
-      deliveryStatusLabel: string;
-      refreshStatusButton: string;
-      newRequestButton: string;
-      deliveryModeLive: string;
-      deliveryModeMock: string;
-      statusValues: Record<
-        | "PENDING_VERIFICATION"
-        | "VERIFIED"
-        | "QUEUED"
-        | "SENT"
-        | "FAILED_RETRYABLE"
-        | "MANUAL_FOLLOW_UP"
-        | "EXPIRED",
-        string
-      >;
     };
     states: {
-      previewNotice: string;
-      success: string;
+      handoffNotice: string;
+    };
+    whatsappStep: {
+      stepBadge: string;
+      heading: string;
+      body: string;
+      question: string;
+      detailsHeading: string;
+      nameLabel: string;
+      emailLabel: string;
+      agreeButton: string;
+      declineButton: string;
+      prefilledMessage: string;
     };
   };
   footer: {

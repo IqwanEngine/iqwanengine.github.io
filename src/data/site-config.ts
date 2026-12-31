@@ -17,6 +17,12 @@ export interface SiteConfig {
    * Optional verified professional email address. Null omits the link.
    */
   contactEmail: string | null;
+  /**
+   * Verified WhatsApp number. Mirrors CONTACT_CHANNELS.whatsappNumber in
+   * src/data/portfolioEvidence.ts and is kept inline so the Next.js config
+   * runtime does not need to load the portfolio dataset.
+   */
+  whatsappNumber: string;
 }
 
 function readOptionalPublicUrl(value: string | undefined): string | null {
@@ -76,4 +82,9 @@ export const siteConfig: SiteConfig = {
   linkedinUrl: readOptionalPublicUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   githubUrl: readOptionalPublicUrl(process.env.NEXT_PUBLIC_GITHUB_URL),
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
+  whatsappNumber: "60172135172",
 };
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}

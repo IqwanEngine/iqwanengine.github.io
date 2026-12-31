@@ -21,7 +21,10 @@ function collectKeyPaths(value: unknown, prefix = ""): string[] {
   return [prefix];
 }
 
-function collectLeafStrings(value: unknown, prefix = ""): Array<[string, string]> {
+function collectLeafStrings(
+  value: unknown,
+  prefix = "",
+): Array<[string, string]> {
   if (typeof value === "string") {
     return [[prefix, value]];
   }
@@ -65,11 +68,29 @@ describe("EN / BM message parity", () => {
       "BUILD: v4.0",
       "BINAAN: v4.0",
     ];
-    const leafValues = [...collectLeafStrings(en), ...collectLeafStrings(ms)].map(
-      ([, value]) => value,
-    );
+    const leafValues = [
+      ...collectLeafStrings(en),
+      ...collectLeafStrings(ms),
+    ].map(([, value]) => value);
     for (const token of forbiddenTokens) {
       expect(leafValues.some((value) => value.includes(token))).toBe(false);
+    }
+  });
+
+  it("contains no public mock OTP or unconfigured-provider copy", () => {
+    const forbiddenTokens = [
+      "SAFE MOCK MODE",
+      "GENERATED OTP",
+      "not configured",
+    ];
+    const leafValues = [
+      ...collectLeafStrings(en),
+      ...collectLeafStrings(ms),
+    ].map(([, value]) => value.toLowerCase());
+    for (const token of forbiddenTokens) {
+      expect(
+        leafValues.some((value) => value.includes(token.toLowerCase())),
+      ).toBe(false);
     }
   });
 

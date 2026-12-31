@@ -47,68 +47,38 @@ export const msMessages: Messages = {
   executiveBriefModal: {
     title: "Dapatkan Profil Eksekutif",
     description:
-      "Masukkan nama dan alamat emel anda. Sahkan emel untuk menerima PDF. Profil Eksekutif akan dihantar ke alamat emel yang disahkan dalam tempoh 24 jam.",
+      "Masukkan nama dan alamat emel anda untuk memohon Profil Eksekutif. Anda akan mengesahkan penyerahan terus melalui WhatsApp pada langkah seterusnya.",
+    detailsStepBadge: "LANGKAH 01 // MAKLUMAT ANDA",
     fullNameLabel: "Nama penuh",
     fullNamePlaceholder: "Nama penuh anda",
     emailLabel: "Alamat emel",
     emailPlaceholder: "nama@syarikat.com",
-    honeypotLabel: "Laman web syarikat (biarkan kosong)",
     submitButton: "TERUSKAN",
-    submittingButton: "MENGHANTAR KOD...",
     closeLabel: "Tutup dialog",
     privacyNotice:
-      "Privasi & Penyimpanan: Hanya nama, emel, status pengesahan, status penghantaran dan cap masa direkodkan untuk penghantaran dokumen. Alamat emel anda tidak dimasukkan ke dalam senarai pemasaran. Rekod dijadualkan untuk dipadam atau dianonimkan selepas 30 hari penghantaran.",
-    identityBoundaryNote:
-      "Nota Pengesahan: Pengesahan emel sekali guna mengesahkan akses peti masuk untuk tujuan penghantaran; ia bukan pengesahan identiti undang-undang bagi nama yang dimasukkan.",
+      "Privasi & Penyimpanan: Nama dan emel anda hanya digunakan untuk menyediakan permintaan Profil Eksekutif dan dikongsi dengan IqwanEngine melalui WhatsApp apabila anda memilih untuk meneruskan. Maklumat anda tidak pernah dimasukkan ke dalam senarai pemasaran.",
     validation: {
       nameRequired: "Sila masukkan nama penuh anda.",
       nameTooShort: "Nama penuh mesti sekurang-kurangnya 2 aksara.",
       emailRequired: "Sila masukkan alamat emel anda.",
       emailInvalid: "Sila masukkan alamat emel yang sah.",
-      codeRequired: "Sila masukkan kod pengesahan 6 digit.",
-      codeInvalid: "Kod pengesahan mestilah 6 digit.",
-    },
-    verificationStep: {
-      stepBadge: "LANGKAH 02 // PENGESAHAN EMEL",
-      codeLabel: "Kod pengesahan sekali guna",
-      codePlaceholder: "Kod 6 digit (cth. 482910)",
-      verifyButton: "SAHKAN & GILIRKAN PENGHANTARAN",
-      verifyingButton: "MENGESAHKAN...",
-      resendButton: "HANTAR SEMULA KOD",
-      resendingButton: "MENGHANTAR SEMULA...",
-      backToEditButton: "TUKAR EMEL",
-      mockPreviewLabel: "MOD MOCK SELAMAT // KOD OTP DIJANA:",
-      mockPreviewDisclaimer:
-        "Kredensial penyedia emel luaran belum dikonfigurasikan dalam persekitaran ini. Gunakan kod pengesahan sekali guna di atas untuk menguji aliran penuh pengesahan dan penghantaran PDF peribadi.",
-      useCodeButton: "GUNA KOD",
-    },
-    confirmedStep: {
-      stepBadge: "LANGKAH 03 // PENGHANTARAN DIREKODKAN",
-      heading:
-        "Emel Disahkan — Penghantaran Profil Eksekutif Dalam Baris Gilir",
-      slaNotice:
-        "Profil Eksekutif akan dihantar ke alamat emel yang disahkan dalam tempoh 24 jam.",
-      requestIdLabel: "ID Permintaan",
-      deliveryStatusLabel: "Status Penghantaran",
-      refreshStatusButton: "SEMAK STATUS",
-      newRequestButton: "PERMINTAAN BAHARU",
-      deliveryModeLive: "PENYEDIA LANGSUNG",
-      deliveryModeMock: "PENYESUAI MOCK",
-      statusValues: {
-        PENDING_VERIFICATION: "Menunggu Pengesahan",
-        VERIFIED: "Disahkan",
-        QUEUED: "Dalam Baris Gilir",
-        SENT: "Dihantar",
-        FAILED_RETRYABLE: "Cubaan Semula Gagal",
-        MANUAL_FOLLOW_UP: "Tindakan Susulan Manual",
-        EXPIRED: "Tamat Tempoh",
-      },
     },
     states: {
-      previewNotice:
-        "Aliran penghantaran terkawal: memerlukan pengesahan emel sekali guna sebelum penghantaran PDF peribadi (sasaran penghantaran dalam tempoh 24 jam).",
-      success:
-        "Permintaan diterima. Sila semak emel untuk mengesahkan alamat anda. Selepas pengesahan, Profil Eksekutif akan dihantar dalam tempoh 24 jam.",
+      handoffNotice:
+        "Langkah seterusnya: sahkan maklumat anda sebelum meneruskan ke WhatsApp untuk penghantaran terus Profil Eksekutif.",
+    },
+    whatsappStep: {
+      stepBadge: "LANGKAH 02 // PENYERAHAN WHATSAPP",
+      heading: "Permintaan Terus Melalui WhatsApp",
+      body: "Penghantaran emel automatik buat masa ini tidak diaktifkan di IqwanEngine. Untuk menerima Ringkasan Eksekutif dengan lebih pantas, anda boleh terus ke WhatsApp bersama maklumat yang telah diisi di bawah.",
+      question: "Adakah anda bersetuju untuk meneruskan ke WhatsApp?",
+      detailsHeading: "Maklumat anda",
+      nameLabel: "Nama",
+      emailLabel: "Emel",
+      agreeButton: "Setuju & Teruskan ke WhatsApp",
+      declineButton: "Tidak, Kembali ke Laman Utama",
+      prefilledMessage:
+        "Hai Iqwan, saya ingin memohon Profil Eksekutif.\n\nNama: {name}\nEmel: {email}\n\nSaya bersetuju untuk meneruskan melalui WhatsApp.",
     },
   },
   footer: {
@@ -129,7 +99,8 @@ export const msMessages: Messages = {
     // ==========================================
     hero: {
       eyebrow: "AUTOMASI SISTEM, ALGO TRADING & AI // MALAYSIA",
-      headline: "Automasi Dagangan, Portal MIB & Sistem AI Yang Beroperasi 24/7.",
+      headline:
+        "Automasi Dagangan, Portal MIB & Sistem AI Yang Beroperasi 24/7.",
       supportingCopy:
         "Saya membina automasi Python, portal sedia-broker dan pipeline dagangan algoritmik yang menghapuskan kerja manual serta memastikan operasi berjalan tanpa henti.",
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",

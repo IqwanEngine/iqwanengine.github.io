@@ -47,67 +47,38 @@ export const enMessages: Messages = {
   executiveBriefModal: {
     title: "Request the Executive Brief",
     description:
-      "Enter your name and email address. Verify your email to receive the PDF. Your Executive Brief will be sent to your verified email address within 24 hours.",
+      "Enter your name and email address to request the Executive Brief. You will confirm the direct WhatsApp handoff in the next step.",
+    detailsStepBadge: "STEP 01 // YOUR DETAILS",
     fullNameLabel: "Full name",
     fullNamePlaceholder: "Your full name",
     emailLabel: "Email address",
     emailPlaceholder: "name@company.com",
-    honeypotLabel: "Company website (leave blank)",
     submitButton: "CONTINUE",
-    submittingButton: "SENDING CODE...",
     closeLabel: "Close dialog",
     privacyNotice:
-      "Privacy & Retention: Only your name, email, verification state, delivery state and timestamps are recorded for document delivery. Your email is never added to a marketing list. Records are scheduled for deletion or anonymization 30 days after delivery.",
-    identityBoundaryNote:
-      "Verification Note: One-time email verification confirms inbox access for delivery; it does not assert legal identity verification of the supplied name.",
+      "Privacy & Retention: Your name and email are used only to prepare your Executive Brief request and are shared with IqwanEngine through WhatsApp when you choose to continue. Your details are never added to a marketing list.",
     validation: {
       nameRequired: "Please enter your full name.",
       nameTooShort: "Full name must be at least 2 characters.",
       emailRequired: "Please enter your email address.",
       emailInvalid: "Please enter a valid email address.",
-      codeRequired: "Please enter the 6-digit verification code.",
-      codeInvalid: "Verification code must be 6 digits.",
-    },
-    verificationStep: {
-      stepBadge: "STEP 02 // EMAIL VERIFICATION",
-      codeLabel: "One-time verification code",
-      codePlaceholder: "6-digit code (e.g. 482910)",
-      verifyButton: "VERIFY & QUEUE DELIVERY",
-      verifyingButton: "VERIFYING...",
-      resendButton: "RESEND CODE",
-      resendingButton: "RESENDING...",
-      backToEditButton: "CHANGE EMAIL",
-      mockPreviewLabel: "SAFE MOCK MODE // GENERATED OTP:",
-      mockPreviewDisclaimer:
-        "External email provider credentials are not configured in this environment. Use the single-use verification code above to test the full verification and private PDF delivery workflow.",
-      useCodeButton: "USE CODE",
-    },
-    confirmedStep: {
-      stepBadge: "STEP 03 // DELIVERY TRACKED",
-      heading: "Email Verified — Executive Brief Delivery Queued",
-      slaNotice:
-        "Your Executive Brief will be sent to your verified email address within 24 hours.",
-      requestIdLabel: "Request ID",
-      deliveryStatusLabel: "Delivery Status",
-      refreshStatusButton: "CHECK STATUS",
-      newRequestButton: "NEW REQUEST",
-      deliveryModeLive: "LIVE PROVIDER",
-      deliveryModeMock: "MOCK ADAPTER",
-      statusValues: {
-        PENDING_VERIFICATION: "Pending Verification",
-        VERIFIED: "Verified",
-        QUEUED: "Queued",
-        SENT: "Sent",
-        FAILED_RETRYABLE: "Retry Failed",
-        MANUAL_FOLLOW_UP: "Manual Follow-up",
-        EXPIRED: "Expired",
-      },
     },
     states: {
-      previewNotice:
-        "Protected delivery workflow: requires one-time email verification before private PDF dispatch (target delivery within 24 hours).",
-      success:
-        "Request received. Please check your email to verify the address. Once verified, your Executive Brief will be sent within 24 hours.",
+      handoffNotice:
+        "Next step: confirm your details before continuing to WhatsApp for direct delivery of the Executive Brief.",
+    },
+    whatsappStep: {
+      stepBadge: "STEP 02 // WHATSAPP HANDOFF",
+      heading: "Direct Request via WhatsApp",
+      body: "Automated email delivery is currently turned off on IqwanEngine. To receive the Executive Brief faster, you can continue directly to WhatsApp with your details below.",
+      question: "Do you agree to continue to WhatsApp?",
+      detailsHeading: "Your details",
+      nameLabel: "Name",
+      emailLabel: "Email",
+      agreeButton: "Agree & Continue to WhatsApp",
+      declineButton: "No, Return Home",
+      prefilledMessage:
+        "Hi Iqwan, I would like to request the Executive Brief.\n\nName: {name}\nEmail: {email}\n\nI agree to continue via WhatsApp.",
     },
   },
   footer: {
@@ -128,7 +99,8 @@ export const enMessages: Messages = {
     // ==========================================
     hero: {
       eyebrow: "FULL-STACK AUTOMATION, ALGO TRADING & APPLIED AI // MALAYSIA",
-      headline: "Trading Automation, MIB Portals & AI Systems Built to Run 24/7.",
+      headline:
+        "Trading Automation, MIB Portals & AI Systems Built to Run 24/7.",
       supportingCopy:
         "I engineer Python automation, broker-ready portals and algorithmic trading pipelines that remove manual work and keep operations moving around the clock.",
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",
@@ -369,8 +341,7 @@ export const enMessages: Messages = {
       title: "Let’s Build Something That Runs 24/7",
       description:
         "Have a system to build, a workflow to automate or a trading operation to streamline? Reach out directly or request the Executive Brief.",
-      pendingNote:
-        "All channels below are verified and active.",
+      pendingNote: "All channels below are verified and active.",
       requestBriefCta: "Download Executive Brief",
       backHomeCta: "Return to English Home",
       channelsHeading: "Direct Channels",
