@@ -5,8 +5,8 @@ export type SectionSpacing = 'compact' | 'default' | 'spacious';
 
 const spacingClasses: Record<SectionSpacing, string> = {
   compact: 'py-8 sm:py-12',
-  default: 'py-12 sm:py-16 lg:py-20',
-  spacious: 'py-16 sm:py-20 lg:py-24',
+  default: 'py-10 sm:py-16',
+  spacious: 'py-10 sm:py-16 lg:py-20',
 };
 
 export interface SectionProps extends HTMLAttributes<HTMLElement> {

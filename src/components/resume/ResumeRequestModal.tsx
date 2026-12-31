@@ -443,7 +443,9 @@ export function ResumeRequestModal({
             <TelemetryBadge
               variant={deliveryMode === 'configured' ? 'operational' : 'gold'}
             >
-              {deliveryMode === 'configured' ? 'LIVE PROVIDER' : 'MOCK ADAPTER'}
+              {deliveryMode === 'configured'
+                ? messages.confirmedStep.deliveryModeLive
+                : messages.confirmedStep.deliveryModeMock}
             </TelemetryBadge>
           </div>
 
@@ -476,7 +478,7 @@ export function ResumeRequestModal({
                 {messages.confirmedStep.deliveryStatusLabel}
               </span>
               <span className="mt-0.5 block font-semibold text-[var(--accent-gold)]">
-                {deliveryStatus}
+                {messages.confirmedStep.statusValues[deliveryStatus]}
               </span>
             </div>
           </div>

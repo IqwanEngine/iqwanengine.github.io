@@ -34,6 +34,15 @@ export interface SecurityPostureContent {
   badge: string;
   boundaryNoticeTitle: string;
   boundaryNoticeBody: string;
+  hero: {
+    flowLabel: string;
+    flowLayers: Array<{ id: string; label: string; caption: string }>;
+    pillarsHeading: string;
+    engineersLabel: string;
+    pillarsIntro: string;
+    specsAccordionTitle: string;
+    specsAccordionDescription: string;
+  };
   pillars: SecurityPillarItem[];
   cspSection: {
     eyebrow: string;
@@ -90,60 +99,92 @@ export interface SecurityPostureContent {
 
 const enSecurityPosture: SecurityPostureContent = {
   eyebrow: '07 // SECURITY, PRIVACY & TRUST ARCHITECTURE',
-  title: 'Engineering Controls, Trust Boundaries & Verification Status',
+  title: 'Security Built In, Not Bolted On',
   description:
-    'Designed with explicit trust boundaries, zero-secret frontend isolation, per-request nonce Content Security Policy, server-side schema validation and transparent distinction between tested repository controls and pending cloud provisioning.',
+    'MIBs, trading clients and enterprise teams trust systems that treat their data with care. Here is exactly how inputs, secrets and records are protected at every layer — with clear boundaries and no “100% unhackable” promises.',
   badge: 'CONTROLS DOCUMENTED',
-  boundaryNoticeTitle: 'ARCHITECTURAL BOUNDARY // NO FALSE WAF OR LIVE-CLOUD CLAIMS',
+  boundaryNoticeTitle: 'PLAIN-TRUTH BOUNDARY // WHAT IS AND ISN’T PROTECTED',
   boundaryNoticeBody:
-    'Client-side input checks and the Sandbox Guardrail Demonstrator are educational UX simulations — they are not a Web Application Firewall (WAF). Actual enforcement occurs in server-side Route Handlers, CSP response headers and external database/edge policies once provisioned and verified.',
+    'Client-side checks are convenience, not a firewall. Real enforcement happens on the server — in API routes, security headers and database policies. This page separates what is verified in this build from what still needs live cloud provisioning.',
+  hero: {
+    flowLabel: '4-LAYER DEFENSE FLOW',
+    flowLayers: [
+      {
+        id: 'browser-csp',
+        label: 'Browser CSP',
+        caption: 'Only approved, nonced scripts run in the browser.',
+      },
+      {
+        id: 'input-validation',
+        label: 'Input Validation',
+        caption: 'Every request is checked against a strict server-side schema.',
+      },
+      {
+        id: 'server-isolation',
+        label: 'Server Isolation',
+        caption: 'Secrets and privileged logic stay on the server only.',
+      },
+      {
+        id: 'database-rls',
+        label: 'Database RLS',
+        caption: 'Row-level policies limit each role to its own data.',
+      },
+    ],
+    pillarsHeading: 'Why MIBs, Clients & Enterprise Teams Can Trust These Systems',
+    engineersLabel: 'FOR ENGINEERS',
+    pillarsIntro:
+      'Security is a set of habits, not a badge. These four layers close off the most common web attack paths — injection, credential theft, abuse and data leaks.',
+    specsAccordionTitle: 'Technical Security Headers & CSP Specs — For Engineers',
+    specsAccordionDescription:
+      'Raw response headers, nonce CSP architecture, database RLS requirements and the verification matrix. Collapsed by default for non-technical readers.',
+  },
   pillars: [
     {
       id: 'zero-secret-frontend',
       code: 'SEC-01',
-      title: 'Zero-Secret Frontend Boundary',
+      title: 'Secrets Never Reach the Browser',
       summary:
-        'Privileged API keys, Supabase service-role credentials, webhook signing secrets and HMAC keys are restricted strictly to server-only modules.',
+        'API keys, database credentials and signing secrets stay on the server. If a visitor inspects a page, there is nothing valuable to steal.',
       details: [
-        'Runtime browser-execution guards block accidental client imports of src/lib/server/* modules.',
-        'Environment security auditing flags any secret-bearing variable mistakenly prefixed with NEXT_PUBLIC_*.',
-        'Private Executive Brief PDF artifacts are never stored in public/ or exposed as static URLs.',
+        'Privileged credentials live in server-only modules and never ship in client bundles.',
+        'Automatic checks flag any secret accidentally exposed as a public variable.',
+        'Private documents are never stored in publicly reachable folders or static URLs.',
       ],
     },
     {
       id: 'trust-boundaries',
       code: 'SEC-02',
-      title: 'Explicit Trust & Runtime Isolation',
+      title: 'Clear Separation of Trust Zones',
       summary:
-        'Public UI, deterministic client simulations, serverless API routes and external storage adapters operate across separated trust zones.',
+        'The public interface, interactive demos, server APIs and data storage are kept apart — so a bug in one layer cannot quietly expose another.',
       details: [
-        'Interactive sandbox modules run purely on synthetic in-memory datasets with zero production network access.',
-        'Browser inspection, DevTools, keyboard shortcuts and text selection remain unrestricted for transparent engineering review.',
-        'State-changing API endpoints enforce JSON Content-Type and Same-Origin / Sec-Fetch-Site checks.',
+        'Interactive sandbox demos use synthetic in-memory data and never touch production systems.',
+        'State-changing API endpoints reject cross-site and non-JSON requests.',
+        'Browser inspection and engineering review stay unrestricted for transparency.',
       ],
     },
     {
       id: 'validation-and-abuse',
       code: 'SEC-03',
-      title: 'Server-Side Schema Validation & Rate Limiting',
+      title: 'Strict Validation & Abuse Limits',
       summary:
-        'Every Executive Brief request, OTP verification and webhook event is validated against strict server-side allowlists and rate quotas.',
+        'Every form, verification code and webhook is checked on the server against strict allowlists and rate limits — the way it should be.',
       details: [
-        'Unexpected object keys, prototype-pollution properties and payloads exceeding 4,096 bytes are rejected.',
-        'Single-use 6-digit OTPs are stored exclusively as HMAC-SHA256 hashes, expire after 15 minutes and lock after 5 failed attempts.',
-        'Sliding-window rate limits protect request, verification, status and webhook endpoints using bounded memory buckets.',
+        'Unexpected fields, prototype-pollution properties and oversized payloads are rejected.',
+        'One-time codes are stored as irreversible hashes, expire in 15 minutes and lock after 5 wrong tries.',
+        'Rate limits slow brute-force and spam attempts across request, verification and status endpoints.',
       ],
     },
     {
       id: 'privacy-and-logging',
       code: 'SEC-04',
-      title: 'Privacy Minimization & Retention Controls',
+      title: 'Privacy by Default',
       summary:
-        'Minimum operational fields are collected for document delivery, with automated PII scrubbing in logs and defined retention windows.',
+        'Only the minimum data needed to deliver a document is collected, logs are scrubbed of personal details and retention has a firm end date.',
       details: [
-        'Raw client IP addresses are never stored; client headers are hashed with a daily rotating salt into truncated identifiers (anon_<16-hex>).',
-        'Structured security logs automatically scrub emails, IP literals, bearer tokens and 6-digit codes, and withhold stack traces from responses.',
-        'Zero tracking cookies or third-party analytics scripts are active by default.',
+        'Raw IP addresses are never stored; client identifiers are hashed with a daily rotating salt.',
+        'Security logs automatically remove emails, IPs, tokens and codes, and never leak stack traces.',
+        'No tracking cookies or third-party analytics run by default.',
       ],
     },
   ],
@@ -198,9 +239,8 @@ const enSecurityPosture: SecurityPostureContent = {
       },
       {
         header: 'Permissions-Policy',
-        value:
-          'camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=()',
-        purpose: 'Disables unused browser hardware, sensor and ad-topic APIs.',
+        value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+        purpose: 'Disables unused browser hardware and sensor APIs.',
       },
       {
         header: 'X-Frame-Options',
@@ -212,7 +252,7 @@ const enSecurityPosture: SecurityPostureContent = {
   },
   privacySection: {
     eyebrow: 'DATA MINIMIZATION & RETENTION',
-    title: 'Privacy Governance & 30-Day Lifecycle Rules',
+    title: 'Your Data, Minimized & Time-Boxed',
     badge: 'ZERO TRACKING COOKIES',
     items: [
       {
@@ -239,7 +279,7 @@ const enSecurityPosture: SecurityPostureContent = {
   },
   supabaseRlsSection: {
     eyebrow: 'DATABASE & STORAGE ACCESS GOVERNANCE',
-    title: 'Supabase Access & Row Level Security (RLS) Pre-Launch Requirements',
+    title: 'Database Access Rules (Before Launch)',
     badge: 'PENDING LIVE PROVISIONING',
     honestyBanner:
       'Transparency Notice: Supabase credentials are not provisioned in this repository environment (Safe Mock Mode is active). Row Level Security policies are NOT claimed active until applied to the live Supabase project and verified by integration tests.',
@@ -252,10 +292,10 @@ const enSecurityPosture: SecurityPostureContent = {
     ],
   },
   verificationMatrix: {
-    eyebrow: 'EVIDENCE GOVERNANCE // STEP 8',
-    title: 'Implemented Controls vs. Pending Owner Provisioning',
+    eyebrow: 'EVIDENCE GOVERNANCE // VERIFICATION',
+    title: 'What Is Verified vs. What Needs Live Provisioning',
     description:
-      'Separates security controls verified against the built Next.js 16 application from external cloud controls requiring owner credentials.',
+      'Separates security controls verified against the built Next.js 16 application from external cloud controls that require owner credentials.',
     columnLayer: 'Domain',
     columnControl: 'Security Control',
     columnStatus: 'Current Status',
@@ -327,60 +367,92 @@ const enSecurityPosture: SecurityPostureContent = {
 
 const msSecurityPosture: SecurityPostureContent = {
   eyebrow: '07 // SENI BINA KESELAMATAN, PRIVASI & KEPERCAYAAN',
-  title: 'Kawalan Kejuruteraan, Sempadan Kepercayaan & Status Pengesahan',
+  title: 'Keselamatan Terbina Dalam, Bukan Ditampal Kemudian',
   description:
-    'Direka bentuk dengan sempadan kepercayaan yang jelas, pengasingan frontend tanpa rahsia, Content Security Policy berasaskan nonce setiap permintaan, pengesahan skema pelayan serta pemisahan telus antara kawalan repositori yang diuji dengan penyediaan awan yang masih menunggu konfigurasi.',
+    'MIB, klien dagangan dan pasukan perusahaan mempercayai sistem yang menjaga data mereka dengan teliti. Inilah cara input, rahsia dan rekod dilindungi pada setiap lapisan — dengan sempadan yang jelas dan tanpa janji “100% tidak boleh digodam”.',
   badge: 'KAWALAN DIDOKUMENTASIKAN',
-  boundaryNoticeTitle: 'SEMPADAN SENI BINA // TIADA DAKWAAN WAF ATAU AWAN PALSU',
+  boundaryNoticeTitle: 'SEMPADAN JUJUR // APA YANG DILINDUNGI & TIDAK',
   boundaryNoticeBody:
-    'Semakan input di bahagian pelayar dan Demonstrator Guardrail Sandbox hanyalah simulasi UX pendidikan — ia bukan Web Application Firewall (WAF). Penguatkuasaan sebenar berlaku dalam Route Handlers pelayan, pengepala respons CSP serta polisi pangkalan data/edge luaran selepas dikonfigurasikan dan diuji.',
+    'Semakan di pihak pelayar hanyalah kemudahan, bukan firewall. Penguatkuasaan sebenar berlaku di pelayan — dalam laluan API, pengepala keselamatan dan polisi pangkalan data. Halaman ini memisahkan apa yang disahkan dalam binaan ini daripada apa yang masih memerlukan penyediaan awan langsung.',
+  hero: {
+    flowLabel: 'ALIRAN PERTAHANAN 4 LAPISAN',
+    flowLayers: [
+      {
+        id: 'browser-csp',
+        label: 'CSP Pelayar',
+        caption: 'Hanya skrip ber-nonce yang diluluskan berjalan di pelayar.',
+      },
+      {
+        id: 'input-validation',
+        label: 'Pengesahan Input',
+        caption: 'Setiap permintaan disemak dengan skema pelayan yang ketat.',
+      },
+      {
+        id: 'server-isolation',
+        label: 'Pengasingan Pelayan',
+        caption: 'Rahsia dan logik berkeistimewaan kekal di pelayan sahaja.',
+      },
+      {
+        id: 'database-rls',
+        label: 'RLS Pangkalan Data',
+        caption: 'Polisi baris mengehadkan setiap peranan kepada data sendiri.',
+      },
+    ],
+    pillarsHeading: 'Mengapa MIB, Klien & Pasukan Perusahaan Boleh Mempercayai Sistem Ini',
+    engineersLabel: 'UNTUK JURUTERA',
+    pillarsIntro:
+      'Keselamatan ialah set tabiat, bukan lencana. Empat lapisan ini menutup laluan serangan web paling biasa — suntikan, kecurian kredensial, penyalahgunaan dan kebocoran data.',
+    specsAccordionTitle: 'Spesifikasi Header Keselamatan & CSP Teknikal — Untuk Jurutera',
+    specsAccordionDescription:
+      'Pengepala respons mentah, seni bina CSP ber-nonce, keperluan RLS pangkalan data dan matriks pengesahan. Dilipat secara lalai untuk pembaca bukan teknikal.',
+  },
   pillars: [
     {
       id: 'zero-secret-frontend',
       code: 'SEC-01',
-      title: 'Sempadan Frontend Tanpa Rahsia',
+      title: 'Rahsia Tidak Pernah Sampai ke Pelayar',
       summary:
-        'Kunci API berkeistimewaan, kredensial service-role Supabase, rahsia tandatangan webhook dan kunci HMAC dihadkan sepenuhnya kepada modul khusus pelayan.',
+        'Kunci API, kredensial pangkalan data dan rahsia tandatangan kekal di pelayan. Jika pelawat memeriksa halaman, tiada apa yang berharga untuk dicuri.',
       details: [
-        'Pengawal masa larian menyekat pengimportan tidak sengaja modul src/lib/server/* ke dalam kod pelayar.',
-        'Audit keselamatan persekitaran mengesan sebarang pemboleh ubah rahsia yang tersilap menggunakan awalan NEXT_PUBLIC_*.',
-        'Dokumen PDF Profil Eksekutif peribadi tidak pernah disimpan di dalam public/ atau didedahkan sebagai URL statik.',
+        'Kredensial berkeistimewaan berada dalam modul pelayan sahaja dan tidak dihantar dalam bungkusan klien.',
+        'Semakan automatik menandakan sebarang rahsia yang tersilap didedahkan sebagai pemboleh ubah awam.',
+        'Dokumen peribadi tidak pernah disimpan dalam folder awam atau URL statik.',
       ],
     },
     {
       id: 'trust-boundaries',
       code: 'SEC-02',
-      title: 'Pengasingan Sempadan Kepercayaan & Masa Larian',
+      title: 'Pengasingan Zon Kepercayaan Yang Jelas',
       summary:
-        'Antaramuka awam, simulasi pelayar deterministik, laluan API tanpa pelayan dan penyesuai storan luaran beroperasi dalam zon kepercayaan yang berasingan.',
+        'Antaramuka awam, demo interaktif, API pelayan dan storan data dipisahkan — pepijat dalam satu lapisan tidak boleh mendedahkan lapisan lain secara senyap.',
       details: [
-        'Modul sandbox interaktif menggunakan set data sintetik dalam memori sepenuhnya tanpa sebarang sambungan rangkaian produksi.',
-        'Pemeriksaan pelayar, DevTools, pintasan papan kekunci dan pemilihan teks kekal dibenarkan untuk semakan kejuruteraan yang telus.',
-        'Titik akhir API yang mengubah status menguatkuasakan semakan Content-Type JSON serta pengesahan Same-Origin / Sec-Fetch-Site.',
+        'Demo sandbox interaktif menggunakan data sintetik dalam memori dan tidak pernah menyentuh sistem produksi.',
+        'Titik akhir API yang mengubah status menolak permintaan rentas-asal dan bukan JSON.',
+        'Pemeriksaan pelayar dan semakan kejuruteraan kekal terbuka untuk ketelusan.',
       ],
     },
     {
       id: 'validation-and-abuse',
       code: 'SEC-03',
-      title: 'Pengesahan Skema Pelayan & Had Kadar Permintaan',
+      title: 'Pengesahan Ketat & Had Penyalahgunaan',
       summary:
-        'Setiap permintaan Profil Eksekutif, pengesahan OTP dan acara webhook disahkan mengikut senarai putih skema pelayan dan kuota kadar yang ketat.',
+        'Setiap borang, kod pengesahan dan webhook disemak di pelayan dengan senarai putih dan had kadar yang ketat — seperti sepatutnya.',
       details: [
-        'Medan objek yang tidak dijangka, kunci pencemaran prototaip dan muatan melebihi 4,096 bait ditolak.',
-        'Kod OTP 6 digit sekali guna disimpan hanya sebagai cincangan HMAC-SHA256, luput selepas 15 minit dan dikunci selepas 5 percubaan gagal.',
-        'Had kadar tetingkap gelongsor melindungi titik akhir permintaan, pengesahan, status dan webhook dengan memori yang dihadkan.',
+        'Medan tidak dijangka, sifat pencemaran prototaip dan muatan terlalu besar ditolak.',
+        'Kod sekali guna disimpan sebagai cincangan tidak boleh balik, luput dalam 15 minit dan dikunci selepas 5 cubaan salah.',
+        'Had kadar memperlahankan cubaan brute-force dan spam merentas titik akhir permintaan, pengesahan dan status.',
       ],
     },
     {
       id: 'privacy-and-logging',
       code: 'SEC-04',
-      title: 'Peminimumam Privasi & Kawalan Penyimpanan Data',
+      title: 'Privasi Secara Lalai',
       summary:
-        'Hanya medan operasi minimum dikumpulkan untuk penghantaran dokumen, dilengkapi penapisan PII automatik dalam log dan tempoh penyimpanan yang jelas.',
+        'Hanya data minimum diperlukan untuk penghantaran dokumen dikumpul, log dibersihkan daripada butiran peribadi dan penyimpanan mempunyai tarikh tamat yang jelas.',
       details: [
-        'Alamat IP mentah pelawat tidak disimpan; pengepala klien dicincang dengan garam harian kepada pengecam pendek (anon_<16-hex>).',
-        'Log keselamatan berstruktur menapis alamat emel, IP, token pembawa dan kod 6 digit secara automatik serta menyembunyikan jejak tindanan.',
-        'Tiada kuki penjejakan atau skrip analitik pihak ketiga diaktifkan secara lalai.',
+        'Alamat IP mentah tidak disimpan; pengecam klien dicincang dengan garam harian yang berputar.',
+        'Log keselamatan menapis emel, IP, token dan kod secara automatik serta tidak mendedahkan jejak tindanan.',
+        'Tiada kuki penjejakan atau analitik pihak ketiga berjalan secara lalai.',
       ],
     },
   ],
@@ -435,9 +507,9 @@ const msSecurityPosture: SecurityPostureContent = {
       },
       {
         header: 'Permissions-Policy',
-        value:
-          'camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=()',
-        purpose: 'Mematikan API perkakasan, sensor dan topik pengiklanan pelayar yang tidak diperlukan.',
+        value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+        purpose:
+          'Mematikan API perkakasan dan sensor pelayar yang tidak diperlukan.',
       },
       {
         header: 'X-Frame-Options',
@@ -449,7 +521,7 @@ const msSecurityPosture: SecurityPostureContent = {
   },
   privacySection: {
     eyebrow: 'PEMINIMUMAN & PENYIMPANAN DATA',
-    title: 'Tadbir Urus Privasi & Peraturan Kitar Hayat 30 Hari',
+    title: 'Data Anda, Diminimumkan & Terhad Masa',
     badge: 'TIADA KUKI PENJEJAKAN',
     items: [
       {
@@ -476,7 +548,7 @@ const msSecurityPosture: SecurityPostureContent = {
   },
   supabaseRlsSection: {
     eyebrow: 'TADBIR URUS AKSES PANGKALAN DATA & STORAN',
-    title: 'Keperluan Pra-Pelancaran Akses Supabase & Row Level Security (RLS)',
+    title: 'Peraturan Akses Pangkalan Data (Sebelum Pelancaran)',
     badge: 'MENUNGGU PENYEDIAAN AWAN',
     honestyBanner:
       'Notis Ketelusan: Kredensial Supabase belum dikonfigurasikan dalam persekitaran repositori ini (Mod Mock Selamat sedang aktif). Polisi Row Level Security TIDAK didakwa aktif sehingga diterapkan pada projek Supabase sebenar dan disahkan melalui ujian integrasi.',
@@ -489,8 +561,8 @@ const msSecurityPosture: SecurityPostureContent = {
     ],
   },
   verificationMatrix: {
-    eyebrow: 'TADBIR URUS BUKTI // LANGKAH 8',
-    title: 'Kawalan Dilaksanakan lwn. Penyediaan Pemilik yang Menunggu',
+    eyebrow: 'TADBIR URUS BUKTI // PENGESAHAN',
+    title: 'Apa Yang Disahkan lwn. Apa Yang Perlu Penyediaan Langsung',
     description:
       'Memisahkan kawalan keselamatan yang telah disahkan pada binaan aplikasi Next.js 16 daripada kawalan awan luaran yang memerlukan kredensial pemilik.',
     columnLayer: 'Domain',

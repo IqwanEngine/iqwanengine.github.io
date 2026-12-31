@@ -1,33 +1,40 @@
 @import "tailwindcss";
 
 :root {
-    /* Backgrounds */
-    --bg-obsidian: #09090b;
-    --bg-surface: #111114;
-    --bg-elevated: #18181c;
+    /* Base Canvas — Deep Obsidian Slate */
+    --bg-obsidian: #070b14;
+    --bg-surface: #0b1220;
+    --bg-elevated: #111a2c;
 
     /* Borders */
-    --border-hairline: #27272a;
-    --border-active: #3f3f46;
+    --border-hairline: #1b2638;
+    --border-active: #2c3b55;
 
     /* Text */
-    --text-primary: #fafafa;
-    --text-secondary: #a1a1aa;
-    --text-muted: #8c8c96;
+    --text-primary: #f1f5f9;
+    --text-secondary: #a9b7cc;
+    --text-muted: #7d8da4;
 
-    /* Accents and semantic states */
-    --accent-gold: #d4af37;
-    --accent-gold-dim: rgb(212 175 55 / 14%);
+    /* Primary Brand Accent — Brushed Gold */
+    --accent-gold: #e5b94c;
+    --accent-gold-strong: #d4af37;
+    --accent-gold-dim: rgb(229 185 76 / 14%);
+
+    /* Neural / Interactive Accent — Ice Cyan */
+    --accent-cyan: #38bdf8;
+    --accent-cyan-dim: rgb(56 189 248 / 12%);
+
+    /* Semantic States */
     --status-operational: #10b981;
     --status-operational-dim: rgb(16 185 129 / 12%);
     --status-warning: #f59e0b;
     --status-warning-dim: rgb(245 158 11 / 12%);
-    --status-blocked: #ef4444;
-    --status-blocked-dim: rgb(239 68 68 / 12%);
+    --status-blocked: #f43f5e;
+    --status-blocked-dim: rgb(244 63 94 / 12%);
 
     /* Supporting UI */
-    --focus-ring: #e5c76b;
-    --overlay: rgb(0 0 0 / 72%);
+    --focus-ring: #38bdf8;
+    --overlay: rgb(3 7 18 / 78%);
 
     /* Radii & Spacing rhythm */
     --radius-sm: 0.25rem;
@@ -45,6 +52,8 @@
     --color-secondary: var(--text-secondary);
     --color-muted: var(--text-muted);
     --color-gold: var(--accent-gold);
+    --color-gold-strong: var(--accent-gold-strong);
+    --color-cyan: var(--accent-cyan);
     --color-operational: var(--status-operational);
     --color-warning: var(--status-warning);
     --color-blocked: var(--status-blocked);
@@ -55,6 +64,24 @@
     --font-mono:
         var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
         monospace;
+}
+
+@layer components {
+    .glass-panel {
+        background-color: rgb(15 23 42 / 55%);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgb(255 255 255 / 10%);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        transition:
+            border-color 200ms ease,
+            background-color 200ms ease,
+            box-shadow 200ms ease;
+    }
+
+    .glass-panel:hover {
+        border-color: rgb(56 189 248 / 35%);
+    }
 }
 
 *,
@@ -80,7 +107,7 @@ body {
 }
 
 ::selection {
-    background-color: rgb(212 175 55 / 25%);
+    background-color: rgb(229 185 76 / 25%);
     color: var(--text-primary);
 }
 
@@ -96,9 +123,376 @@ body {
 /* Subtle architectural blueprint grid for telemetry / topology backgrounds */
 .blueprint-grid {
     background-image:
-        linear-gradient(to right, rgb(39 39 42 / 35%) 1px, transparent 1px),
-        linear-gradient(to bottom, rgb(39 39 42 / 35%) 1px, transparent 1px);
+        linear-gradient(to right, rgb(148 163 184 / 12%) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(148 163 184 / 12%) 1px, transparent 1px);
     background-size: 32px 32px;
+}
+
+/* =========================================================
+   Neural Backdrop — pure CSS motion (nonce-CSP friendly)
+   ========================================================= */
+@keyframes neural-signal-travel {
+    0% {
+        stroke-dashoffset: 108;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    82% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes neural-node-breathe {
+    from {
+        opacity: 0.12;
+    }
+    to {
+        opacity: 0.24;
+    }
+}
+
+@keyframes mobile-drawer-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0.6;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes mobile-backdrop-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.neural-edge {
+    fill: none;
+    stroke-width: 1;
+    stroke-linecap: round;
+}
+
+.neural-edge-gold {
+    stroke: var(--accent-gold);
+    stroke-opacity: 0.14;
+}
+
+.neural-edge-cyan {
+    stroke: var(--accent-cyan);
+    stroke-opacity: 0.13;
+}
+
+.neural-signal {
+    fill: none;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 8 100;
+    stroke-dashoffset: 108;
+    opacity: 0;
+    animation: neural-signal-travel 12s linear infinite;
+}
+
+.neural-signal-gold {
+    stroke: var(--accent-gold);
+    stroke-opacity: 0.24;
+}
+
+.neural-signal-cyan {
+    stroke: var(--accent-cyan);
+    stroke-opacity: 0.24;
+}
+
+.neural-node {
+    animation: neural-node-breathe 6s ease-in-out infinite alternate;
+}
+
+.neural-node-gold {
+    fill: var(--accent-gold);
+    opacity: 0.18;
+}
+
+.neural-node-cyan {
+    fill: var(--accent-cyan);
+    opacity: 0.16;
+}
+
+.neural-delay-1 {
+    animation-delay: -1.8s;
+}
+
+.neural-delay-2 {
+    animation-delay: -3.4s;
+}
+
+.neural-delay-3 {
+    animation-delay: -5.1s;
+}
+
+.neural-delay-4 {
+    animation-delay: -6.7s;
+}
+
+.neural-delay-5 {
+    animation-delay: -8.3s;
+}
+
+/* =========================================================
+   Hero Pipeline / Topology / Security Flow motion
+   ========================================================= */
+@keyframes pipeline-dash {
+    0% {
+        stroke-dashoffset: 120;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    82% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: -120;
+        opacity: 0;
+    }
+}
+
+.pipeline-base {
+    fill: none;
+    stroke: var(--border-active);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+.pipeline-flow {
+    fill: none;
+    stroke: var(--accent-gold);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 10 110;
+    stroke-dashoffset: 120;
+    opacity: 0;
+    animation: pipeline-dash 2.6s linear infinite;
+}
+
+.pipeline-flow-cyan {
+    stroke: var(--accent-cyan);
+}
+
+.pipeline-delay-1 {
+    animation-delay: 0.85s;
+}
+
+.pipeline-delay-2 {
+    animation-delay: 1.7s;
+}
+
+.pipeline-delay-3 {
+    animation-delay: 2.55s;
+}
+
+.pipeline-node {
+    fill: var(--bg-elevated);
+    stroke: var(--border-hairline);
+    stroke-width: 1;
+}
+
+.pipeline-node-accent {
+    stroke: rgb(229 185 76 / 55%);
+}
+
+.pipeline-pulse {
+    animation: neural-node-breathe 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes portal-ring {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.portal-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: portal-ring 16s linear infinite;
+}
+
+.portal-dot {
+    animation: neural-node-breathe 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes security-shield-pulse {
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.security-shield-pulse {
+    animation: security-shield-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes security-step-pulse {
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.85);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.security-step-dot {
+    animation: security-step-pulse 3.2s ease-in-out infinite;
+}
+
+.security-step-2 {
+    animation-delay: 0.8s;
+}
+
+.security-step-3 {
+    animation-delay: 1.6s;
+}
+
+.security-step-4 {
+    animation-delay: 2.4s;
+}
+
+.mobile-drawer-enter {
+    animation: mobile-drawer-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-backdrop-enter {
+    animation: mobile-backdrop-in 180ms ease-out;
+}
+
+/* =========================================================
+   Interactive Lab — CSS-only motion (nonce-CSP friendly)
+   ========================================================= */
+@keyframes sandbox-result-in {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    55% {
+        opacity: 1;
+        transform: translateY(0) scale(1.012);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sandbox-result-enter {
+    animation: sandbox-result-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sandbox-reset-flash {
+    0% {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    15%,
+    78% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+.sandbox-reset-flash {
+    animation: sandbox-reset-flash 1800ms ease;
+}
+
+@keyframes sandbox-circuit-flow {
+    0% {
+        stroke-dashoffset: 140;
+        opacity: 0;
+    }
+    16% {
+        opacity: 1;
+    }
+    82% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: -140;
+        opacity: 0;
+    }
+}
+
+.sandbox-circuit-base {
+    fill: none;
+    stroke: var(--border-active);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+}
+
+.sandbox-circuit-flow {
+    fill: none;
+    stroke: var(--accent-gold);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 12 128;
+    stroke-dashoffset: 140;
+    opacity: 0;
+    animation: sandbox-circuit-flow 2.8s linear infinite;
+}
+
+.sandbox-circuit-flow-cyan {
+    stroke: var(--accent-cyan);
+}
+
+.sandbox-circuit-delay-1 {
+    animation-delay: 0.9s;
+}
+
+.sandbox-circuit-delay-2 {
+    animation-delay: 1.8s;
+}
+
+@keyframes sandbox-core-pulse {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+.sandbox-core-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sandbox-core-pulse 2.4s ease-in-out infinite;
+}
+
+.sandbox-node-pulse {
+    animation: neural-node-breathe 2.6s ease-in-out infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,5 +507,245 @@ body {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    .neural-signal {
+        animation: none !important;
+        opacity: 0;
+    }
+
+    .neural-node {
+        animation: none !important;
+    }
+
+    .mobile-drawer-enter,
+    .mobile-backdrop-enter,
+    .pipeline-flow,
+    .pipeline-pulse,
+    .portal-ring,
+    .portal-dot,
+    .security-shield-pulse,
+    .security-step-dot,
+    .sandbox-result-enter,
+    .sandbox-reset-flash,
+    .sandbox-circuit-flow,
+    .sandbox-core-pulse,
+    .sandbox-node-pulse {
+        animation: none !important;
+    }
+
+    .pipeline-flow,
+    .sandbox-circuit-flow {
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   IqwanEngine (I.E) — Cosmic Hero Network Backdrop
+   Desktop: vivid on the right, faded behind left-hand copy.
+   All styling lives in CSS classes (nonce-CSP friendly).
+   ========================================================= */
+.cosmic-hero-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image:
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.55) 4%,
+            #000 11%,
+            #000 86%,
+            rgba(0, 0, 0, 0.55) 94%,
+            transparent 100%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.08) 0%,
+            rgba(0, 0, 0, 0.14) 22%,
+            rgba(0, 0, 0, 0.2) 34%,
+            rgba(0, 0, 0, 0.38) 42%,
+            rgba(0, 0, 0, 0.64) 50%,
+            rgba(0, 0, 0, 0.88) 58%,
+            #000 68%,
+            #000 100%
+        );
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.55) 4%,
+            #000 11%,
+            #000 86%,
+            rgba(0, 0, 0, 0.55) 94%,
+            transparent 100%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.08) 0%,
+            rgba(0, 0, 0, 0.14) 22%,
+            rgba(0, 0, 0, 0.2) 34%,
+            rgba(0, 0, 0, 0.38) 42%,
+            rgba(0, 0, 0, 0.64) 50%,
+            rgba(0, 0, 0, 0.88) 58%,
+            #000 68%,
+            #000 100%
+        );
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    mask-composite: intersect;
+}
+
+.cosmic-hero-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.cosmic-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            #070b14 0%,
+            rgba(7, 11, 20, 0.96) 18%,
+            rgba(7, 11, 20, 0.9) 32%,
+            rgba(7, 11, 20, 0.8) 42%,
+            rgba(7, 11, 20, 0.56) 50%,
+            rgba(7, 11, 20, 0.28) 58%,
+            rgba(7, 11, 20, 0.08) 66%,
+            rgba(7, 11, 20, 0) 74%,
+            rgba(7, 11, 20, 0) 100%
+        ),
+        linear-gradient(
+            180deg,
+            #070b14 0%,
+            rgba(7, 11, 20, 0.6) 4%,
+            rgba(7, 11, 20, 0) 14%,
+            rgba(7, 11, 20, 0) 84%,
+            rgba(7, 11, 20, 0.55) 93%,
+            #070b14 100%
+        );
+}
+
+/* Translucent hero profile card so the cosmic glow reads through the glass */
+.hero-glass-card {
+    border-color: rgb(125 211 252 / 16%);
+    background-color: rgb(8 13 26 / 52%);
+}
+
+@media (max-width: 1023px) {
+    .cosmic-hero-mask {
+        -webkit-mask-image: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.3) 10%,
+            rgba(0, 0, 0, 0.55) 34%,
+            rgba(0, 0, 0, 0.82) 58%,
+            #000 80%,
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.3) 10%,
+            rgba(0, 0, 0, 0.55) 34%,
+            rgba(0, 0, 0, 0.82) 58%,
+            #000 80%,
+            transparent 100%
+        );
+    }
+
+    .cosmic-hero-scrim {
+        background:
+            linear-gradient(
+                180deg,
+                #070b14 0%,
+                rgba(7, 11, 20, 0.94) 7%,
+                rgba(7, 11, 20, 0.84) 34%,
+                rgba(7, 11, 20, 0.58) 52%,
+                rgba(7, 11, 20, 0.24) 70%,
+                rgba(7, 11, 20, 0.5) 90%,
+                #070b14 100%
+            ),
+            linear-gradient(
+                90deg,
+                rgba(7, 11, 20, 0.9) 0%,
+                rgba(7, 11, 20, 0.72) 42%,
+                rgba(7, 11, 20, 0.34) 74%,
+                rgba(7, 11, 20, 0.08) 100%
+            );
+    }
+}
+
+/* =========================================================
+   IqwanEngine (I.E) — Neon Cyan Desktop Cursor
+   Pointer-fine desktop devices only; touch/mobile unaffected.
+   ========================================================= */
+@media (pointer: fine) and (hover: hover) and (min-width: 1024px) {
+    html,
+    body {
+        cursor: url("/cursors/ie-arrow.svg") 2 2, auto;
+    }
+
+    a,
+    button,
+    [role="button"],
+    [role="tab"],
+    summary,
+    select,
+    label[for],
+    input[type="submit"],
+    input[type="button"],
+    input[type="checkbox"],
+    input[type="radio"],
+    .cursor-pointer {
+        cursor: url("/cursors/ie-hand.svg") 11 2, pointer;
+    }
+
+    input,
+    textarea,
+    [contenteditable="true"] {
+        cursor: text;
+    }
+
+    :disabled,
+    [aria-disabled="true"],
+    :is(
+            a,
+            button,
+            [role="button"],
+            [role="tab"],
+            summary,
+            select,
+            input,
+            textarea,
+            .cursor-pointer
+        ):disabled,
+    :is(
+            a,
+            button,
+            [role="button"],
+            [role="tab"],
+            summary,
+            select,
+            input,
+            textarea,
+            .cursor-pointer
+        )[aria-disabled="true"] {
+        cursor: not-allowed;
     }
 }

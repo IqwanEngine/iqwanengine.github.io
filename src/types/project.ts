@@ -109,6 +109,9 @@ export interface CaseStudiesSectionLabels {
   featuredDescription: string;
   viewCaseStudyCta: string;
   viewAllProjectsCta: string;
+  inspectArchitectureCta: string;
+  caseStudyViewLabel: string;
+  closeCaseStudyCta: string;
   pageEyebrow: string;
   pageTitle: string;
   pageDescription: string;
@@ -142,4 +145,5 @@ export interface CaseStudiesSectionLabels {
     limitations: string;
   };
   statusLabels: Record<EvidenceCertaintyStatus, string>;
+  statusCleanLabels: Record<EvidenceCertaintyStatus, string>;
 }

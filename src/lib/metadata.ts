@@ -12,16 +12,17 @@ import {
 import { buildLocalePath } from "@/lib/i18n";
 import type { SupportedLocale } from "@/types/project";
 
-type PageKey = "home" | "projects" | "security" | "contact";
+type PageKey = "home" | "projects" | "sandbox" | "security" | "contact";
 
 const pageSubPaths: Record<PageKey, string> = {
   home: "",
   projects: "/projects",
+  sandbox: "/sandbox",
   security: "/security",
   contact: "/contact",
 };
 
-const BRAND_ICON_PATH = encodeURI("/images/IE Blue Original-No BG.webp");
+const BRAND_ICON_PATH = "/images/iqwanengine.webp";
 
 export function createLocalizedMetadata(
   locale: SupportedLocale,
@@ -33,6 +34,7 @@ export function createLocalizedMetadata(
   const titles: Record<PageKey, string> = {
     home: messages.meta.homeTitle,
     projects: messages.meta.projectsTitle,
+    sandbox: messages.meta.sandboxTitle,
     security: messages.meta.securityTitle,
     contact: messages.meta.contactTitle,
   };
@@ -40,6 +42,7 @@ export function createLocalizedMetadata(
   const descriptions: Record<PageKey, string> = {
     home: messages.meta.homeDescription,
     projects: messages.meta.projectsDescription,
+    sandbox: messages.meta.sandboxDescription,
     security: messages.meta.securityDescription,
     contact: messages.meta.contactDescription,
   };

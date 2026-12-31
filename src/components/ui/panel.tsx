@@ -15,8 +15,8 @@ export function Panel({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)]',
-        elevated ? 'bg-[var(--bg-elevated)]' : 'bg-[var(--bg-surface)]',
+        'glass-panel overflow-hidden rounded-xl',
+        elevated ? 'bg-slate-900/70' : 'bg-slate-900/55',
         className,
       )}
       {...props}
@@ -40,7 +40,7 @@ export function PanelHeader({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-4 py-2.5',
+        'flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-2.5',
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ export function PanelBody({
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn('p-4 sm:p-5', className)} {...props}>
+    <div className={cn('p-4 sm:p-6', className)} {...props}>
       {children}
     </div>
   );
@@ -73,7 +73,7 @@ export function PanelFooter({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-4 py-2.5 font-mono text-xs text-[var(--text-secondary)] tabular-nums',
+        'flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-white/[0.02] px-4 py-2.5 font-mono text-xs text-[var(--text-secondary)] tabular-nums',
         className,
       )}
       {...props}

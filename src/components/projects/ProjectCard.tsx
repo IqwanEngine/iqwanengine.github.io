@@ -7,8 +7,8 @@ import {
   LinkButton,
   TelemetryBadge,
 } from "@/components/ui";
-import { STATUS_BADGE_VARIANTS } from "@/data/projects";
 import { buildLocalePath } from "@/lib/i18n";
+import { CLEAN_STATUS_VARIANTS } from "./projectMeta";
 import type {
   CaseStudiesSectionLabels,
   CaseStudy,
@@ -22,8 +22,8 @@ export interface ProjectCardProps {
 }
 
 export function ProjectCard({ locale, study, labels }: ProjectCardProps) {
-  const statusVariant = STATUS_BADGE_VARIANTS[study.status];
-  const statusText = labels.statusLabels[study.status];
+  const statusVariant = CLEAN_STATUS_VARIANTS[study.status];
+  const statusText = labels.statusCleanLabels[study.status];
 
   return (
     <Card

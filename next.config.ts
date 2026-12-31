@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/systems",
+        destination: "/projects",
+        permanent: false,
+      },
+      {
+        source: "/:locale(en|ms)/systems",
+        destination: "/:locale/projects",
+        permanent: false,
+      },
+      {
         source: "/projects",
         destination: "/en/projects",
         permanent: false,

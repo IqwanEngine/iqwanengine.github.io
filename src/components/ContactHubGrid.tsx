@@ -68,7 +68,7 @@ export function ContactHubGrid({ locale = "en" }: ContactHubGridProps) {
                   {isMalay ? "MESEJ TERUS" : "FASTEST RESPONSE"}
                 </p>
                 <p className="text-base font-semibold text-[var(--text-primary)]">
-                  WhatsApp Direct
+                  {isMalay ? "WhatsApp Terus" : "WhatsApp Direct"}
                 </p>
                 <p className="font-mono text-xs text-[var(--text-muted)]">
                   +6017-213 5172
@@ -162,7 +162,7 @@ export function ContactHubGrid({ locale = "en" }: ContactHubGridProps) {
                       : "1-CLICK COPY EMAIL"}
                 </p>
                 <p className="text-base font-semibold text-[var(--text-primary)]">
-                  Official Email
+                  {isMalay ? "Emel Rasmi" : "Official Email"}
                 </p>
                 <p className="truncate font-mono text-xs text-[var(--text-muted)]">
                   {CONTACT_CHANNELS.email}

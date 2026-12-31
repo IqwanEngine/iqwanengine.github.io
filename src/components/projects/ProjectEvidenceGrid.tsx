@@ -27,6 +27,26 @@ const CATEGORIES = [
   "DESKTOP & HUD",
 ] as const;
 
+const CATEGORY_LABELS: Record<
+  SupportedLocale,
+  Record<(typeof CATEGORIES)[number], string>
+> = {
+  en: {
+    ALL: "ALL",
+    "FINTECH & WEB": "FINTECH & WEB",
+    "ALGO & QUANT": "ALGO & QUANT",
+    "AI & AUTOMATION": "AI & AUTOMATION",
+    "DESKTOP & HUD": "DESKTOP & HUD",
+  },
+  ms: {
+    ALL: "SEMUA",
+    "FINTECH & WEB": "FINTECH & WEB",
+    "ALGO & QUANT": "ALGO & KUANT",
+    "AI & AUTOMATION": "AI & AUTOMASI",
+    "DESKTOP & HUD": "DESKTOP & HUD",
+  },
+};
+
 export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
   const [selectedCategory, setSelectedCategory] =
     useState<(typeof CATEGORIES)[number]>("ALL");
@@ -107,7 +127,7 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
           <div className="inline-flex flex-wrap items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 shadow-[0_12px_28px_-20px_rgba(0,0,0,0.75)]">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
-              const label = cat === "ALL" && isMalay ? "SEMUA" : cat;
+              const label = CATEGORY_LABELS[locale][cat];
 
               return (
                 <button
@@ -149,6 +169,7 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
                 {/* SCREENSHOT PREVIEW */}
                 <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)]">
                   {encodedImg && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
                     <img
                       src={encodedImg}
                       alt={project.title}
@@ -203,7 +224,8 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
                       className="absolute right-3 bottom-3 z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-zinc-200 backdrop-blur-md transition-all duration-150 hover:border-[var(--accent-gold)]/80 hover:bg-black/90 hover:text-[var(--accent-gold)]"
                     >
                       <span>
-                        IMG {currentIdx + 1}/{project.images.length}
+                        {isMalay ? "GAMBAR" : "IMG"} {currentIdx + 1}/
+                        {project.images.length}
                       </span>
                       <span
                         aria-hidden="true"
@@ -225,7 +247,7 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
                         className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
                       />
                       <p className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                        {project.category}
+                        {CATEGORY_LABELS[locale][project.category]}
                       </p>
                       <span
                         aria-hidden="true"
@@ -326,6 +348,7 @@ export function ProjectEvidenceGrid({ locale }: { locale: SupportedLocale }) {
             </div>
 
             <div className="flex flex-1 items-center justify-center overflow-auto bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:16px_16px] p-3 sm:p-5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={lightboxImage.src}
                 alt={lightboxImage.title}

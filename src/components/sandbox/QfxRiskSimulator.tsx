@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Panel,
@@ -12,6 +12,7 @@ import {
 import {
   MOCK_INSTRUMENT_SPECS,
   QFX_DEFAULT_INPUT,
+  QFX_PRESET_INPUTS,
   type SandboxSectionCopy,
 } from "@/data/sandbox-mock-data";
 import { evaluateQfxRiskSimulation } from "@/lib/sandbox-engine";
@@ -21,17 +22,25 @@ import type {
   QfxSimulationInput,
   QfxSymbol,
 } from "@/types/sandbox";
+import { SandboxAccordion } from "./SandboxAccordion";
+import { SandboxVerdictBanner } from "./SandboxVerdictBanner";
 
 export interface QfxRiskSimulatorProps {
   locale: SupportedLocale;
   copy: SandboxSectionCopy["moduleA"];
-  simulationBanner: string;
+  sharedCopy: SandboxSectionCopy;
+  simulationBanner?: string;
 }
+
+type QfxPresetKey = "validXau" | "validEur" | "highRiskReject" | "schemaFail";
+
+const FIELD_CLASS =
+  "min-h-[44px] w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40";
 
 export function QfxRiskSimulator({
   locale,
   copy,
-  simulationBanner,
+  sharedCopy,
 }: QfxRiskSimulatorProps) {
   const [formState, setFormState] = useState<QfxSimulationInput>(() => ({
     ...QFX_DEFAULT_INPUT,
@@ -48,13 +57,30 @@ export function QfxRiskSimulator({
   const [stopInput, setStopInput] = useState<string>(
     String(QFX_DEFAULT_INPUT.stopLoss),
   );
+  const [activePreset, setActivePreset] = useState<QfxPresetKey | null>(
+    "validXau",
+  );
+  const [runCount, setRunCount] = useState(0);
+  const [resetNotice, setResetNotice] = useState(0);
 
-  const applyPreset = (preset: QfxSimulationInput) => {
+  useEffect(() => {
+    if (!resetNotice) return;
+    const timer = window.setTimeout(() => setResetNotice(0), 1800);
+    return () => window.clearTimeout(timer);
+  }, [resetNotice]);
+
+  const applyPreset = (preset: QfxSimulationInput, presetKey: QfxPresetKey | null) => {
     setFormState({ ...preset });
     setBalanceInput(String(preset.balanceUsd));
     setRiskInput(String(preset.riskPercent));
     setEntryInput(String(preset.entryPrice));
     setStopInput(String(preset.stopLoss));
+    setActivePreset(presetKey);
+  };
+
+  const handlePreset = (presetKey: QfxPresetKey) => {
+    applyPreset(QFX_PRESET_INPUTS[presetKey], presetKey);
+    setRunCount((prev) => prev + 1);
   };
 
   const handleSymbolChange = (newSymbol: QfxSymbol) => {
@@ -63,12 +89,15 @@ export function QfxRiskSimulator({
       formState.action === "BUY_LIMIT"
         ? spec.defaultBuyStopLoss
         : spec.defaultSellStopLoss;
-    applyPreset({
-      ...formState,
-      symbol: newSymbol,
-      entryPrice: spec.defaultEntryPrice,
-      stopLoss: nextStop,
-    });
+    applyPreset(
+      {
+        ...formState,
+        symbol: newSymbol,
+        entryPrice: spec.defaultEntryPrice,
+        stopLoss: nextStop,
+      },
+      null,
+    );
   };
 
   const handleActionChange = (newAction: QfxOrderAction) => {
@@ -77,12 +106,15 @@ export function QfxRiskSimulator({
       newAction === "BUY_LIMIT"
         ? spec.defaultBuyStopLoss
         : spec.defaultSellStopLoss;
-    applyPreset({
-      ...formState,
-      action: newAction,
-      entryPrice: spec.defaultEntryPrice,
-      stopLoss: nextStop,
-    });
+    applyPreset(
+      {
+        ...formState,
+        action: newAction,
+        entryPrice: spec.defaultEntryPrice,
+        stopLoss: nextStop,
+      },
+      null,
+    );
   };
 
   const handleEvaluateSubmit = (event: React.FormEvent) => {
@@ -94,6 +126,14 @@ export function QfxRiskSimulator({
       entryPrice: Number(entryInput),
       stopLoss: Number(stopInput),
     }));
+    setActivePreset(null);
+    setRunCount((prev) => prev + 1);
+  };
+
+  const handleReset = () => {
+    applyPreset(QFX_DEFAULT_INPUT, "validXau");
+    setRunCount((prev) => prev + 1);
+    setResetNotice((prev) => prev + 1);
   };
 
   const result = evaluateQfxRiskSimulation(formState);
@@ -101,11 +141,29 @@ export function QfxRiskSimulator({
 
   const isValidationPass = result.validationStatus === "PASS";
   const isRiskApproved = result.riskDecision === "APPROVED";
+  const isAccepted = isValidationPass && isRiskApproved;
 
-  const gateAccentLine =
-    isValidationPass && isRiskApproved
-      ? "via-[var(--status-operational)]/55"
-      : "via-red-500/60";
+  const validationLabel = isValidationPass
+    ? sharedCopy.statusPass
+    : sharedCopy.statusFail;
+  const riskDecisionLabel = isRiskApproved
+    ? sharedCopy.statusApproved
+    : sharedCopy.statusRejected;
+
+  const displayName =
+    formState.symbol === "XAUUSD"
+      ? copy.specDisplayNameXau
+      : copy.specDisplayNameEur;
+
+  const presetButtons: Array<{
+    key: QfxPresetKey;
+    label: string;
+  }> = [
+    { key: "validXau", label: copy.presetValidXau },
+    { key: "validEur", label: copy.presetValidEur },
+    { key: "highRiskReject", label: copy.presetHighRiskReject },
+    { key: "schemaFail", label: copy.presetSchemaFail },
+  ];
 
   return (
     <Panel className="overflow-hidden border-[var(--border-active)] bg-[var(--bg-surface)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
@@ -116,112 +174,42 @@ export function QfxRiskSimulator({
         }
       />
 
-      <PanelBody className="relative flex flex-col gap-6 overflow-hidden p-5 sm:p-7">
-        {/* Top Specular Hairline */}
+      <PanelBody className="relative flex flex-col gap-5 overflow-hidden p-4 sm:p-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/45 to-transparent"
         />
 
-        {/* Mandatory Simulation Mode Banner */}
-        <div
-          role="note"
-          className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-dim)] px-4 py-3"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]"
-          />
-          <div className="flex items-start gap-2.5 pl-1">
-            <span
-              aria-hidden="true"
-              className="relative mt-1 flex h-2 w-2 shrink-0"
-            >
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-gold)] opacity-55" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-gold)]" />
-            </span>
-            <p className="font-mono text-xs leading-relaxed text-[var(--accent-gold)]">
-              {simulationBanner}
-            </p>
-          </div>
-        </div>
-
-        {/* Module Header */}
-        <div className="max-w-3xl space-y-2">
-          <h3 className="text-lg font-semibold tracking-tight text-[var(--text-primary)] sm:text-xl">
+        <div className="max-w-3xl space-y-1.5">
+          <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)] sm:text-lg">
             {copy.title}
           </h3>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+          <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
             {copy.subtitle}
           </p>
         </div>
 
-        {/* Explicit Mock Instrument / Non-Broker Disclaimer */}
-        <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-4 py-3">
-          <div
+        <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3.5 py-2.5">
+          <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--border-active)]"
+            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/75"
           />
-          <div className="flex items-start gap-2.5 pl-1">
-            <span
-              aria-hidden="true"
-              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]/80"
-            />
-            <p className="font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
-              {copy.nonBrokerDisclaimer}
-            </p>
-          </div>
+          <p className="pl-1.5 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
+            {copy.nonBrokerDisclaimer}
+          </p>
         </div>
 
-        {/* Execution Gate Pipeline Diagram */}
-        <div className="flex flex-col gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:px-5">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
-            />
-            <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
-              {copy.pipelineFlowHeading}
-            </span>
-            <span
-              aria-hidden="true"
-              className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
-            />
-          </div>
-
-          <ol className="flex flex-wrap items-center gap-2 font-mono text-xs">
-            {copy.pipelineSteps.map((step, index) => (
-              <li key={step} className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--text-primary)] shadow-sm">
-                  <span className="text-[10px] font-semibold text-[var(--accent-gold)]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>{step}</span>
-                </span>
-                {index < copy.pipelineSteps.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="font-semibold text-[var(--accent-gold)]/80"
-                  >
-                    →
-                  </span>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Left Column: Controls & Explicit Assumptions */}
-          <div className="flex flex-col gap-5 lg:col-span-6">
-            {/* Repeatable Scenario Presets */}
-            <div className="flex flex-col gap-3.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5">
+        <div className="grid gap-5 lg:grid-cols-12">
+          {/* Left: Presets + Inputs */}
+          <div className="flex flex-col gap-4 lg:col-span-6">
+            {/* Quick Preset Chips */}
+            <div className="flex flex-col gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4">
               <div className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
                 />
-                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
                   {copy.presetsLabel}
                 </span>
                 <span
@@ -230,71 +218,40 @@ export function QfxRiskSimulator({
                 />
               </div>
 
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  className="w-full justify-start"
-                  onClick={() => applyPreset(QFX_DEFAULT_INPUT)}
-                >
-                  {copy.presetValidXau}
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  className="w-full justify-start"
-                  onClick={() =>
-                    applyPreset({
-                      symbol: "EURUSD",
-                      action: "SELL_LIMIT",
-                      balanceUsd: 10_000,
-                      riskPercent: 1.5,
-                      entryPrice: 1.085,
-                      stopLoss: 1.087,
-                      simulateSchemaFailure: false,
-                    })
-                  }
-                >
-                  {copy.presetValidEur}
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  className="w-full justify-start"
-                  onClick={() =>
-                    applyPreset({
-                      ...QFX_DEFAULT_INPUT,
-                      riskPercent: 3.5,
-                      simulateSchemaFailure: false,
-                    })
-                  }
-                >
-                  {copy.presetHighRiskReject}
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  className="w-full justify-start"
-                  onClick={() =>
-                    applyPreset({
-                      ...QFX_DEFAULT_INPUT,
-                      simulateSchemaFailure: true,
-                    })
-                  }
-                >
-                  {copy.presetSchemaFail}
-                </Button>
+              <div className="flex flex-wrap gap-2">
+                {presetButtons.map((preset) => {
+                  const isSelected = activePreset === preset.key;
+                  return (
+                    <button
+                      key={preset.key}
+                      type="button"
+                      onClick={() => handlePreset(preset.key)}
+                      aria-pressed={isSelected}
+                      className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[11px] font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
+                        isSelected
+                          ? "border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[#070b14] shadow-[0_0_18px_-8px_rgba(229,185,76,0.65)]"
+                          : "border-[var(--border-active)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/60 hover:text-[var(--accent-gold)]"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isSelected
+                            ? "bg-[#070b14]"
+                            : "bg-[var(--accent-gold)]/70"
+                        }`}
+                      />
+                      {preset.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Interactive Parameter Form */}
+            {/* Parameter Form */}
             <form
               onSubmit={handleEvaluateSubmit}
-              className="flex flex-col gap-4 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5"
+              className="flex flex-col gap-4 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4"
             >
               <div className="flex items-center gap-2.5">
                 <span
@@ -324,10 +281,10 @@ export function QfxRiskSimulator({
                     onChange={(e) =>
                       handleSymbolChange(e.target.value as QfxSymbol)
                     }
-                    className="w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40"
+                    className={FIELD_CLASS}
                   >
-                    <option value="XAUUSD">XAUUSD (Mock Gold)</option>
-                    <option value="EURUSD">EURUSD (Mock FX)</option>
+                    <option value="XAUUSD">{copy.instrumentXauOption}</option>
+                    <option value="EURUSD">{copy.instrumentEurOption}</option>
                   </select>
                 </div>
 
@@ -344,7 +301,7 @@ export function QfxRiskSimulator({
                     onChange={(e) =>
                       handleActionChange(e.target.value as QfxOrderAction)
                     }
-                    className="w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40"
+                    className={FIELD_CLASS}
                   >
                     <option value="BUY_LIMIT">BUY_LIMIT</option>
                     <option value="SELL_LIMIT">SELL_LIMIT</option>
@@ -368,12 +325,13 @@ export function QfxRiskSimulator({
                     onChange={(e) => {
                       const val = e.target.value;
                       setBalanceInput(val);
+                      setActivePreset(null);
                       setFormState((prev) => ({
                         ...prev,
                         balanceUsd: Number(val),
                       }));
                     }}
-                    className="tabular-nums w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40"
+                    className={`tabular-nums ${FIELD_CLASS}`}
                   />
                 </div>
 
@@ -394,12 +352,13 @@ export function QfxRiskSimulator({
                     onChange={(e) => {
                       const val = e.target.value;
                       setRiskInput(val);
+                      setActivePreset(null);
                       setFormState((prev) => ({
                         ...prev,
                         riskPercent: Number(val),
                       }));
                     }}
-                    className="tabular-nums w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40"
+                    className={`tabular-nums ${FIELD_CLASS}`}
                   />
                 </div>
 
@@ -418,12 +377,13 @@ export function QfxRiskSimulator({
                     onChange={(e) => {
                       const val = e.target.value;
                       setEntryInput(val);
+                      setActivePreset(null);
                       setFormState((prev) => ({
                         ...prev,
                         entryPrice: Number(val),
                       }));
                     }}
-                    className="tabular-nums w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40"
+                    className={`tabular-nums ${FIELD_CLASS}`}
                   />
                 </div>
 
@@ -442,30 +402,32 @@ export function QfxRiskSimulator({
                     onChange={(e) => {
                       const val = e.target.value;
                       setStopInput(val);
+                      setActivePreset(null);
                       setFormState((prev) => ({
                         ...prev,
                         stopLoss: Number(val),
                       }));
                     }}
-                    className="tabular-nums w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] transition-colors focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]/40"
+                    className={`tabular-nums ${FIELD_CLASS}`}
                   />
                 </div>
               </div>
 
               <label
                 htmlFor="qfx-schema-fail-toggle"
-                className="flex cursor-pointer items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/75 px-3.5 py-2.5 transition-colors hover:border-[var(--border-active)]"
+                className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/75 px-3.5 py-2.5 transition-colors hover:border-[var(--border-active)]"
               >
                 <input
                   id="qfx-schema-fail-toggle"
                   type="checkbox"
                   checked={Boolean(formState.simulateSchemaFailure)}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    setActivePreset(null);
                     setFormState((prev) => ({
                       ...prev,
                       simulateSchemaFailure: e.target.checked,
-                    }))
-                  }
+                    }));
+                  }}
                   className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent-gold)]"
                 />
                 <span className="font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -474,22 +436,165 @@ export function QfxRiskSimulator({
               </label>
 
               <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border-hairline)] pt-3.5">
-                <Button type="submit" variant="primary" size="sm">
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  className="min-h-[44px] px-5 font-semibold"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    className="h-3.5 w-3.5"
+                    fill="currentColor"
+                  >
+                    <path d="M4 2.5v11l9-5.5-9-5.5Z" />
+                  </svg>
                   {copy.runButton}
                 </Button>
                 <Button
                   type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => applyPreset(QFX_DEFAULT_INPUT)}
+                  variant="secondary"
+                  size="md"
+                  className="min-h-[44px] px-4"
+                  onClick={handleReset}
                 >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    className="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4.5 8A6 6 0 1 1 5 13.5M4.5 8V4.5M4.5 8H8" />
+                  </svg>
                   {copy.resetButton}
                 </Button>
               </div>
-            </form>
 
-            {/* Explicit Formula & Mock Contract Specification Card */}
-            <div className="flex flex-col gap-4 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5">
+              <div aria-live="polite" className="min-h-5">
+                {resetNotice > 0 ? (
+                  <p
+                    key={resetNotice}
+                    className="sandbox-reset-flash inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-dim)] px-3 py-1.5 font-mono text-[11px] text-[var(--accent-gold)]"
+                  >
+                    {sharedCopy.resetFeedback}
+                  </p>
+                ) : null}
+              </div>
+            </form>
+          </div>
+
+          {/* Right: Verdict + Metrics */}
+          <div className="flex flex-col gap-4 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rotate-45 bg-[var(--accent-gold)]"
+                />
+                {copy.outputHeading}
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <TelemetryBadge
+                  variant={isValidationPass ? "operational" : "blocked"}
+                >
+                  {copy.validationLabel}: {validationLabel}
+                </TelemetryBadge>
+                <TelemetryBadge
+                  variant={isRiskApproved ? "operational" : "blocked"}
+                >
+                  {copy.riskCheckLabel}: {riskDecisionLabel}
+                </TelemetryBadge>
+              </div>
+            </div>
+
+            <SandboxVerdictBanner
+              key={runCount}
+              tone={isAccepted ? "success" : "danger"}
+              label={sharedCopy.verdictLabel}
+              verdict={
+                isAccepted
+                  ? sharedCopy.verdictAccepted
+                  : sharedCopy.verdictRejected
+              }
+              headline={
+                isAccepted
+                  ? copy.verdictHeadlineAccepted
+                  : copy.verdictHeadlineRejected
+              }
+            >
+              <dl className="grid gap-2.5 sm:grid-cols-2">
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
+                  <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                    {copy.riskAmountLabel}
+                  </dt>
+                  <dd className="tabular-nums mt-1 text-lg font-semibold text-[var(--text-primary)]">
+                    ${result.metrics.riskAmountUsd.toFixed(2)}
+                  </dd>
+                </div>
+
+                <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/55 bg-[var(--bg-elevated)] px-3.5 py-3 shadow-[0_0_24px_-14px_rgba(229,185,76,0.45)]">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]"
+                  />
+                  <div className="pl-1">
+                    <dt className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
+                      {copy.steppedPositionSizeLabel}
+                    </dt>
+                    <dd className="tabular-nums mt-1 text-lg font-semibold text-[var(--accent-gold)]">
+                      {result.metrics.steppedPositionSizeLots.toFixed(2)}{" "}
+                      {sharedCopy.unitLots}
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
+                  <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                    {copy.stopDistanceLabel}
+                  </dt>
+                  <dd className="tabular-nums mt-1 text-sm font-semibold text-[var(--text-primary)]">
+                    {result.metrics.stopDistancePriceUnits.toFixed(
+                      spec.priceDecimalPlaces,
+                    )}{" "}
+                    <span className="text-[11px] font-normal text-[var(--text-secondary)]">
+                      ({result.metrics.stopDistanceTicksOrPips}{" "}
+                      {sharedCopy.unitTicksPips})
+                    </span>
+                  </dd>
+                </div>
+
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
+                  <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                    {copy.effectiveRiskLabel}
+                  </dt>
+                  <dd className="tabular-nums mt-1 text-sm font-semibold text-[var(--text-primary)]">
+                    ${result.metrics.effectiveRiskAmountUsd.toFixed(2)}{" "}
+                    {sharedCopy.unitUsd}
+                  </dd>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-2.5 sm:col-span-2">
+                  <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                    {copy.reasonCodeLabel}
+                  </dt>
+                  <dd className="font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                    {result.reasonCode}
+                  </dd>
+                </div>
+              </dl>
+            </SandboxVerdictBanner>
+          </div>
+        </div>
+
+        {/* Collapsible Formula & Technical Log */}
+        <SandboxAccordion title={sharedCopy.accordionShowLabel}>
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
@@ -535,7 +640,7 @@ export function QfxRiskSimulator({
                     {copy.specSymbolLabel}
                   </dt>
                   <dd className="mt-1 font-semibold text-[var(--text-primary)]">
-                    {spec.displayName}
+                    {displayName}
                   </dd>
                 </div>
                 <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 px-3 py-2.5">
@@ -568,8 +673,10 @@ export function QfxRiskSimulator({
                     {copy.specLotStepLabel}
                   </dt>
                   <dd className="tabular-nums mt-1 text-[var(--text-primary)]">
-                    Step {spec.lotStep.toFixed(2)} | Min{" "}
-                    {spec.minLot.toFixed(2)} | Max {spec.maxLot.toFixed(2)}
+                    {locale === "ms" ? "Langkah" : "Step"}{" "}
+                    {spec.lotStep.toFixed(2)} | Min{" "}
+                    {spec.minLot.toFixed(2)} | {locale === "ms" ? "Maks" : "Max"}{" "}
+                    {spec.maxLot.toFixed(2)}
                   </dd>
                 </div>
                 <div className="rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/30 bg-[var(--bg-surface)]/85 px-3 py-2.5">
@@ -582,204 +689,122 @@ export function QfxRiskSimulator({
                 </div>
               </dl>
             </div>
-          </div>
 
-          {/* Right Column: Output Metrics, Payload JSON, Event Log */}
-          <div className="flex flex-col gap-5 lg:col-span-6" aria-live="polite">
-            {/* Gate Verdicts & Calculated Metrics */}
-            <div className="relative flex flex-col gap-4 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5">
-              {/* Dynamic Verdict Specular Hairline */}
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${gateAccentLine} to-transparent`}
-              />
-
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-hairline)] pb-3.5">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+            <div className="grid gap-5 lg:grid-cols-2">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rotate-45 bg-[var(--accent-gold)]"
+                    className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
                   />
-                  {copy.outputHeading}
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  <TelemetryBadge
-                    variant={isValidationPass ? "operational" : "blocked"}
-                  >
-                    {copy.validationLabel}: {result.validationStatus}
-                  </TelemetryBadge>
-                  <TelemetryBadge
-                    variant={isRiskApproved ? "operational" : "blocked"}
-                  >
-                    {copy.riskCheckLabel}: {result.riskDecision}
-                  </TelemetryBadge>
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                    {copy.payloadHeading}
+                  </span>
                 </div>
-              </div>
-
-              <dl className="grid gap-3 font-mono text-xs sm:grid-cols-2">
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3">
-                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
-                    {copy.riskAmountLabel}
-                  </dt>
-                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">
-                    ${result.metrics.riskAmountUsd.toFixed(2)}
-                  </dd>
-                </div>
-
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3">
-                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
-                    {copy.stopDistanceLabel}
-                  </dt>
-                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-primary)]">
-                    {result.metrics.stopDistancePriceUnits.toFixed(
-                      spec.priceDecimalPlaces,
-                    )}{" "}
-                    <span className="text-[11px] font-normal text-[var(--text-secondary)]">
-                      ({result.metrics.stopDistanceTicksOrPips} ticks/pips)
-                    </span>
-                  </dd>
-                </div>
-
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3">
-                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
-                    {copy.rawPositionSizeLabel}
-                  </dt>
-                  <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--text-secondary)]">
-                    {result.metrics.rawPositionSizeLots.toFixed(4)} lots
-                  </dd>
-                </div>
-
-                <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/55 bg-[var(--bg-elevated)] px-3.5 py-3 shadow-[0_0_24px_-14px_rgba(212,175,55,0.45)]">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]"
-                  />
-                  <div className="pl-1">
-                    <dt className="text-[10px] font-semibold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
-                      {copy.steppedPositionSizeLabel}
-                    </dt>
-                    <dd className="tabular-nums mt-1 text-base font-semibold text-[var(--accent-gold)]">
-                      {result.metrics.steppedPositionSizeLots.toFixed(2)} lots
-                    </dd>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-3 sm:col-span-2">
-                  <dt className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
-                    {copy.effectiveRiskLabel}
-                  </dt>
-                  <dd className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
-                    ${result.metrics.effectiveRiskAmountUsd.toFixed(2)} USD
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            {/* Synthetic Webhook Payload */}
-            <div className="flex flex-col overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 px-4 py-3">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--text-primary)] uppercase">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)]"
-                  />
-                  {copy.payloadHeading}
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-3 p-4">
-                <pre className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 p-3.5 font-mono text-xs leading-relaxed text-[var(--text-primary)]">
+                <pre className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 p-3.5 font-mono text-[11px] leading-relaxed text-[var(--text-primary)]">
                   <code>{JSON.stringify(result.payload, null, 2)}</code>
                 </pre>
                 <p className="font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
                   {copy.simulatedLatencyNote}
                 </p>
               </div>
-            </div>
 
-            {/* Sanitized Event Log */}
-            <div className="flex flex-col gap-3.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5">
-              <div className="flex items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
-                />
-                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--text-secondary)] uppercase">
-                  {copy.eventLogHeading}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
-                />
-              </div>
-
-              <ul className="flex flex-col gap-2.5 font-mono text-xs">
-                {result.eventLog.map((entry, idx) => {
-                  const statusBar =
-                    entry.status === "PASS"
-                      ? "bg-[var(--status-operational)]/80"
-                      : entry.status === "FAIL"
-                        ? "bg-red-500/80"
-                        : "bg-[var(--border-active)]";
-
-                  return (
-                    <li
-                      key={`${entry.step}-${idx}`}
-                      className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 px-3.5 py-3"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-y-0 left-0 w-0.5 ${statusBar}`}
-                      />
-                      <div className="flex flex-wrap items-center justify-between gap-2 pl-1.5">
-                        <span className="font-semibold text-[var(--text-primary)]">
-                          <span className="text-[var(--accent-gold)]">
-                            [{entry.step}]
-                          </span>{" "}
-                          {entry.code}
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rotate-45 bg-[var(--accent-gold)]"
+                    />
+                    {copy.pipelineFlowHeading}
+                  </span>
+                </div>
+                <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                  {copy.pipelineSteps.map((step, index) => (
+                    <li key={step} className="flex items-center gap-2">
+                      <span className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[var(--text-primary)]">
+                        <span className="text-[10px] font-semibold text-[var(--accent-gold)]">
+                          {String(index + 1).padStart(2, "0")}
                         </span>
-                        <TelemetryBadge
-                          variant={
-                            entry.status === "PASS"
-                              ? "operational"
-                              : entry.status === "FAIL"
-                                ? "blocked"
-                                : "neutral"
-                          }
+                        <span>{step}</span>
+                      </span>
+                      {index < copy.pipelineSteps.length - 1 ? (
+                        <span
+                          aria-hidden="true"
+                          className="font-semibold text-[var(--accent-gold)]/80"
                         >
-                          {entry.status}
-                        </TelemetryBadge>
-                      </div>
-                      <p className="mt-1.5 pl-1.5 font-sans text-xs leading-relaxed text-[var(--text-secondary)]">
-                        {locale === "ms" ? entry.detailMs : entry.detailEn}
-                      </p>
+                          →
+                        </span>
+                      ) : null}
                     </li>
-                  );
-                })}
-              </ul>
+                  ))}
+                </ol>
+
+                <div className="mt-2 flex flex-col gap-2.5">
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--text-secondary)] uppercase">
+                    {copy.eventLogHeading}
+                  </span>
+                  <ul className="flex flex-col gap-2 font-mono text-[11px]">
+                    {result.eventLog.map((entry, idx) => {
+                      const statusBar =
+                        entry.status === "PASS"
+                          ? "bg-[var(--status-operational)]/80"
+                          : entry.status === "FAIL"
+                            ? "bg-red-500/80"
+                            : "bg-[var(--border-active)]";
+
+                      return (
+                        <li
+                          key={`${entry.step}-${idx}`}
+                          className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 px-3 py-2.5"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`absolute inset-y-0 left-0 w-0.5 ${statusBar}`}
+                          />
+                          <div className="flex flex-wrap items-center justify-between gap-2 pl-1.5">
+                            <span className="font-semibold text-[var(--text-primary)]">
+                              <span className="text-[var(--accent-gold)]">
+                                [{entry.step}]
+                              </span>{" "}
+                              {entry.code}
+                            </span>
+                            <TelemetryBadge
+                              variant={
+                                entry.status === "PASS"
+                                  ? "operational"
+                                  : entry.status === "FAIL"
+                                    ? "blocked"
+                                    : "neutral"
+                              }
+                            >
+                              {entry.status}
+                            </TelemetryBadge>
+                          </div>
+                          <p className="mt-1.5 pl-1.5 font-sans text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                            {locale === "ms" ? entry.detailMs : entry.detailEn}
+                          </p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </SandboxAccordion>
       </PanelBody>
 
-      <PanelFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/65 px-5 py-3.5 sm:px-7">
+      <PanelFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/65 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2.5">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
           />
-          <span className="font-mono text-xs text-[var(--text-muted)]">
-            {`MODE: ${result.mode} // CREDENTIAL: ${result.payload.credential}`}
+          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+            {copy.footerNote}
           </span>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={() => applyPreset(QFX_DEFAULT_INPUT)}
-        >
-          {copy.resetButton}
-        </Button>
       </PanelFooter>
     </Panel>
   );

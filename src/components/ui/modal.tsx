@@ -131,7 +131,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -146,11 +146,11 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          "w-full rounded-[var(--radius-md)] border border-[var(--border-active)] bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-2xl focus:outline-none",
+          "glass-panel w-full rounded-xl bg-slate-900/80 text-[var(--text-primary)] shadow-2xl focus:outline-none",
           modalSizeClasses[size],
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
           <div className="space-y-1">
             <h2
               id={titleId}

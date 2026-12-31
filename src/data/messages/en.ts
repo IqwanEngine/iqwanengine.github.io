@@ -5,10 +5,13 @@ export const enMessages: Messages = {
     siteName: "HAIRUL IQWAN // I.E",
     homeTitle: "Hairul Iqwan | Systems Architect & AI Automation",
     homeDescription:
-      "I design and build practical systems across workflow automation, quantitative technology, web infrastructure and applied AI.",
+      "Trading automation, MIB portals and AI systems built to run 24/7 — engineered by Hairul Iqwan.",
     projectsTitle: "Engineering Case Studies | HAIRUL IQWAN // I.E",
     projectsDescription:
       "Architecture, operational controls and implementation notes across OWLFX, QFX, AtommotA and Applied AI systems.",
+    sandboxTitle: "Interactive Sandbox | HAIRUL IQWAN // I.E",
+    sandboxDescription:
+      "Hands-on simulations of the QFX risk engine, ledger audit logic and guardrail controls.",
     securityTitle: "Engineering & Security Posture | HAIRUL IQWAN // I.E",
     securityDescription:
       "Trust boundaries, zero-secret frontend principles, input handling and Content Security Policy architecture.",
@@ -18,12 +21,7 @@ export const enMessages: Messages = {
   },
   accessibility: {
     skipToContent: "Skip to main content",
-  },
-  telemetry: {
-    statusLabel: "H.I PORTFOLIO",
-    regionLabel: "REGION: MY / UTC+8",
-    buildLabel: "BUILD: v4.0",
-    modeLabel: "MODE: DEMONSTRATION",
+    backToTop: "Back to top",
   },
   nav: {
     primaryNavLabel: "Primary navigation",
@@ -33,7 +31,7 @@ export const enMessages: Messages = {
     sandbox: "Sandbox",
     security: "Security",
     contact: "Contact",
-    executiveBrief: "Download Executive Brief",
+    executiveBrief: "Contact Me",
     linkedin: "LinkedIn",
     github: "GitHub",
     menuOpen: "Open navigation menu",
@@ -93,6 +91,17 @@ export const enMessages: Messages = {
       deliveryStatusLabel: "Delivery Status",
       refreshStatusButton: "CHECK STATUS",
       newRequestButton: "NEW REQUEST",
+      deliveryModeLive: "LIVE PROVIDER",
+      deliveryModeMock: "MOCK ADAPTER",
+      statusValues: {
+        PENDING_VERIFICATION: "Pending Verification",
+        VERIFIED: "Verified",
+        QUEUED: "Queued",
+        SENT: "Sent",
+        FAILED_RETRYABLE: "Retry Failed",
+        MANUAL_FOLLOW_UP: "Manual Follow-up",
+        EXPIRED: "Expired",
+      },
     },
     states: {
       previewNotice:
@@ -118,34 +127,75 @@ export const enMessages: Messages = {
     // Hero Section Localization - EN (Refined)
     // ==========================================
     hero: {
-      eyebrow: "FULL-STACK AUTOMATION, ALGO TRADING & APPLIED AI // MY",
-      headline: "I Turn Complex Workflows Into Fast, Automated Systems.",
+      eyebrow: "FULL-STACK AUTOMATION, ALGO TRADING & APPLIED AI // MALAYSIA",
+      headline: "Trading Automation, MIB Portals & AI Systems Built to Run 24/7.",
       supportingCopy:
-        "Hi, I’m Hairul Iqwan. I build end-to-end software that saves time and scales operations — from Python automation, Telegram AI bots, and full-stack web portals to algorithmic trading engines (MT5 & TradingView) and security auditing tools.",
+        "I engineer Python automation, broker-ready portals and algorithmic trading pipelines that remove manual work and keep operations moving around the clock.",
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",
-      primaryCta: "EXPLORE MY SYSTEMS",
-      secondaryCta: "DOWNLOAD RESUME / BRIEF",
+      primaryCta: "Explore Projects",
+      secondaryCta: "Try Live Sandbox",
+      briefCta: "Download Executive Brief",
       projectsLink: "See Live Case Studies",
       securityLink: "How I Secure Systems",
       linksPendingNote:
         "Based in Malaysia • Available for system architecture, custom automation & technical consulting.",
-      snapshotHeader: "CAPABILITIES // AT A GLANCE",
-      snapshotBadge: "READY TO BUILD",
-      profileSummaryLabel: "What I Actually Build",
+      snapshotHeader: "PROFILE // LIVE SYSTEM PIPELINE",
+      snapshotBadge: "RUNNING 24/7",
+      profileSummaryLabel: "What I Build",
       profileSummary:
-        "Instead of manual spreadsheets and disconnected tools, I engineer unified ecosystems. Whether it's a FastAPI backend, a multi-bot Telegram command center, a real-time Supabase web dashboard, or an automated XAUUSD execution pipeline — I build systems designed to run reliably 24/7. I also build indicator for trading system",
-      focusAreasLabel: "Core Tech & Expertise",
+        "Trading automation, MIB portals and AI systems engineered to run reliably around the clock.",
+      focusAreasLabel: "Core Capabilities",
       focusAreas: [
-        "Python & FastAPI Automation",
-        "Algorithmic Trading (MT5 / Pine Script)",
-        "AI Agents & Telegram Ecosystems",
-        "Full-Stack Web & Database (React / SQL)",
-        "API & Webhook Integrations",
-        "Web & Network Security Auditing",
+        "Trading Automation",
+        "MIB & Broker Portals",
+        "AI & Telegram Bots",
+        "Security-First Builds",
       ],
       interfaceMetaLabel: "System Status",
       interfaceMetaValue:
-        "Interactive Architecture Map — Click any module to inspect",
+        "TradingView / Broker API → Python Engine → MT5 / MIB Portal",
+      pipelineLabel: "LIVE SIGNAL PIPELINE",
+      pipelineStages: [
+        "TradingView / Broker API",
+        "Python Engine",
+        "MT5 / MIB Portal",
+      ],
+    },
+    showcase: {
+      eyebrow: "DEPLOYED SYSTEMS // VISUAL SHOWCASE",
+      title: "Systems Built, Shipped & Running",
+      description:
+        "A quick look at four working systems spanning broker portals, algorithmic trading, execution automation and community AI.",
+      viewDetailsCta: "View Details",
+    },
+    portals: {
+      eyebrow: "QUICK ACCESS // EXPLORE THE WORK",
+      title: "Go Straight to What Matters",
+      description:
+        "Three entry points for busy decision-makers: system proof, hands-on simulation and security architecture.",
+      items: [
+        {
+          id: "projects",
+          title: "Systems & Projects",
+          description:
+            "Four documented systems with architecture, controls and honest status boundaries.",
+          cta: "View Systems",
+        },
+        {
+          id: "sandbox",
+          title: "Interactive Sandbox",
+          description:
+            "Try the risk engine, ledger audit and guardrail simulators — no signup, no network.",
+          cta: "Open Sandbox",
+        },
+        {
+          id: "security",
+          title: "Security Architecture",
+          description:
+            "How data, inputs and secrets are protected across every layer.",
+          cta: "Review Security",
+        },
+      ],
     },
     topology: {
       eyebrow: "03 // SYSTEM TOPOLOGY",
@@ -315,14 +365,24 @@ export const enMessages: Messages = {
     },
     contact: {
       badge: "ROUTE: /en/contact",
-      eyebrow: "PROFESSIONAL ENQUIRY // SHELL",
-      title: "Contact & Executive Brief",
+      eyebrow: "DIRECT CHANNELS",
+      title: "Let’s Build Something That Runs 24/7",
       description:
-        "Official contact channels and controlled Executive Brief request workflow.",
+        "Have a system to build, a workflow to automate or a trading operation to streamline? Reach out directly or request the Executive Brief.",
       pendingNote:
-        "Verified direct contact details will be published upon owner confirmation. You can preview the Executive Brief request modal now.",
+        "All channels below are verified and active.",
       requestBriefCta: "Download Executive Brief",
       backHomeCta: "Return to English Home",
+      channelsHeading: "Direct Channels",
+      channelsDescription:
+        "Pick the channel that suits you — I usually reply within a few hours.",
+      briefHeading: "Executive Brief Request",
+      briefDescription:
+        "Get a concise PDF summary of systems built, architecture approach and how I can help your team.",
+      briefNote:
+        "Verified email confirmation required before private PDF delivery. Typically fulfilled within 24 hours.",
+      availabilityNote:
+        "Based in Selangor, Malaysia (UTC+8) • Open to system builds, automation and consulting.",
     },
     notFound: {
       badge: "UNRESOLVED",

@@ -3,12 +3,15 @@ import type { Messages } from "./types";
 export const msMessages: Messages = {
   meta: {
     siteName: "HAIRUL IQWAN // I.E",
-    homeTitle: "Hairul Iqwan | Systems Architect & AI Automation",
+    homeTitle: "Hairul Iqwan | Arkitek Sistem & Automasi AI",
     homeDescription:
-      "Saya mereka bentuk dan membangunkan sistem praktikal merangkumi automasi aliran kerja, teknologi kuantitatif, infrastruktur web dan AI gunaan.",
+      "Automasi dagangan, portal MIB dan sistem AI yang dibina untuk beroperasi 24/7 — hasil kejuruteraan Hairul Iqwan.",
     projectsTitle: "Kajian Kes Kejuruteraan | HAIRUL IQWAN // I.E",
     projectsDescription:
       "Seni bina, kawalan operasi dan nota pelaksanaan bagi sistem OWLFX, QFX, AtommotA serta AI Gunaan.",
+    sandboxTitle: "Sandbox Interaktif | HAIRUL IQWAN // I.E",
+    sandboxDescription:
+      "Simulasi langsung enjin risiko QFX, logik audit ledger dan kawalan guardrail.",
     securityTitle: "Kejuruteraan & Postur Keselamatan | HAIRUL IQWAN // I.E",
     securityDescription:
       "Sempadan kepercayaan, prinsip frontend tanpa rahsia, pengendalian input dan seni bina Content Security Policy.",
@@ -18,12 +21,7 @@ export const msMessages: Messages = {
   },
   accessibility: {
     skipToContent: "Langkau ke kandungan utama",
-  },
-  telemetry: {
-    statusLabel: "H.I PORTFOLIO",
-    regionLabel: "WILAYAH: MY / UTC+8",
-    buildLabel: "BINAAN: v4.0",
-    modeLabel: "MOD: DEMONSTRASI",
+    backToTop: "Kembali ke atas",
   },
   nav: {
     primaryNavLabel: "Navigasi utama",
@@ -33,7 +31,7 @@ export const msMessages: Messages = {
     sandbox: "Uji Sistem",
     security: "Keselamatan",
     contact: "Hubungi",
-    executiveBrief: "Dapatkan Profil Eksekutif",
+    executiveBrief: "Hubungi Saya",
     linkedin: "LinkedIn",
     github: "GitHub",
     menuOpen: "Buka menu navigasi",
@@ -94,6 +92,17 @@ export const msMessages: Messages = {
       deliveryStatusLabel: "Status Penghantaran",
       refreshStatusButton: "SEMAK STATUS",
       newRequestButton: "PERMINTAAN BAHARU",
+      deliveryModeLive: "PENYEDIA LANGSUNG",
+      deliveryModeMock: "PENYESUAI MOCK",
+      statusValues: {
+        PENDING_VERIFICATION: "Menunggu Pengesahan",
+        VERIFIED: "Disahkan",
+        QUEUED: "Dalam Baris Gilir",
+        SENT: "Dihantar",
+        FAILED_RETRYABLE: "Cubaan Semula Gagal",
+        MANUAL_FOLLOW_UP: "Tindakan Susulan Manual",
+        EXPIRED: "Tamat Tempoh",
+      },
     },
     states: {
       previewNotice:
@@ -120,33 +129,74 @@ export const msMessages: Messages = {
     // ==========================================
     hero: {
       eyebrow: "AUTOMASI SISTEM, ALGO TRADING & AI // MALAYSIA",
-      headline: "Saya Tukar Kerja Manual & Rumit Jadi Sistem Automatik.",
+      headline: "Automasi Dagangan, Portal MIB & Sistem AI Yang Beroperasi 24/7.",
       supportingCopy:
-        "Hai, saya Hairul Iqwan. Saya membina sistem perisian menyeluruh yang menjimatkan masa dan melancarkan operasi — merangkumi automasi Python, bot AI Telegram, portal web full-stack, sistem dagangan algoritmik (MT5 & TradingView) serta audit keselamatan siber.",
+        "Saya membina automasi Python, portal sedia-broker dan pipeline dagangan algoritmik yang menghapuskan kerja manual serta memastikan operasi berjalan tanpa henti.",
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",
-      primaryCta: "TEROKAI SISTEM SAYA",
-      secondaryCta: "MUAT TURUN PROFIL / CV",
+      primaryCta: "Terokai Projek",
+      secondaryCta: "Cuba Sandbox Langsung",
+      briefCta: "Muat Turun Profil Eksekutif",
       projectsLink: "Lihat Kajian Kes",
       securityLink: "Tahap Keselamatan",
       linksPendingNote:
         "Berpangkalan di Malaysia • Terbuka untuk projek pembangunan sistem, automasi & konsultasi teknikal.",
-      snapshotHeader: "KEPAKARAN // SEKALI PANDANG",
-      snapshotBadge: "SEDIA BERKHIDMAT",
+      snapshotHeader: "PROFIL // PIPELINE SISTEM LANGSUNG",
+      snapshotBadge: "BEROPERASI 24/7",
       profileSummaryLabel: "Apa Yang Saya Bina",
       profileSummary:
-        "Saya menggabungkan platform yang terpisah menjadi satu ekosistem pintar. Daripada backend FastAPI, ekosistem bot Telegram, papan pemuka web Supabase masa nyata, hinggalah ke enjin pelaksanaan dagangan automatik — setiap sistem dibina untuk beroperasi secara stabil 24/7. Saya juga boleh membina indicator untuk tujuan dagangan.",
-      focusAreasLabel: "Teknologi & Kepakaran Utama",
+        "Automasi dagangan, portal MIB dan sistem AI yang direka untuk beroperasi dengan stabil sepanjang masa.",
+      focusAreasLabel: "Keupayaan Utama",
       focusAreas: [
-        "Automasi Python & FastAPI",
-        "Sistem Algo Trading (MT5 / Pine Script)",
-        "Ejen AI & Ekosistem Bot Telegram",
-        "Pembangunan Web & Pangkalan Data",
-        "Integrasi API & Webhook",
-        "Audit Keselamatan Web & Rangkaian",
+        "Automasi Dagangan",
+        "Portal MIB & Broker",
+        "Bot AI & Telegram",
+        "Sistem Terjamin Selamat",
       ],
-      interfaceMetaLabel: "Mod Antaramuka",
+      interfaceMetaLabel: "Status Sistem",
       interfaceMetaValue:
-        "Peta seni bina interaktif — Klik mana-mana modul untuk lihat detail",
+        "TradingView / Broker API → Enjin Python → MT5 / Portal MIB",
+      pipelineLabel: "PIPELINE ISYARAT LANGSUNG",
+      pipelineStages: [
+        "TradingView / Broker API",
+        "Enjin Python",
+        "MT5 / Portal MIB",
+      ],
+    },
+    showcase: {
+      eyebrow: "SISTEM TERBUKTI // PAPARAN VISUAL",
+      title: "Sistem Yang Dibina & Beroperasi",
+      description:
+        "Gambaran pantas empat sistem berfungsi merangkumi portal broker, dagangan algoritmik, automasi pelaksanaan dan AI komuniti.",
+      viewDetailsCta: "Lihat Butiran",
+    },
+    portals: {
+      eyebrow: "AKSES PANTAS // TEROKAI HASIL KERJA",
+      title: "Terus Ke Perkara Yang Penting",
+      description:
+        "Tiga pintu masuk untuk pembuat keputusan: bukti sistem, simulasi langsung dan seni bina keselamatan.",
+      items: [
+        {
+          id: "projects",
+          title: "Sistem & Projek",
+          description:
+            "Empat sistem terdokumentasi dengan seni bina, kawalan dan sempadan status yang jujur.",
+          cta: "Lihat Sistem",
+        },
+        {
+          id: "sandbox",
+          title: "Sandbox Interaktif",
+          description:
+            "Cuba enjin risiko, audit ledger dan simulator guardrail — tanpa pendaftaran, tanpa rangkaian.",
+          cta: "Buka Sandbox",
+        },
+        {
+          id: "security",
+          title: "Seni Bina Keselamatan",
+          description:
+            "Bagaimana data, input dan rahsia dilindungi pada setiap lapisan.",
+          cta: "Semak Keselamatan",
+        },
+      ],
     },
     topology: {
       eyebrow: "03 // TOPOLOGI SISTEM",
@@ -316,14 +366,23 @@ export const msMessages: Messages = {
     },
     contact: {
       badge: "LALUAN: /ms/contact",
-      eyebrow: "PERTANYAAN PROFESIONAL // RANGKA",
-      title: "Hubungi & Profil Eksekutif",
+      eyebrow: "SALURAN TERUS",
+      title: "Mari Bina Sesuatu Yang Beroperasi 24/7",
       description:
-        "Saluran hubungan rasmi dan aliran permintaan Profil Eksekutif secara terkawal.",
-      pendingNote:
-        "Maklumat hubungan terus yang disahkan akan diterbitkan selepas pengesahan pemilik. Anda boleh mencuba modal permintaan Profil Eksekutif sekarang.",
-      requestBriefCta: "Dapatkan Profil Eksekutif",
+        "Ada sistem untuk dibina, aliran kerja untuk diautomasikan atau operasi dagangan untuk dilancarkan? Hubungi terus atau minta Profil Eksekutif.",
+      pendingNote: "Semua saluran di bawah telah disahkan dan aktif.",
+      requestBriefCta: "Muat Turun Profil Eksekutif",
       backHomeCta: "Kembali ke Laman Utama BM",
+      channelsHeading: "Saluran Terus",
+      channelsDescription:
+        "Pilih saluran yang sesuai — saya biasanya membalas dalam beberapa jam.",
+      briefHeading: "Permintaan Profil Eksekutif",
+      briefDescription:
+        "Dapatkan ringkasan PDF padat tentang sistem dibina, pendekatan seni bina dan cara saya boleh membantu pasukan anda.",
+      briefNote:
+        "Pengesahan emel diperlukan sebelum penghantaran PDF peribadi. Biasanya dipenuhi dalam tempoh 24 jam.",
+      availabilityNote:
+        "Berpangkalan di Selangor, Malaysia (UTC+8) • Terbuka untuk pembinaan sistem, automasi dan konsultasi.",
     },
     notFound: {
       badge: "TIDAK DITEMUI",

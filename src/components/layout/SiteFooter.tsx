@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui";
 import type { Messages } from "@/data/messages";
+import { getPrimaryNavItems } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
 import { buildLocalePath } from "@/lib/i18n";
 import type { SupportedLocale } from "@/types/project";
@@ -13,19 +14,7 @@ export interface SiteFooterProps {
 
 export function SiteFooter({ locale, messages }: SiteFooterProps) {
   const homePath = buildLocalePath(locale);
-  const navItems = [
-    { label: messages.nav.systems, href: `${homePath}#systems` },
-    {
-      label: messages.nav.projects,
-      href: buildLocalePath(locale, "/projects"),
-    },
-    { label: messages.nav.sandbox, href: `${homePath}#sandbox` },
-    {
-      label: messages.nav.security,
-      href: buildLocalePath(locale, "/security"),
-    },
-    { label: messages.nav.contact, href: buildLocalePath(locale, "/contact") },
-  ];
+  const navItems = getPrimaryNavItems(locale);
 
   const socialItems = [
     siteConfig.linkedinUrl
@@ -37,39 +26,42 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
   ].filter((item): item is { label: string; href: string } => item !== null);
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <footer className="relative isolate z-10 overflow-hidden border-t border-white/10 bg-[#070B14]/85 backdrop-blur-xl">
       {/* Top Specular Hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/40 to-transparent"
       />
-
-      {/* Ambient Telemetry Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
-      >
-        <div className="h-[18rem] w-[42rem] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.08)_0%,transparent_70%)] blur-3xl" />
-      </div>
 
       <Container>
         <div className="grid gap-10 py-12 md:grid-cols-12 md:gap-8 md:py-14">
           {/* Column 1: Brand Lockup & Positioning */}
           <div className="flex flex-col gap-5 md:col-span-5">
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-1 shrink-0 rounded-full bg-gradient-to-b from-[var(--accent-gold)] via-[var(--accent-gold)]/60 to-transparent"
-              />
-              <div className="flex flex-col gap-0.5">
-                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--text-primary)] sm:text-sm">
+            <Link
+              href={homePath}
+              className="group inline-flex w-fit items-center gap-3 rounded-xl py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
+            >
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-950 ring-1 ring-amber-400/40 transition-[box-shadow] duration-200 group-hover:ring-2 group-hover:ring-amber-300/60">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/iqwanengine.webp"
+                  alt=""
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-200 group-hover:text-[var(--accent-gold)] sm:text-sm">
                   {siteConfig.brandLockup}
-                </p>
-                <p className="font-mono text-[10px] tracking-[0.13em] text-[var(--accent-gold)]">
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.13em] text-[var(--accent-gold)]">
                   {siteConfig.brandSubtitle}
-                </p>
-              </div>
-            </div>
+                </span>
+              </span>
+            </Link>
 
             <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
               {messages.footer.positioning}
@@ -88,20 +80,20 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
               </h2>
               <span
                 aria-hidden="true"
-                className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
+                className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent"
               />
             </div>
 
             <ul className="flex flex-col gap-1.5">
               {navItems.map((item) => (
-                <li key={item.href}>
+                <li key={item.key}>
                   <Link
                     href={item.href}
                     className="group inline-flex items-center gap-2 rounded-[var(--radius-sm)] py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                   >
                     <span
                       aria-hidden="true"
-                      className="text-[10px] text-[var(--border-active)] transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--accent-gold)]"
+                      className="text-[10px] text-[var(--border-active)] transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--accent-cyan)]"
                     >
                       ▸
                     </span>
@@ -124,7 +116,7 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
               </h2>
               <span
                 aria-hidden="true"
-                className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
+                className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent"
               />
             </div>
 
@@ -139,7 +131,7 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-all duration-150 hover:border-[var(--accent-gold)]/55 hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-900/55 px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] backdrop-blur-md transition-all duration-150 hover:border-sky-400/35 hover:bg-slate-900/75 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
                   <span>{item.label}</span>
                   <span
@@ -152,16 +144,10 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
               ))}
             </div>
 
-            {socialItems.length === 0 ? (
-              <p className="font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
-                {messages.footer.socialPendingNote}
-              </p>
-            ) : null}
-
-            <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3.5 py-3">
+            <div className="glass-panel relative overflow-hidden rounded-lg px-3.5 py-3">
               <div
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/70"
+                className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-cyan)]/70"
               />
               <p className="pl-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
                 {messages.footer.privacyNote}
@@ -170,12 +156,12 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Bottom Telemetry Copyright Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] py-5">
+        {/* Bottom Copyright Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-5">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
             />
             <p className="font-mono text-[11px] tracking-wide text-[var(--text-muted)]">
               {messages.footer.copyright}
@@ -183,7 +169,7 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
           </div>
           <span
             aria-hidden="true"
-            className="hidden h-px w-24 bg-gradient-to-r from-transparent via-[var(--accent-gold)]/40 to-transparent sm:block"
+            className="hidden h-px w-24 bg-gradient-to-r from-transparent via-[var(--accent-cyan)]/35 to-transparent sm:block"
           />
         </div>
       </Container>

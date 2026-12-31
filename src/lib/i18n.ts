@@ -10,6 +10,7 @@ export const SUPPORTED_LOCALES: readonly SupportedLocale[] = ['en', 'ms'] as con
 export const TRANSLATED_ROUTE_SEGMENTS = [
   '',
   '/projects',
+  '/sandbox',
   '/security',
   '/contact',
 ] as const;

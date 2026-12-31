@@ -29,12 +29,12 @@ const PROFILE_MEDIA_BY_LOCALE: Record<"en" | "ms", ProfileMediaItem> = {
   en: {
     avatarUrl: "/project/H.I Profile.png",
     name: "Hairul Iqwan",
-    role: "Systems Architect & AI Automation Engineer",
+    role: "Full-Stack Agentic Systems Engineer",
   },
   ms: {
     avatarUrl: "/project/H.I Profile.png",
     name: "Hairul Iqwan",
-    role: "Arkitek Sistem & Jurutera Automasi AI",
+    role: "Arkitek Sistem & Automasi Sistem AI",
   },
 };
 
@@ -187,7 +187,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       id: "owlfx-web",
       category: "FINTECH & WEB",
       title: "Ekosistem & Infrastruktur Web Rasmi OWLFX",
-      status: "LIVE PRODUCTION",
+      status: "PRODUKSI LANGSUNG",
       liveUrl: "https://owlfx.my",
       images: ["/project/owlfx.my 1.png", "/project/owlfx.my 2.png"],
       metrics: "5,840+ Trader Aktif • 14 Negeri • $18.4J+ Jumlah Dagangan",
@@ -199,7 +199,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       id: "owlfx-crm",
       category: "FINTECH & WEB",
       title: "Portal CRM & Clearance Desk (OWLFX × VT Market)",
-      status: "LIVE PRODUCTION",
+      status: "PRODUKSI LANGSUNG",
       liveUrl: "https://dashboard.owlfx.my/",
       images: ["/project/dashboard 1.png", "/project/dashboard 2.png"],
       metrics: "Kawalan Akses Multi-Peranan • Pengesahan Klien Masa Nyata",
@@ -235,7 +235,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       id: "owlalgo-tv",
       category: "ALGO & QUANT",
       title: "Enjin Kuantitatif Multi-Timeframe OWLALGO",
-      status: "PUBLISHED SCRIPT",
+      status: "SKRIP DITERBITKAN",
       liveUrl: "https://www.tradingview.com/script/2ZIMV08M-OWLALGO/",
       images: ["/project/TV 1.png", "/project/TV 2.png"],
       metrics: "Analisis SMC (M5–1H) • Struktur Pasaran XAUUSD Masa Nyata",
@@ -274,7 +274,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       id: "ai-recruiter",
       category: "AI & AUTOMATION",
       title: "Terminal Interaktif AI Recruiter IqwanEngine",
-      status: "DEPLOYED",
+      status: "DILANCARKAN",
       images: [
         "/project/Ai Recruitment 1.png",
         "/project/Ai Recruitment 2.png",

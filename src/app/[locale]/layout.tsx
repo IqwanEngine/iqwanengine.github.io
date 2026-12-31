@@ -3,9 +3,11 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { BackToTopButton } from "@/components/layout/BackToTopButton";
+import { ScrollToTopOnRoute } from "@/components/layout/ScrollToTopOnRoute";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { TelemetryBar } from "@/components/layout/TelemetryBar";
+import { NeuralBackdrop } from "@/components/visuals/NeuralBackdrop";
 import { getMessages } from "@/data/messages";
 import { isSupportedLocale } from "@/lib/i18n";
 import { createLocalizedMetadata } from "@/lib/metadata";
@@ -62,13 +64,15 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="flex min-h-screen flex-col overflow-x-hidden bg-[var(--bg-obsidian)] font-sans text-[var(--text-primary)] antialiased">
-        <TelemetryBar messages={messages.telemetry} />
+      <body className="relative isolate flex min-h-screen flex-col overflow-x-hidden bg-[var(--bg-obsidian)] font-sans text-[var(--text-primary)] antialiased">
+        <NeuralBackdrop className="fixed inset-0 z-0 opacity-60" />
         <SiteHeader locale={locale} messages={messages} />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="relative z-10 flex-1">
           {children}
         </main>
         <SiteFooter locale={locale} messages={messages} />
+        <ScrollToTopOnRoute />
+        <BackToTopButton label={messages.accessibility.backToTop} />
       </body>
     </html>
   );

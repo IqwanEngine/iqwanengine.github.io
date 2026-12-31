@@ -4,9 +4,9 @@ import { cn } from '@/lib/cn';
 export type CardSurface = 'surface' | 'elevated' | 'obsidian';
 
 const surfaceClasses: Record<CardSurface, string> = {
-  surface: 'bg-[var(--bg-surface)]',
-  elevated: 'bg-[var(--bg-elevated)]',
-  obsidian: 'bg-[var(--bg-obsidian)]',
+  surface: 'bg-slate-900/55',
+  elevated: 'bg-slate-800/60',
+  obsidian: 'bg-slate-950/60',
 };
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
@@ -25,10 +25,10 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-[var(--radius-md)] border border-[var(--border-hairline)]',
+        'glass-panel rounded-xl',
         surfaceClasses[surface],
         interactive &&
-          'transition-colors duration-150 hover:border-[var(--border-active)]',
+          'transition-colors duration-150 hover:border-sky-400/35',
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ export function CardHeader({
 }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col gap-1.5 p-5 sm:p-6', className)}
+      className={cn('flex flex-col gap-1.5 p-4 sm:p-6', className)}
       {...props}
     >
       {children}

@@ -17,6 +17,7 @@ import { buildLocalePath } from "@/lib/i18n";
 import type { CaseStudy, SupportedLocale } from "@/types/project";
 import { DataFlowDiagram } from "./DataFlowDiagram";
 import { ProjectCard } from "./ProjectCard";
+import { CLEAN_STATUS_VARIANTS } from "./projectMeta";
 
 export interface CaseStudySectionProps {
   locale: SupportedLocale;
@@ -172,9 +173,9 @@ interface CaseStudyArticleProps {
   labels: ReturnType<typeof getCaseStudiesSectionLabels>;
 }
 
-function CaseStudyArticle({ study, labels }: CaseStudyArticleProps) {
-  const statusVariant = STATUS_BADGE_VARIANTS[study.status];
-  const statusText = labels.statusLabels[study.status];
+export function CaseStudyArticle({ study, labels }: CaseStudyArticleProps) {
+  const statusVariant = CLEAN_STATUS_VARIANTS[study.status];
+  const statusText = labels.statusCleanLabels[study.status];
 
   return (
     <article
@@ -191,7 +192,7 @@ function CaseStudyArticle({ study, labels }: CaseStudyArticleProps) {
           }
         />
 
-        <PanelBody className="relative flex flex-col gap-9 overflow-hidden p-5 sm:p-8">
+        <PanelBody className="relative flex flex-col gap-9 overflow-hidden p-4 sm:p-6">
           {/* Top Specular Hairline */}
           <div
             aria-hidden="true"
@@ -350,7 +351,8 @@ function CaseStudyArticle({ study, labels }: CaseStudyArticleProps) {
               <h4 className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[var(--text-muted)] uppercase">
                 {labels.fields.components}
               </h4>
-              <div className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]">
+              {/* Components — desktop table */}
+              <div className="hidden overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] md:block">
                 <table className="w-full min-w-[580px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
@@ -392,6 +394,33 @@ function CaseStudyArticle({ study, labels }: CaseStudyArticleProps) {
                   </tbody>
                 </table>
               </div>
+
+              {/* Components — stacked cards on mobile */}
+              <ul className="grid gap-2.5 md:hidden">
+                {study.architecture.components.map((component) => {
+                  const compStatus = component.status ?? study.status;
+                  return (
+                    <li
+                      key={component.name}
+                      className="flex flex-col gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold break-words text-[var(--accent-gold)]">
+                          {component.name}
+                        </span>
+                        <TelemetryBadge
+                          variant={STATUS_BADGE_VARIANTS[compStatus]}
+                        >
+                          {labels.statusLabels[compStatus]}
+                        </TelemetryBadge>
+                      </div>
+                      <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {component.role}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
             {/* Diagrams */}
@@ -429,7 +458,8 @@ function CaseStudyArticle({ study, labels }: CaseStudyArticleProps) {
                   </p>
                 </div>
 
-                <div className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/35">
+                {/* Migration table — desktop */}
+                <div className="hidden overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/35 md:block">
                   <table className="w-full min-w-[540px] border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
@@ -464,6 +494,28 @@ function CaseStudyArticle({ study, labels }: CaseStudyArticleProps) {
                     </tbody>
                   </table>
                 </div>
+
+                {/* Migration — stacked cards on mobile */}
+                <ul className="grid gap-2.5 md:hidden">
+                  {study.architecture.migrationPath.rows.map((row) => (
+                    <li
+                      key={row.stage}
+                      className="flex flex-col gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/35 p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-[var(--accent-gold)]">
+                          {row.stage}
+                        </span>
+                        <span className="text-xs font-medium text-[var(--text-primary)]">
+                          {row.deploymentChoice}
+                        </span>
+                      </div>
+                      <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                        {row.description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
 
                 <div className="space-y-2.5 border-t border-[var(--border-hairline)] pt-4 pl-1.5">
                   <h5 className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[var(--text-muted)] uppercase">

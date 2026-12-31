@@ -36,8 +36,8 @@ export function DirectContactBar({ locale = "en" }: DirectContactBarProps) {
         href={CONTACT_CHANNELS.getWhatsAppUrl(isMalay ? "bm" : "en")}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp Direct"
-        title="WhatsApp Direct (+6017-213 5172)"
+        aria-label={isMalay ? "WhatsApp Terus" : "WhatsApp Direct"}
+        title={`${isMalay ? "WhatsApp Terus" : "WhatsApp Direct"} (+6017-213 5172)`}
         className={`${iconBtnBase} hover:border-emerald-500/60 hover:bg-emerald-500/10 hover:text-emerald-400`}
       >
         <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
@@ -91,8 +91,8 @@ export function DirectContactBar({ locale = "en" }: DirectContactBarProps) {
       <button
         type="button"
         onClick={handleCopyEmail}
-        aria-label="Copy Email Address"
-        title={`Copy Email: ${CONTACT_CHANNELS.email}`}
+        aria-label={isMalay ? "Salin Alamat Emel" : "Copy Email Address"}
+        title={`${isMalay ? "Salin Emel" : "Copy Email"}: ${CONTACT_CHANNELS.email}`}
         className={`${iconBtnBase} ${
           copied
             ? "border-emerald-500/70 bg-emerald-500/15 text-emerald-400"

@@ -7,13 +7,13 @@ const variantClasses: Record<BadgeVariant, string> = {
   neutral:
     'border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]',
   gold:
-    'border-[rgb(212_175_55_/_40%)] bg-[var(--accent-gold-dim)] text-[var(--accent-gold)]',
+    'border-[rgb(229_185_76_/_40%)] bg-[var(--accent-gold-dim)] text-[var(--accent-gold)]',
   operational:
     'border-[rgb(16_185_129_/_40%)] bg-[var(--status-operational-dim)] text-[var(--status-operational)]',
   warning:
     'border-[rgb(245_158_11_/_40%)] bg-[var(--status-warning-dim)] text-[var(--status-warning)]',
   blocked:
-    'border-[rgb(239_68_68_/_40%)] bg-[var(--status-blocked-dim)] text-[var(--status-blocked)]',
+    'border-[rgb(244_63_94_/_40%)] bg-[var(--status-blocked-dim)] text-[var(--status-blocked)]',
 };
 
 const indicatorShapes: Record<BadgeVariant, string> = {

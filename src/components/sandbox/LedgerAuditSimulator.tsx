@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Panel,
@@ -11,41 +11,79 @@ import {
 } from "@/components/ui";
 import {
   LEDGER_DEFAULT_AUDIT_TIMESTAMP,
+  SYNTHETIC_LEDGER_CLEAN_RECORDS,
   SYNTHETIC_LEDGER_RECORDS,
   type SandboxSectionCopy,
 } from "@/data/sandbox-mock-data";
 import { runLedgerReconciliation } from "@/lib/sandbox-engine";
 import type { SupportedLocale } from "@/types/project";
-import type { LedgerSimulationResult } from "@/types/sandbox";
+import type {
+  LedgerSimulationResult,
+  SyntheticLedgerRecord,
+} from "@/types/sandbox";
+import { SandboxAccordion } from "./SandboxAccordion";
+import { SandboxVerdictBanner } from "./SandboxVerdictBanner";
 
 export interface LedgerAuditSimulatorProps {
   locale: SupportedLocale;
   copy: SandboxSectionCopy["moduleB"];
-  simulationBanner: string;
+  sharedCopy: SandboxSectionCopy;
+  simulationBanner?: string;
 }
+
+type LedgerScenario = "seeded" | "clean";
 
 export function LedgerAuditSimulator({
   locale,
   copy,
-  simulationBanner,
+  sharedCopy,
 }: LedgerAuditSimulatorProps) {
-  const [auditResult, setAuditResult] = useState<LedgerSimulationResult | null>(
-    null,
-  );
+  const [scenario, setScenario] = useState<LedgerScenario>("seeded");
+  const [auditResult, setAuditResult] =
+    useState<LedgerSimulationResult | null>(null);
+  const [activePreset, setActivePreset] = useState<LedgerScenario | null>(null);
   const [copied, setCopied] = useState(false);
+  const [runCount, setRunCount] = useState(0);
+  const [resetNotice, setResetNotice] = useState(0);
 
-  const handleReset = () => {
-    setAuditResult(null);
+  useEffect(() => {
+    if (!resetNotice) return;
+    const timer = window.setTimeout(() => setResetNotice(0), 1800);
+    return () => window.clearTimeout(timer);
+  }, [resetNotice]);
+
+  const recordsFor = (target: LedgerScenario): SyntheticLedgerRecord[] =>
+    target === "clean"
+      ? SYNTHETIC_LEDGER_CLEAN_RECORDS
+      : SYNTHETIC_LEDGER_RECORDS;
+
+  const runAudit = (target: LedgerScenario) => {
+    const result = runLedgerReconciliation(
+      recordsFor(target),
+      LEDGER_DEFAULT_AUDIT_TIMESTAMP,
+    );
+    setScenario(target);
+    setAuditResult(result);
     setCopied(false);
+    setRunCount((prev) => prev + 1);
+  };
+
+  const handlePreset = (target: LedgerScenario) => {
+    setActivePreset(target);
+    runAudit(target);
   };
 
   const handleRunAudit = () => {
-    const result = runLedgerReconciliation(
-      SYNTHETIC_LEDGER_RECORDS,
-      LEDGER_DEFAULT_AUDIT_TIMESTAMP,
-    );
-    setAuditResult(result);
+    setActivePreset(scenario);
+    runAudit(scenario);
+  };
+
+  const handleReset = () => {
+    setScenario("seeded");
+    setAuditResult(null);
+    setActivePreset(null);
     setCopied(false);
+    setResetNotice((prev) => prev + 1);
   };
 
   const handleCopyReport = async () => {
@@ -55,11 +93,27 @@ export function LedgerAuditSimulator({
         await navigator.clipboard.writeText(auditResult.reportJson);
       }
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(true);
     }
   };
+
+  const reconcileRecord = (rawRecord: SyntheticLedgerRecord) =>
+    auditResult?.reconciledRecords.find(
+      (record) => record.record_id === rawRecord.record_id,
+    );
+
+  const records = recordsFor(scenario);
+  const hasDiscrepancy =
+    (auditResult?.report.summary.discrepancy_count ?? 0) > 0;
+
+  const statusLabel = (status: "MATCHED" | "DISCREPANCY_FLAGGED" | "PENDING") =>
+    status === "MATCHED"
+      ? copy.statusMatched
+      : status === "DISCREPANCY_FLAGGED"
+        ? copy.statusDiscrepancy
+        : copy.statusPending;
 
   return (
     <Panel className="overflow-hidden border-[var(--border-active)] bg-[var(--bg-surface)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
@@ -70,103 +124,221 @@ export function LedgerAuditSimulator({
         }
       />
 
-      <PanelBody className="relative flex flex-col gap-6 overflow-hidden p-5 sm:p-7">
-        {/* Top Specular Hairline */}
+      <PanelBody className="relative flex flex-col gap-5 overflow-hidden p-4 sm:p-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/45 to-transparent"
         />
 
-        {/* Mandatory Simulation Mode Banner */}
-        <div
-          role="note"
-          className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-dim)] px-4 py-3"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]"
-          />
-          <div className="flex items-start gap-2.5 pl-1">
-            <span
-              aria-hidden="true"
-              className="relative mt-1 flex h-2 w-2 shrink-0"
-            >
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-gold)] opacity-55" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-gold)]" />
-            </span>
-            <p className="font-mono text-xs leading-relaxed text-[var(--accent-gold)]">
-              {simulationBanner}
-            </p>
-          </div>
-        </div>
-
-        {/* Module Header */}
-        <div className="max-w-3xl space-y-2">
-          <h3 className="text-lg font-semibold tracking-tight text-[var(--text-primary)] sm:text-xl">
+        <div className="max-w-3xl space-y-1.5">
+          <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)] sm:text-lg">
             {copy.title}
           </h3>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+          <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
             {copy.subtitle}
           </p>
         </div>
 
-        {/* Synthetic Dataset & Formula Header */}
-        <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
-          <div
+        <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3.5 py-2.5">
+          <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/70"
+            className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/75"
           />
-          <p className="pl-1.5 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+          <p className="pl-1.5 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
             {copy.syntheticDatasetNote}
           </p>
-          <div className="shrink-0 rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs shadow-inner">
-            <span className="text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
-              {copy.formulaLabel}{" "}
-            </span>
-            <span className="font-semibold text-[var(--accent-gold)]">
-              {copy.formulaExpression}
-            </span>
+        </div>
+
+        {/* Presets + Actions */}
+        <div className="flex flex-col gap-4 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
+              />
+              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                {copy.presetsLabel}
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {(
+                [
+                  { key: "seeded" as const, label: copy.presetSeeded },
+                  { key: "clean" as const, label: copy.presetClean },
+                ]
+              ).map((preset) => {
+                const isSelected = activePreset === preset.key;
+                return (
+                  <button
+                    key={preset.key}
+                    type="button"
+                    onClick={() => handlePreset(preset.key)}
+                    aria-pressed={isSelected}
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[11px] font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
+                      isSelected
+                        ? "border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[#070b14] shadow-[0_0_18px_-8px_rgba(229,185,76,0.65)]"
+                        : "border-[var(--border-active)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/60 hover:text-[var(--accent-gold)]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                        isSelected
+                          ? "bg-[#070b14]"
+                          : "bg-[var(--accent-gold)]/70"
+                      }`}
+                    />
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-3.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Button
+                type="button"
+                variant="primary"
+                size="md"
+                className="min-h-[44px] px-5 font-semibold"
+                onClick={handleRunAudit}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="h-3.5 w-3.5"
+                  fill="currentColor"
+                >
+                  <path d="M4 2.5v11l9-5.5-9-5.5Z" />
+                </svg>
+                {copy.runAuditButton}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                className="min-h-[44px] px-4"
+                onClick={handleReset}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4.5 8A6 6 0 1 1 5 13.5M4.5 8V4.5M4.5 8H8" />
+                </svg>
+                {copy.resetButton}
+              </Button>
+            </div>
+
+            <div aria-live="polite" className="shrink-0">
+              <TelemetryBadge variant={auditResult ? "operational" : "neutral"}>
+                {auditResult ? copy.stateCompleteBadge : copy.stateIdleBadge}
+              </TelemetryBadge>
+            </div>
+          </div>
+
+          <div aria-live="polite" className="min-h-5">
+            {resetNotice > 0 ? (
+              <p
+                key={resetNotice}
+                className="sandbox-reset-flash inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-dim)] px-3 py-1.5 font-mono text-[11px] text-[var(--accent-gold)]"
+              >
+                {sharedCopy.resetFeedback}
+              </p>
+            ) : null}
           </div>
         </div>
 
-        {/* Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-4 py-3">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Button
-              type="button"
-              variant="primary"
-              size="sm"
-              onClick={handleRunAudit}
-            >
-              {copy.runAuditButton}
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              disabled={!auditResult}
-              onClick={handleCopyReport}
-            >
-              {copied ? copy.copiedFeedback : copy.copyReportButton}
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={handleReset}
-            >
-              {copy.resetButton}
-            </Button>
-          </div>
+        {/* Verdict Banner */}
+        {auditResult ? (
+          <SandboxVerdictBanner
+            key={runCount}
+            tone={hasDiscrepancy ? "danger" : "success"}
+            label={sharedCopy.verdictLabel}
+            verdict={
+              hasDiscrepancy
+                ? sharedCopy.verdictDiscrepancy
+                : sharedCopy.verdictMatched
+            }
+            headline={
+              hasDiscrepancy
+                ? copy.verdictHeadlineDiscrepancy
+                : copy.verdictHeadlineMatched
+            }
+          >
+            <dl className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
+                <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                  {copy.totalRecordsLabel}
+                </dt>
+                <dd className="tabular-nums mt-1 text-lg font-semibold text-[var(--text-primary)]">
+                  {auditResult.report.summary.total_records}
+                </dd>
+              </div>
+              <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
+                <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                  {copy.matchedCountLabel}
+                </dt>
+                <dd className="tabular-nums mt-1 text-lg font-semibold text-[var(--status-operational)]">
+                  {auditResult.report.summary.matched_count}
+                </dd>
+              </div>
+              <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
+                <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                  {copy.discrepancyCountLabel}
+                </dt>
+                <dd
+                  className={`tabular-nums mt-1 text-lg font-semibold ${
+                    hasDiscrepancy
+                      ? "text-[var(--status-blocked)]"
+                      : "text-[var(--status-operational)]"
+                  }`}
+                >
+                  {auditResult.report.summary.discrepancy_count}
+                </dd>
+              </div>
+              <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/55 bg-[var(--bg-elevated)] px-3.5 py-3">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]"
+                />
+                <div className="pl-1">
+                  <dt className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
+                    {copy.totalVarianceLabel}
+                  </dt>
+                  <dd className="tabular-nums mt-1 text-lg font-semibold text-[var(--accent-gold)]">
+                    $
+                    {auditResult.report.summary.total_absolute_variance.toFixed(
+                      2,
+                    )}
+                  </dd>
+                </div>
+              </div>
+            </dl>
+          </SandboxVerdictBanner>
+        ) : (
+          <SandboxVerdictBanner
+            tone="neutral"
+            label={sharedCopy.verdictLabel}
+            verdict={sharedCopy.verdictReady}
+            headline={copy.promptRunAudit}
+          />
+        )}
 
-          <div aria-live="polite" className="shrink-0">
-            <TelemetryBadge variant={auditResult ? "warning" : "neutral"}>
-              {auditResult ? copy.stateCompleteBadge : copy.stateIdleBadge}
-            </TelemetryBadge>
-          </div>
-        </div>
-
-        {/* Synthetic Records Table */}
+        {/* Dataset Table */}
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2.5">
             <span
@@ -182,8 +354,9 @@ export function LedgerAuditSimulator({
             />
           </div>
 
-          <div className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]">
-            <table className="w-full min-w-[640px] border-collapse text-left font-mono text-xs">
+          {/* Desktop Table */}
+          <div className="hidden overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] md:block">
+            <table className="w-full min-w-[680px] border-collapse text-left font-mono text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                   <th className="px-4 py-3 font-semibold">
@@ -203,10 +376,8 @@ export function LedgerAuditSimulator({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-hairline)]">
-                {SYNTHETIC_LEDGER_RECORDS.map((rawRecord) => {
-                  const reconciled = auditResult?.reconciledRecords.find(
-                    (r) => r.record_id === rawRecord.record_id,
-                  );
+                {records.map((rawRecord) => {
+                  const reconciled = reconcileRecord(rawRecord);
                   const isFlagged =
                     reconciled?.status === "DISCREPANCY_FLAGGED";
 
@@ -215,7 +386,7 @@ export function LedgerAuditSimulator({
                       key={rawRecord.record_id}
                       className={`align-top transition-colors duration-150 ${
                         isFlagged
-                          ? "bg-[var(--status-warning-dim)] shadow-[inset_2px_0_0_var(--status-warning)]"
+                          ? "bg-[var(--status-blocked-dim)] shadow-[inset_2px_0_0_var(--status-blocked)]"
                           : "hover:bg-[var(--bg-surface)]/55"
                       }`}
                     >
@@ -225,7 +396,7 @@ export function LedgerAuditSimulator({
                             aria-hidden="true"
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                               isFlagged
-                                ? "bg-[var(--status-warning)]"
+                                ? "bg-[var(--status-blocked)]"
                                 : reconciled
                                   ? "bg-[var(--status-operational)]"
                                   : "bg-[var(--border-active)]"
@@ -233,7 +404,7 @@ export function LedgerAuditSimulator({
                           />
                           <span>{rawRecord.record_id}</span>
                         </div>
-                        <div className="mt-1 pl-3.5 font-sans text-[11px] font-normal leading-relaxed text-[var(--text-muted)]">
+                        <div className="mt-1 pl-3.5 font-sans text-[11px] leading-relaxed font-normal text-[var(--text-muted)]">
                           {locale === "ms"
                             ? rawRecord.seeded_note_ms
                             : rawRecord.seeded_note_en}
@@ -255,7 +426,7 @@ export function LedgerAuditSimulator({
                           <span
                             className={
                               isFlagged
-                                ? "text-[var(--status-warning)]"
+                                ? "text-[var(--status-blocked)]"
                                 : "text-[var(--status-operational)]"
                             }
                           >
@@ -268,11 +439,9 @@ export function LedgerAuditSimulator({
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         {reconciled ? (
                           <TelemetryBadge
-                            variant={isFlagged ? "warning" : "operational"}
+                            variant={isFlagged ? "blocked" : "operational"}
                           >
-                            {isFlagged
-                              ? copy.statusDiscrepancy
-                              : copy.statusMatched}
+                            {statusLabel(reconciled.status)}
                           </TelemetryBadge>
                         ) : (
                           <TelemetryBadge variant="neutral">
@@ -286,96 +455,99 @@ export function LedgerAuditSimulator({
               </tbody>
             </table>
           </div>
+
+          {/* Mobile Stacked Cards */}
+          <ul className="grid gap-2.5 md:hidden">
+            {records.map((rawRecord) => {
+              const reconciled = reconcileRecord(rawRecord);
+              const isFlagged = reconciled?.status === "DISCREPANCY_FLAGGED";
+              return (
+                <li
+                  key={rawRecord.record_id}
+                  className={`flex flex-col gap-2.5 rounded-[var(--radius-sm)] border p-3.5 font-mono text-xs ${
+                    isFlagged
+                      ? "border-[var(--status-blocked)]/50 bg-[var(--status-blocked-dim)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-obsidian)]"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {rawRecord.record_id}
+                    </span>
+                    {reconciled ? (
+                      <TelemetryBadge
+                        variant={isFlagged ? "blocked" : "operational"}
+                      >
+                        {statusLabel(reconciled.status)}
+                      </TelemetryBadge>
+                    ) : (
+                      <TelemetryBadge variant="neutral">
+                        {copy.statusPending}
+                      </TelemetryBadge>
+                    )}
+                  </div>
+                  <p className="font-sans text-[11px] leading-relaxed text-[var(--text-muted)]">
+                    {locale === "ms"
+                      ? rawRecord.seeded_note_ms
+                      : rawRecord.seeded_note_en}
+                  </p>
+                  <dl className="grid grid-cols-3 gap-2 text-[11px]">
+                    <div>
+                      <dt className="text-[9px] tracking-wider text-[var(--text-muted)] uppercase">
+                        {copy.colSourceBalance}
+                      </dt>
+                      <dd className="tabular-nums mt-0.5 text-[var(--text-primary)]">
+                        ${rawRecord.source_balance.toFixed(2)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9px] tracking-wider text-[var(--text-muted)] uppercase">
+                        {copy.colStoredBalance}
+                      </dt>
+                      <dd className="tabular-nums mt-0.5 text-[var(--text-primary)]">
+                        ${rawRecord.stored_balance.toFixed(2)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[9px] tracking-wider text-[var(--text-muted)] uppercase">
+                        {copy.colVariance}
+                      </dt>
+                      <dd
+                        className={`tabular-nums mt-0.5 font-semibold ${
+                          isFlagged
+                            ? "text-[var(--status-blocked)]"
+                            : reconciled
+                              ? "text-[var(--status-operational)]"
+                              : "text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {reconciled
+                          ? `$${reconciled.variance.toFixed(2)}`
+                          : "—"}
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        {/* Reconciliation Summary & JSON Report */}
-        <div aria-live="polite">
-          {auditResult ? (
-            <div className="grid gap-5 lg:grid-cols-12">
-              {/* Summary Metrics Card */}
-              <div className="relative flex flex-col gap-4 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 sm:p-5 lg:col-span-5">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/40 to-transparent"
-                />
+        {/* Collapsible Formula & JSON Report */}
+        <SandboxAccordion title={sharedCopy.accordionShowLabel}>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span className="text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+                {copy.formulaLabel}
+              </span>
+              <span className="rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--bg-surface)] px-2.5 py-1 font-semibold text-[var(--accent-gold)]">
+                {copy.formulaExpression}
+              </span>
+            </div>
 
-                <div className="flex items-center gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
-                  />
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
-                    {copy.summaryHeading}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
-                  />
-                </div>
-
-                <dl className="grid gap-2.5 font-mono text-xs">
-                  <div className="flex items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2.5">
-                    <dt className="text-[11px] text-[var(--text-muted)]">
-                      {copy.totalRecordsLabel}
-                    </dt>
-                    <dd className="tabular-nums font-semibold text-[var(--text-primary)]">
-                      {auditResult.report.summary.total_records}
-                    </dd>
-                  </div>
-
-                  <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-y-0 left-0 w-0.5 bg-[var(--status-operational)]/75"
-                    />
-                    <dt className="pl-1 text-[11px] text-[var(--text-muted)]">
-                      {copy.matchedCountLabel}
-                    </dt>
-                    <dd className="tabular-nums font-semibold text-[var(--status-operational)]">
-                      {auditResult.report.summary.matched_count}
-                    </dd>
-                  </div>
-
-                  <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--status-warning)]/45 bg-[var(--status-warning-dim)] px-3.5 py-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-y-0 left-0 w-0.5 bg-[var(--status-warning)]"
-                    />
-                    <dt className="pl-1 text-[11px] font-medium text-[var(--status-warning)]">
-                      {copy.discrepancyCountLabel}
-                    </dt>
-                    <dd className="tabular-nums font-semibold text-[var(--status-warning)]">
-                      {auditResult.report.summary.discrepancy_count}{" "}
-                      (SYN-REC-1003)
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2.5">
-                    <dt className="text-[11px] text-[var(--text-muted)]">
-                      {copy.totalVarianceLabel}
-                    </dt>
-                    <dd className="tabular-nums font-semibold text-[var(--status-warning)]">
-                      $
-                      {auditResult.report.summary.total_absolute_variance.toFixed(
-                        2,
-                      )}
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2.5">
-                    <dt className="text-[11px] text-[var(--text-muted)]">
-                      {copy.auditTimestampLabel}
-                    </dt>
-                    <dd className="tabular-nums text-[11px] text-[var(--text-secondary)]">
-                      {auditResult.auditTimestamp}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              {/* JSON Audit Report Card */}
-              <div className="flex flex-col overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] lg:col-span-7">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 px-4 py-3">
+            {auditResult ? (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--text-primary)] uppercase">
                     <span
                       aria-hidden="true"
@@ -387,51 +559,38 @@ export function LedgerAuditSimulator({
                     type="button"
                     variant="secondary"
                     size="sm"
+                    className="min-h-[44px] px-3"
                     onClick={handleCopyReport}
                   >
                     {copied ? copy.copiedFeedback : copy.copyReportButton}
                   </Button>
                 </div>
-
-                <div className="flex-1 p-3.5 sm:p-4">
-                  <pre className="max-h-72 overflow-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 p-3.5 font-mono text-xs leading-relaxed text-[var(--text-primary)]">
-                    <code>{auditResult.reportJson}</code>
-                  </pre>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-active)] bg-[var(--bg-obsidian)] px-5 py-7 text-center">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rotate-45 border border-[var(--accent-gold)]/70 bg-[var(--accent-gold-dim)]"
-              />
-              <p className="font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+                <pre className="max-h-80 overflow-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 p-3.5 font-mono text-[11px] leading-relaxed text-[var(--text-primary)]">
+                  <code>{auditResult.reportJson}</code>
+                </pre>
+                <p className="font-mono text-[11px] text-[var(--text-muted)]">
+                  {copy.auditTimestampLabel}: {auditResult.auditTimestamp}
+                </p>
+              </>
+            ) : (
+              <p className="rounded-[var(--radius-sm)] border border-dashed border-[var(--border-active)] bg-[var(--bg-surface)]/60 px-3.5 py-3 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
                 {copy.promptRunAudit}
               </p>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </SandboxAccordion>
       </PanelBody>
 
-      <PanelFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/65 px-5 py-3.5 sm:px-7">
+      <PanelFooter className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/65 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2.5">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]"
           />
-          <span className="font-mono text-xs text-[var(--text-muted)]">
-            {"MODE: SIMULATION // DATASET: 5 SYNTHETIC RECORDS"}
+          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+            {copy.footerNote}
           </span>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={handleReset}
-        >
-          {copy.resetButton}
-        </Button>
       </PanelFooter>
     </Panel>
   );

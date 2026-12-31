@@ -1,6 +1,11 @@
+// ==========================================
+// Engineered by IqwanEngine (I.E)
+// File: src/app/[locale]/projects/page.tsx
+// Purpose: Projects Page — Visual Header, 2x2 System Index & Case Studies
+// ==========================================
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseStudySection } from "@/components/projects/CaseStudySection";
+import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
 import { isSupportedLocale } from "@/lib/i18n";
 import { createLocalizedMetadata } from "@/lib/metadata";
 
@@ -24,5 +29,5 @@ export default async function ProjectsPage({
     notFound();
   }
 
-  return <CaseStudySection locale={locale} mode="full" />;
+  return <ProjectsExplorer locale={locale} />;
 }

@@ -1,17 +1,13 @@
 // ==========================================
 // Engineered by IqwanEngine (I.E)
 // File: src/app/[locale]/page.tsx
-// Purpose: Localized Home Page with Visual Evidence Showcase
+// Purpose: Localized Home Page — Executive Hero, Deployed Systems & Quick Portals
 // ==========================================
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CapabilitySummary } from "@/components/architecture/CapabilitySummary";
-import { SystemTopology } from "@/components/architecture/SystemTopology";
 import { ExecutiveHero } from "@/components/hero/ExecutiveHero";
-import { CaseStudySection } from "@/components/projects/CaseStudySection";
-import { ProjectEvidenceGrid } from "@/components/projects/ProjectEvidenceGrid";
-import { SandboxShell } from "@/components/sandbox/SandboxShell";
-import { SecurityOverview } from "@/components/security/SecurityOverview";
+import { PortalCards } from "@/components/home/PortalCards";
+import { SystemsShowcase } from "@/components/home/SystemsShowcase";
 import { getMessages } from "@/data/messages";
 import { isSupportedLocale } from "@/lib/i18n";
 import { createLocalizedMetadata } from "@/lib/metadata";
@@ -41,15 +37,8 @@ export default async function LocaleHomePage({
   return (
     <>
       <ExecutiveHero locale={locale} messages={messages} />
-      <ProjectEvidenceGrid locale={locale} />
-      <SystemTopology messages={messages.homePage.topology} />
-      <CapabilitySummary
-        locale={locale}
-        messages={messages.homePage.capabilities}
-      />
-      <CaseStudySection locale={locale} mode="featured" />
-      <SandboxShell locale={locale} />
-      <SecurityOverview locale={locale} mode="featured" />
+      <SystemsShowcase locale={locale} messages={messages.homePage.showcase} />
+      <PortalCards locale={locale} messages={messages.homePage.portals} />
     </>
   );
 }

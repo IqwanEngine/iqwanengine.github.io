@@ -36,7 +36,7 @@ export function LanguageSwitcher({
       role="group"
       aria-label={messages.groupLabel}
       className={cn(
-        'inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5',
+        'inline-flex items-center rounded-lg border border-white/10 bg-slate-900/55 p-0.5 backdrop-blur-md',
         className,
       )}
     >
@@ -54,9 +54,9 @@ export function LanguageSwitcher({
             aria-current={isActive ? 'page' : undefined}
             aria-label={`${option.shortLabel} — ${option.fullLabel}`}
             className={cn(
-              'inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-[calc(var(--radius-sm)-2px)] px-2.5 font-mono text-[11px] font-medium tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
+              'inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-md px-2.5 font-mono text-[11px] font-medium tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] max-lg:h-11 max-lg:min-w-[44px] max-lg:px-4',
               isActive
-                ? 'border border-[var(--accent-gold)] bg-[var(--accent-gold-dim)] text-[var(--accent-gold)]'
+                ? 'border border-[var(--accent-gold)]/70 bg-[var(--accent-gold-dim)] text-[var(--accent-gold)]'
                 : 'border border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
             )}
           >

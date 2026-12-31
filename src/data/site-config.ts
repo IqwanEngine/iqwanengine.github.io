@@ -70,7 +70,7 @@ export function isPreviewDeployment(): boolean {
 
 export const siteConfig: SiteConfig = {
   brandLockup: "HAIRUL IQWAN // I.E",
-  brandSubtitle: "IQWANENGINE SYSTEMS",
+  brandSubtitle: "IQWANENGINE PORTFOLIO",
   buildVersion: "v4.0",
   siteUrl: resolveCanonicalSiteUrl(),
   linkedinUrl: readOptionalPublicUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),

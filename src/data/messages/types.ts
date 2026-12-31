@@ -11,6 +11,8 @@ export interface Messages {
     homeDescription: string;
     projectsTitle: string;
     projectsDescription: string;
+    sandboxTitle: string;
+    sandboxDescription: string;
     securityTitle: string;
     securityDescription: string;
     contactTitle: string;
@@ -18,12 +20,7 @@ export interface Messages {
   };
   accessibility: {
     skipToContent: string;
-  };
-  telemetry: {
-    statusLabel: string;
-    regionLabel: string;
-    buildLabel: string;
-    modeLabel: string;
+    backToTop: string;
   };
   nav: {
     primaryNavLabel: string;
@@ -88,6 +85,18 @@ export interface Messages {
       deliveryStatusLabel: string;
       refreshStatusButton: string;
       newRequestButton: string;
+      deliveryModeLive: string;
+      deliveryModeMock: string;
+      statusValues: Record<
+        | "PENDING_VERIFICATION"
+        | "VERIFIED"
+        | "QUEUED"
+        | "SENT"
+        | "FAILED_RETRYABLE"
+        | "MANUAL_FOLLOW_UP"
+        | "EXPIRED",
+        string
+      >;
     };
     states: {
       previewNotice: string;
@@ -110,6 +119,7 @@ export interface Messages {
       identityLine: string;
       primaryCta: string;
       secondaryCta: string;
+      briefCta: string;
       projectsLink: string;
       securityLink: string;
       linksPendingNote: string;
@@ -122,6 +132,25 @@ export interface Messages {
       focusAreas: string[];
       interfaceMetaLabel: string;
       interfaceMetaValue: string;
+      pipelineLabel: string;
+      pipelineStages: string[];
+    };
+    showcase: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      viewDetailsCta: string;
+    };
+    portals: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      items: Array<{
+        id: "projects" | "sandbox" | "security";
+        title: string;
+        description: string;
+        cta: string;
+      }>;
     };
     topology: {
       eyebrow: string;
@@ -202,6 +231,12 @@ export interface Messages {
       pendingNote: string;
       requestBriefCta: string;
       backHomeCta: string;
+      channelsHeading: string;
+      channelsDescription: string;
+      briefHeading: string;
+      briefDescription: string;
+      briefNote: string;
+      availabilityNote: string;
     };
     notFound: {
       badge: string;

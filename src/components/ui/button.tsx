@@ -10,11 +10,11 @@ const baseClasses =
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'border border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[var(--bg-obsidian)] hover:bg-[#e0be4c] hover:border-[#e0be4c]',
+    'border border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[#070b14] hover:border-[var(--accent-gold-strong)] hover:bg-[var(--accent-gold-strong)]',
   secondary:
-    'border border-[var(--border-active)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]',
+    'border border-white/10 bg-slate-900/55 text-[var(--text-primary)] backdrop-blur-md hover:border-sky-400/40 hover:text-sky-300',
   ghost:
-    'border border-transparent bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
+    'border border-transparent bg-transparent text-[var(--text-secondary)] hover:border-white/10 hover:bg-slate-900/50 hover:text-[var(--text-primary)]',
   danger:
     'border border-[var(--status-blocked)] bg-[var(--status-blocked-dim)] text-[var(--status-blocked)] hover:bg-[var(--status-blocked)] hover:text-[var(--bg-obsidian)]',
 };

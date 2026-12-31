@@ -200,6 +200,7 @@ export interface GuardrailPresetCase {
   labelEn: string;
   labelMs: string;
   sampleInput: string;
+  sampleInputMs?: string;
   expectedOutputLabel: GuardrailVerdictCode;
   simulateBurstCount?: number;
 }
