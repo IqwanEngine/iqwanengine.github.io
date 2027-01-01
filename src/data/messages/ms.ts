@@ -90,7 +90,7 @@ export const msMessages: Messages = {
       "Notis Privasi: Tiada kuki penjejakan atau analitik pihak ketiga diaktifkan. Maklumat pertanyaan dan Profil Eksekutif hanya dikumpul apabila dihantar secara eksplisit.",
     socialPendingNote:
       "Pautan LinkedIn, GitHub dan saluran hubungan rasmi yang disahkan akan dipaparkan di sini selepas disahkan oleh pemilik.",
-    copyright: "© 2026 Hairul Iqwan // I.E (IqwanEngine).",
+    copyright: "© 2026–2027 Hairul Iqwan // IqwanEngine",
   },
   homePage: {
     // ==========================================
@@ -106,7 +106,7 @@ export const msMessages: Messages = {
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",
       primaryCta: "Terokai Projek",
       secondaryCta: "Cuba Sandbox Langsung",
-      briefCta: "Muat Turun Profil Eksekutif",
+      briefCta: "Contact Me",
       projectsLink: "Lihat Kajian Kes",
       securityLink: "Tahap Keselamatan",
       linksPendingNote:
@@ -359,7 +359,7 @@ export const msMessages: Messages = {
       description:
         "Ada sistem untuk dibina, aliran kerja untuk diautomasikan atau operasi dagangan untuk dilancarkan? Hubungi terus atau minta Profil Eksekutif.",
       pendingNote: "Semua saluran di bawah telah disahkan dan aktif.",
-      requestBriefCta: "Muat Turun Profil Eksekutif",
+      requestBriefCta: "Contact Me",
       backHomeCta: "Kembali ke Laman Utama BM",
       channelsHeading: "Saluran Terus",
       channelsDescription:

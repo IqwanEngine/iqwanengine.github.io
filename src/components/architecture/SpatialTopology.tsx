@@ -266,7 +266,7 @@ export function SpatialTopology({
           aria-hidden="true"
           className="mx-auto h-5 w-px bg-gradient-to-b from-[var(--accent-gold)]/60 to-transparent"
         />
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
           {studies.slice(0, 4).map((study) => (
             <NodeButton
               key={study.id}

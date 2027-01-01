@@ -84,12 +84,12 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
               />
             </div>
 
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 md:flex-col md:gap-1.5">
               {navItems.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="group inline-flex items-center gap-2 rounded-[var(--radius-sm)] py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                    className="group inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                   >
                     <span
                       aria-hidden="true"
@@ -101,6 +101,34 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={buildLocalePath(locale, "/services")}
+                  className="group inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-[10px] text-[var(--border-active)] transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--accent-cyan)]"
+                  >
+                    ▸
+                  </span>
+                  <span>{locale === "ms" ? "Servis" : "Services"}</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={buildLocalePath(locale, "/privacy")}
+                  className="group inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-[10px] text-[var(--border-active)] transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--accent-cyan)]"
+                  >
+                    ▸
+                  </span>
+                  <span>{locale === "ms" ? "Polisi Privasi" : "Privacy"}</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

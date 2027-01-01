@@ -27,12 +27,12 @@ export interface ProfileMediaItem {
 
 const PROFILE_MEDIA_BY_LOCALE: Record<"en" | "ms", ProfileMediaItem> = {
   en: {
-    avatarUrl: "/project/H.I Profile.png",
+    avatarUrl: "/project/hi-profile.webp",
     name: "Hairul Iqwan",
     role: "Full-Stack Agentic Systems Engineer",
   },
   ms: {
-    avatarUrl: "/project/H.I Profile.png",
+    avatarUrl: "/project/hi-profile.webp",
     name: "Hairul Iqwan",
     role: "Arkitek Sistem & Automasi Sistem AI",
   },
@@ -70,7 +70,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "OWLFX Institutional Trading Ecosystem",
       status: "LIVE PRODUCTION",
       liveUrl: "https://owlfx.my",
-      images: ["/project/owlfx.my 1.png", "/project/owlfx.my 2.png"],
+      images: ["/project/owlfx.my 1.webp", "/project/owlfx.my 2.webp"],
       metrics: "5,840+ Active Traders • 14 States • $18.4M+ Volume",
       summary:
         "Official multi-region web infrastructure serving MY & ID trading communities with automated onboarding and IB routing.",
@@ -82,7 +82,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "OWLFX × VT Market Partner & Clearance Desk",
       status: "LIVE PRODUCTION",
       liveUrl: "https://dashboard.owlfx.my/",
-      images: ["/project/dashboard 1.png", "/project/dashboard 2.png"],
+      images: ["/project/dashboard 1.webp", "/project/dashboard 2.webp"],
       metrics: "Multi-Tier RBAC • Real-Time Rebate & Client Verification",
       summary:
         "Centralized CRM gateway for Superadmins, BDMs, and Introducing Brokers with role-verified access control.",
@@ -94,7 +94,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Autonomous Database & 2-Week Compliance Auditor",
       status: "LIVE INTERNAL SYSTEM",
       liveUrl: "https://admin.owlfx.my/",
-      images: ["/project/admin 1.png", "/project/admin 2.png"],
+      images: ["/project/admin 1.webp", "/project/admin 2.webp"],
       metrics: "4,468+ Records Audited • Zero-Duplication Script Generator",
       summary:
         "Automated audit engine that filters inactive/demo accounts and generates clean access-revocation scripts automatically.",
@@ -106,7 +106,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "OWLFX AI Predictive Volatility & Macro Terminal",
       status: "BETA / IN PROGRESS",
       liveUrl: "https://www.owlfx.my/news",
-      images: ["/project/news 1.png", "/project/news 2.png"],
+      images: ["/project/news 1.webp", "/project/news 2.webp"],
       metrics: "IQ-MACRO-V4 Model • DXY Correlation & Liquidity Radar",
       summary:
         "Automated macro-intelligence terminal analyzing 30-day XAUUSD volatility ranges and high-impact economic catalysts.",
@@ -118,7 +118,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "OWLALGO Multi-Timeframe Quantitative Engine",
       status: "PUBLISHED SCRIPT",
       liveUrl: "https://www.tradingview.com/script/2ZIMV08M-OWLALGO/",
-      images: ["/project/TV 1.png", "/project/TV 2.png"],
+      images: ["/project/TV 1.webp", "/project/TV 2.webp"],
       metrics: "Multi-Timeframe SMC (M5–1H) • Real-Time XAUUSD Structure",
       summary:
         "Proprietary TradingView Pine Script engine mapping institutional market structure (BOS, CHoCH) and equilibrium zones.",
@@ -129,7 +129,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       category: "ALGO & QUANT",
       title: "IQWANENGINE FX (QFX) Hybrid Execution Pipeline",
       status: "ACTIVE SYSTEM",
-      images: ["/project/Iqwanengine FX 1.png"],
+      images: ["/project/Iqwanengine FX 1.webp"],
       metrics: "Automated MT5 Execution • Dynamic Break-Even & Risk Guard",
       summary:
         "End-to-end algorithmic execution bridge connecting TradingView webhooks to FastAPI risk management and MetaTrader 5.",
@@ -141,10 +141,10 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "AtommotA Multi-Bot Telegram Command Center",
       status: "ACTIVE ECOSYSTEM",
       images: [
-        "/project/Atommota 1.png",
-        "/project/Atommota 2.png",
-        "/project/Bot 1.jpeg",
-        "/project/Bot 2.jpeg",
+        "/project/Atommota 1.webp",
+        "/project/Atommota 2.webp",
+        "/project/Bot 1.webp",
+        "/project/Bot 2.webp",
       ],
       metrics: "3 Autonomous Bots • Automated VIP Gatekeeping & Alerts",
       summary:
@@ -157,8 +157,8 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "IqwanEngine Interactive AI Recruiter Terminal",
       status: "DEPLOYED",
       images: [
-        "/project/Ai Recruitment 1.png",
-        "/project/Ai Recruitment 2.png",
+        "/project/Ai Recruitment 1.webp",
+        "/project/Ai Recruitment 2.webp",
       ],
       metrics: "LLM Context Routing • Automated Candidate & Client Q&A",
       summary:
@@ -171,10 +171,10 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "IE Assistant & Live Wallpaper Telemetry HUD",
       status: "PRODUCTION UTILITY",
       images: [
-        "/project/IE ASSISTANT.png",
-        "/project/IE ASSISTANT 2.png",
-        "/project/Dekstop 1.png",
-        "/project/Dekstop 2.png",
+        "/project/IE ASSISTANT.webp",
+        "/project/IE ASSISTANT 2.webp",
+        "/project/Dekstop 1.webp",
+        "/project/Dekstop 2.webp",
       ],
       metrics: "Real-Time CPU/GPU/Network Telemetry • Voice & Quick Launcher",
       summary:
@@ -189,7 +189,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Ekosistem & Infrastruktur Web Rasmi OWLFX",
       status: "PRODUKSI LANGSUNG",
       liveUrl: "https://owlfx.my",
-      images: ["/project/owlfx.my 1.png", "/project/owlfx.my 2.png"],
+      images: ["/project/owlfx.my 1.webp", "/project/owlfx.my 2.webp"],
       metrics: "5,840+ Trader Aktif • 14 Negeri • $18.4J+ Jumlah Dagangan",
       summary:
         "Platform web rasmi berbilang wilayah untuk komuniti Malaysia & Indonesia dengan sistem pendaftaran automatik dan pengurusan rakan niaga IB.",
@@ -201,7 +201,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Portal CRM & Clearance Desk (OWLFX × VT Market)",
       status: "PRODUKSI LANGSUNG",
       liveUrl: "https://dashboard.owlfx.my/",
-      images: ["/project/dashboard 1.png", "/project/dashboard 2.png"],
+      images: ["/project/dashboard 1.webp", "/project/dashboard 2.webp"],
       metrics: "Kawalan Akses Multi-Peranan • Pengesahan Klien Masa Nyata",
       summary:
         "Gerbang operasi CRM berpusat untuk Superadmin, BDM, dan Introducing Broker (IB) dengan pengesahan rebat dan keselamatan akses mengikut peranan.",
@@ -213,7 +213,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Enjin Audit Pangkalan Data & Pembersihan Automatik",
       status: "SISTEM DALAMAN AKTIF",
       liveUrl: "https://admin.owlfx.my/",
-      images: ["/project/admin 1.png", "/project/admin 2.png"],
+      images: ["/project/admin 1.webp", "/project/admin 2.webp"],
       metrics: "4,468+ Rekod Diaudit • Penjana Skrip Sifar-Duplikasi",
       summary:
         "Pusat kawalan audit 2 minggu yang menapis akaun tidak aktif atau demo secara automatik serta menjana skrip pemadaman akses dengan pantas.",
@@ -225,7 +225,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Terminal Volatiliti AI & Berita Makro OWLFX",
       status: "BETA / DALAM PEMBANGUNAN",
       liveUrl: "https://www.owlfx.my/news",
-      images: ["/project/news 1.png", "/project/news 2.png"],
+      images: ["/project/news 1.webp", "/project/news 2.webp"],
       metrics: "Model IQ-MACRO-V4 • Radar Korelasi DXY & Kecairan Pasaran",
       summary:
         "Terminal risikan makro automatik yang menganalisis struktur 30-hari XAUUSD, pemangkin berita ekonomi berimpak tinggi, dan julat volatiliti.",
@@ -237,7 +237,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Enjin Kuantitatif Multi-Timeframe OWLALGO",
       status: "SKRIP DITERBITKAN",
       liveUrl: "https://www.tradingview.com/script/2ZIMV08M-OWLALGO/",
-      images: ["/project/TV 1.png", "/project/TV 2.png"],
+      images: ["/project/TV 1.webp", "/project/TV 2.webp"],
       metrics: "Analisis SMC (M5–1H) • Struktur Pasaran XAUUSD Masa Nyata",
       summary:
         "Indikator proprietari TradingView Pine Script yang memetakan struktur pasaran institusi (BOS, CHoCH), zon keseimbangan, dan isyarat dagangan.",
@@ -248,7 +248,7 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       category: "ALGO & QUANT",
       title: "Enjin Pelaksanaan Hibrid IQWANENGINE FX (QFX)",
       status: "SISTEM AKTIF",
-      images: ["/project/Iqwanengine FX 1.png"],
+      images: ["/project/Iqwanengine FX 1.webp"],
       metrics: "Pelaksanaan Automatik MT5 • Kawalan Risiko & Break-Even",
       summary:
         "Jambatan dagangan algoritmik menyeluruh yang menghubungkan webhook TradingView ke enjin pengurusan risiko FastAPI dan MetaTrader 5.",
@@ -260,10 +260,10 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Pusat Kawalan Multi-Bot Telegram AtommotA",
       status: "EKOSISTEM AKTIF",
       images: [
-        "/project/Atommota 1.png",
-        "/project/Atommota 2.png",
-        "/project/Bot 1.jpeg",
-        "/project/Bot 2.jpeg",
+        "/project/Atommota 1.webp",
+        "/project/Atommota 2.webp",
+        "/project/Bot 1.webp",
+        "/project/Bot 2.webp",
       ],
       metrics: "3 Bot Autonomi • Penapisan Keahlian VIP & Isyarat Automatik",
       summary:
@@ -276,8 +276,8 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Terminal Interaktif AI Recruiter IqwanEngine",
       status: "DILANCARKAN",
       images: [
-        "/project/Ai Recruitment 1.png",
-        "/project/Ai Recruitment 2.png",
+        "/project/Ai Recruitment 1.webp",
+        "/project/Ai Recruitment 2.webp",
       ],
       metrics: "Penghalaan Konteks LLM • Soal Jawab Teknikal Automatik",
       summary:
@@ -290,10 +290,10 @@ const PORTFOLIO_PROJECTS_BY_LOCALE: Record<"en" | "ms", ProjectItem[]> = {
       title: "Pembantu Suara IE & HUD Telemetri Desktop",
       status: "UTILITI PRODUKSI",
       images: [
-        "/project/IE ASSISTANT.png",
-        "/project/IE ASSISTANT 2.png",
-        "/project/Dekstop 1.png",
-        "/project/Dekstop 2.png",
+        "/project/IE ASSISTANT.webp",
+        "/project/IE ASSISTANT 2.webp",
+        "/project/Dekstop 1.webp",
+        "/project/Dekstop 2.webp",
       ],
       metrics: "Telemetri CPU/GPU/Rangkaian • Kawalan Suara & Pelancar Pantas",
       summary:

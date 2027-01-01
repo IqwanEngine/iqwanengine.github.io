@@ -81,11 +81,20 @@ export function createLocalizedMetadata(
       alternateLocale: locale === "en" ? ["ms_MY"] : ["en_US"],
       url: canonicalPath,
       type: "website",
+      images: [
+        {
+          url: "/images/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${messages.meta.siteName} — Hairul Iqwan`,
+        },
+      ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: titles[page],
       description: descriptions[page],
+      images: ["/images/og-image.png"],
     },
   };
 }

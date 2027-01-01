@@ -63,7 +63,7 @@ export function resolveCanonicalSiteUrl(): string {
   if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL?.trim()) {
     return `https://${process.env.VERCEL_URL.trim()}`;
   }
-  return "https://hairuliqwan.my";
+  return "https://hairuliqwan-portfolio.vercel.app";
 }
 
 export function isPreviewDeployment(): boolean {
@@ -79,9 +79,14 @@ export const siteConfig: SiteConfig = {
   brandSubtitle: "IQWANENGINE PORTFOLIO",
   buildVersion: "v4.0",
   siteUrl: resolveCanonicalSiteUrl(),
-  linkedinUrl: readOptionalPublicUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
-  githubUrl: readOptionalPublicUrl(process.env.NEXT_PUBLIC_GITHUB_URL),
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
+  linkedinUrl:
+    readOptionalPublicUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL) ??
+    "https://www.linkedin.com/in/iqwanengine-automation/",
+  githubUrl:
+    readOptionalPublicUrl(process.env.NEXT_PUBLIC_GITHUB_URL) ??
+    "https://github.com/IqwanEngine",
+  contactEmail:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hairuliqwan352@gmail.com",
   whatsappNumber: "60172135172",
 };
 

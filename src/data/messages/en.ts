@@ -90,7 +90,7 @@ export const enMessages: Messages = {
       "Privacy Notice: No tracking cookies or third-party analytics are active. Contact and Executive Brief details are collected only when explicitly submitted.",
     socialPendingNote:
       "Verified LinkedIn, GitHub and direct contact channels will appear here once confirmed by the owner.",
-    copyright: "© 2026 Hairul Iqwan // I.E (IqwanEngine).",
+    copyright: "© 2026–2027 Hairul Iqwan // IqwanEngine",
   },
   homePage: {
     // ==========================================
@@ -106,7 +106,7 @@ export const enMessages: Messages = {
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",
       primaryCta: "Explore Projects",
       secondaryCta: "Try Live Sandbox",
-      briefCta: "Download Executive Brief",
+      briefCta: "Contact Me",
       projectsLink: "See Live Case Studies",
       securityLink: "How I Secure Systems",
       linksPendingNote:
@@ -359,7 +359,7 @@ export const enMessages: Messages = {
       description:
         "Have a system to build, a workflow to automate or a trading operation to streamline? Reach out directly or request the Executive Brief.",
       pendingNote: "All channels below are verified and active.",
-      requestBriefCta: "Download Executive Brief",
+      requestBriefCta: "Contact Me",
       backHomeCta: "Return to English Home",
       channelsHeading: "Direct Channels",
       channelsDescription:

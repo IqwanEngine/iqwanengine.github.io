@@ -86,39 +86,39 @@ export function ContactDock({
         </div>
 
         <div className="scene-3d">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-5">
             {/* WhatsApp */}
             <a
               href={CONTACT_CHANNELS.getWhatsAppUrl(isMalay ? "bm" : "en")}
               target="_blank"
               rel="noopener noreferrer"
-              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-2.5 overflow-hidden rounded-2xl p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] sm:gap-3 sm:p-3.5"
             >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent"
               />
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-2">
                 <span
                   className={`${iconBox} border-emerald-500/35 bg-emerald-500/10 text-emerald-400`}
                 >
-                  <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4 fill-current sm:h-5 sm:w-5" viewBox="0 0 24 24">
                     {ICONS.whatsapp}
                   </svg>
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.16em] text-emerald-400 uppercase">
+                <span className="font-mono text-[8px] tracking-[0.14em] text-emerald-400 uppercase sm:text-[9px]">
                   {isMalay ? "TERPANTAS" : "FASTEST"}
                 </span>
               </div>
-              <div>
-                <p className="font-display text-base font-semibold text-[var(--text-primary)]">
+              <div className="min-w-0">
+                <p className="font-display text-sm font-semibold text-[var(--text-primary)] sm:text-base">
                   WhatsApp
                 </p>
-                <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--text-muted)] sm:text-[11px]">
                   +6017-213 5172
                 </p>
               </div>
-              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-emerald-400 uppercase">
+              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2 font-mono text-[9px] font-semibold tracking-[0.1em] text-emerald-400 uppercase sm:pt-2.5 sm:text-[10px]">
                 {isMalay ? "MESEJ TERUS" : "DIRECT MESSAGE"}
                 <span
                   aria-hidden="true"
@@ -134,33 +134,33 @@ export function ContactDock({
               href={CONTACT_CHANNELS.telegram}
               target="_blank"
               rel="noopener noreferrer"
-              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-2.5 overflow-hidden rounded-2xl p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] sm:gap-3 sm:p-3.5"
             >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/45 to-transparent"
               />
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-2">
                 <span
                   className={`${iconBox} border-sky-500/35 bg-sky-500/10 text-sky-400`}
                 >
-                  <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4 fill-current sm:h-5 sm:w-5" viewBox="0 0 24 24">
                     {ICONS.telegram}
                   </svg>
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.16em] text-sky-400 uppercase">
+                <span className="font-mono text-[8px] tracking-[0.14em] text-sky-400 uppercase sm:text-[9px]">
                   {isMalay ? "SEMBANG" : "DIRECT CHAT"}
                 </span>
               </div>
-              <div>
-                <p className="font-display text-base font-semibold text-[var(--text-primary)]">
+              <div className="min-w-0">
+                <p className="font-display text-sm font-semibold text-[var(--text-primary)] sm:text-base">
                   Telegram
                 </p>
-                <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--text-muted)] sm:text-[11px]">
                   @H1Goldz
                 </p>
               </div>
-              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-sky-400 uppercase">
+              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2 font-mono text-[9px] font-semibold tracking-[0.1em] text-sky-400 uppercase sm:pt-2.5 sm:text-[10px]">
                 {isMalay ? "HANTAR MESEJ" : "SEND MESSAGE"}
                 <span
                   aria-hidden="true"
@@ -171,8 +171,84 @@ export function ContactDock({
               </span>
             </a>
 
-            {/* Email copy */}
-            <div className="group contact-dock-card glass-3d relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl p-3.5 sm:col-span-2 lg:col-span-1">
+            {/* LinkedIn */}
+            <a
+              href={CONTACT_CHANNELS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-2.5 overflow-hidden rounded-2xl p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] sm:gap-3 sm:p-3.5"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span
+                  className={`${iconBox} border-blue-500/35 bg-blue-500/10 text-blue-400`}
+                >
+                  <svg className="h-4 w-4 fill-current sm:h-5 sm:w-5" viewBox="0 0 24 24">
+                    {ICONS.linkedin}
+                  </svg>
+                </span>
+                <span className="font-mono text-[8px] tracking-[0.14em] text-blue-400 uppercase sm:text-[9px]">
+                  {isMalay ? "PROFESIONAL" : "PROFESSIONAL"}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-semibold text-[var(--text-primary)] sm:text-base">
+                  LinkedIn
+                </p>
+                <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--text-muted)] sm:text-[11px]">
+                  /in/iqwanengine-automation
+                </p>
+              </div>
+              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2 font-mono text-[9px] font-semibold tracking-[0.1em] text-blue-400 uppercase sm:pt-2.5 sm:text-[10px]">
+                {isMalay ? "LIHAT PROFIL" : "VIEW PROFILE"}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-1"
+                >
+                  ↗
+                </span>
+              </span>
+            </a>
+
+            {/* GitHub */}
+            <a
+              href={CONTACT_CHANNELS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-2.5 overflow-hidden rounded-2xl p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] sm:gap-3 sm:p-3.5"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span
+                  className={`${iconBox} border-white/15 bg-white/5 text-[var(--text-primary)]`}
+                >
+                  <svg className="h-4 w-4 fill-current sm:h-5 sm:w-5" viewBox="0 0 24 24">
+                    {ICONS.github}
+                  </svg>
+                </span>
+                <span className="font-mono text-[8px] tracking-[0.14em] text-[var(--text-muted)] uppercase sm:text-[9px]">
+                  {isMalay ? "KOD" : "CODE"}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-semibold text-[var(--text-primary)] sm:text-base">
+                  GitHub
+                </p>
+                <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--text-muted)] sm:text-[11px]">
+                  @IqwanEngine
+                </p>
+              </div>
+              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2 font-mono text-[9px] font-semibold tracking-[0.1em] text-[var(--text-primary)] uppercase sm:pt-2.5 sm:text-[10px]">
+                {isMalay ? "LIHAT REPOSITORI" : "VIEW REPOSITORIES"}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-1"
+                >
+                  ↗
+                </span>
+              </span>
+            </a>
+
+            {/* Official Email (bottom full-width on mobile: 2, 2, 1 layout) */}
+            <div className="group contact-dock-card glass-3d relative col-span-2 flex h-full flex-col gap-3 overflow-hidden rounded-2xl p-3.5 lg:col-span-1">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/50 to-transparent"
@@ -214,7 +290,7 @@ export function ContactDock({
                   {CONTACT_CHANNELS.email}
                 </p>
               </div>
-              <div className="mt-auto flex flex-col gap-2 border-t border-white/8 pt-2.5">
+              <div className="mt-auto flex flex-col gap-2 border-t border-white/8 pt-2.5 sm:flex-row lg:flex-col">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -240,82 +316,6 @@ export function ContactDock({
                 </a>
               </div>
             </div>
-
-            {/* LinkedIn */}
-            <a
-              href={CONTACT_CHANNELS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span
-                  className={`${iconBox} border-blue-500/35 bg-blue-500/10 text-blue-400`}
-                >
-                  <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
-                    {ICONS.linkedin}
-                  </svg>
-                </span>
-                <span className="font-mono text-[9px] tracking-[0.16em] text-blue-400 uppercase">
-                  {isMalay ? "PROFESIONAL" : "PROFESSIONAL"}
-                </span>
-              </div>
-              <div>
-                <p className="font-display text-base font-semibold text-[var(--text-primary)]">
-                  LinkedIn
-                </p>
-                <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-muted)]">
-                  /in/iqwanengine-automation
-                </p>
-              </div>
-              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-blue-400 uppercase">
-                {isMalay ? "LIHAT PROFIL" : "VIEW PROFILE"}
-                <span
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-1"
-                >
-                  ↗
-                </span>
-              </span>
-            </a>
-
-            {/* GitHub */}
-            <a
-              href={CONTACT_CHANNELS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group contact-dock-card glass-3d relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span
-                  className={`${iconBox} border-white/15 bg-white/5 text-[var(--text-primary)]`}
-                >
-                  <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
-                    {ICONS.github}
-                  </svg>
-                </span>
-                <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--text-muted)] uppercase">
-                  {isMalay ? "KOD" : "CODE"}
-                </span>
-              </div>
-              <div>
-                <p className="font-display text-base font-semibold text-[var(--text-primary)]">
-                  GitHub
-                </p>
-                <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-                  @IqwanEngine
-                </p>
-              </div>
-              <span className="mt-auto inline-flex items-center justify-between border-t border-white/8 pt-2.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-[var(--text-primary)] uppercase">
-                {isMalay ? "LIHAT REPOSITORI" : "VIEW REPOSITORIES"}
-                <span
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-1"
-                >
-                  ↗
-                </span>
-              </span>
-            </a>
           </div>
         </div>
 

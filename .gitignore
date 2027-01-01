@@ -34,10 +34,14 @@ credentials*.json
 *service-account*.json
 .secrets*
 
-# Private assets & private PDFs (Executive Brief PDF must never be committed or served statically)
+# Private assets & internal markdown (keep only README.md and public Executive Brief PDF)
 /private-assets/
 private-assets/
 *.pdf
+!public/IqwanEngine-Executive-Brief.pdf
+*.md
+!README.md
+penerangan.md
 
 # Logs & OS files
 npm-debug.log*

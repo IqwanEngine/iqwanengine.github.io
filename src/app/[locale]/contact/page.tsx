@@ -118,12 +118,21 @@ export default async function ContactPage({
                     ctaLabel={copy.requestBriefCta}
                     modalMessages={messages.executiveBriefModal}
                   />
+                  <a
+                    href="/IqwanEngine-Executive-Brief.pdf"
+                    download
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/10 px-4 py-2 font-mono text-xs font-semibold tracking-wider text-[var(--accent-gold)] uppercase transition-colors hover:bg-[var(--accent-gold)]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                  >
+                    {locale === "ms"
+                      ? "Muat Turun PDF Brief"
+                      : "Download Brief PDF"}
+                  </a>
                   <LinkButton
-                    href={buildLocalePath(locale)}
+                    href={buildLocalePath(locale, "/services")}
                     variant="ghost"
                     size="md"
                   >
-                    {copy.backHomeCta}
+                    {locale === "ms" ? "Lihat Servis" : "View Services"}
                   </LinkButton>
                 </div>
               </div>

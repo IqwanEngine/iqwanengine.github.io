@@ -283,14 +283,14 @@ export function QfxRiskSimulator({
             {/* Parameter Form */}
             <form
               onSubmit={handleEvaluateSubmit}
-              className="flex flex-col gap-4 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4"
+              className="flex flex-col gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-3 sm:gap-4 sm:p-4"
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--accent-gold)]"
                 />
-                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[var(--accent-gold)] uppercase sm:text-[11px]">
                   {copy.controlsHeading}
                 </span>
                 <span
@@ -299,7 +299,7 @@ export function QfxRiskSimulator({
                 />
               </div>
 
-              <div className="grid gap-3.5 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="qfx-symbol"
@@ -558,7 +558,7 @@ export function QfxRiskSimulator({
             </div>
 
             <div
-              className={`glass-3d flex items-center gap-4 rounded-xl border p-4 ${
+              className={`glass-3d flex items-center gap-3 rounded-xl border p-3 sm:gap-4 sm:p-4 ${
                 riskWithinCap
                   ? "border-[var(--status-operational)]/35"
                   : "border-[var(--status-blocked)]/35"
@@ -567,7 +567,7 @@ export function QfxRiskSimulator({
               <svg
                 viewBox="0 0 80 80"
                 aria-hidden="true"
-                className="h-20 w-20 shrink-0 -rotate-90"
+                className="h-14 w-14 shrink-0 -rotate-90 sm:h-20 sm:w-20"
                 fill="none"
               >
                 <circle
@@ -589,16 +589,16 @@ export function QfxRiskSimulator({
                 />
               </svg>
               <div className="min-w-0">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                <p className="font-mono text-[9px] tracking-[0.14em] text-[var(--text-muted)] uppercase sm:text-[10px]">
                   {copy.riskPercentLabel}
                 </p>
-                <p className="tabular-nums mt-1 font-display text-xl font-semibold text-[var(--text-primary)]">
+                <p className="tabular-nums mt-0.5 font-display text-lg font-semibold text-[var(--text-primary)] sm:mt-1 sm:text-xl">
                   {result.metrics.riskPercent.toFixed(2)}%
-                  <span className="ml-1 text-xs font-normal text-[var(--text-secondary)]">
+                  <span className="ml-1 text-[11px] font-normal text-[var(--text-secondary)] sm:text-xs">
                     / ≤ {riskCap.toFixed(2)}%
                   </span>
                 </p>
-                <p className="mt-1 font-mono text-[10px] leading-relaxed text-[var(--text-muted)]">
+                <p className="mt-0.5 font-mono text-[9px] leading-relaxed text-[var(--text-muted)] sm:mt-1 sm:text-[10px]">
                   {copy.specRiskCapLabel}
                 </p>
               </div>

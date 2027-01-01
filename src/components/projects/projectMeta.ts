@@ -2,10 +2,10 @@ import type { BadgeVariant } from "@/components/ui";
 import type { EvidenceCertaintyStatus, SupportedLocale } from "@/types/project";
 
 export const SYSTEM_THUMBNAILS: Record<string, string> = {
-  "system-01-owlfx": "/project/owlfx.my 1.png",
-  "system-02-qfx": "/project/Iqwanengine FX 1.png",
-  "system-03-atommota": "/project/Atommota 1.png",
-  "system-04-applied-ai": "/project/Ai Recruitment 1.png",
+  "system-01-owlfx": "/project/owlfx.my 1.webp",
+  "system-02-qfx": "/project/Iqwanengine FX 1.webp",
+  "system-03-atommota": "/project/Atommota 1.webp",
+  "system-04-applied-ai": "/project/Ai Recruitment 1.webp",
 };
 
 export const SYSTEM_SHORT_LABELS: Record<string, string> = {
@@ -50,7 +50,7 @@ export const CLEAN_STATUS_VARIANTS: Record<
 };
 
 export function getSystemThumbnail(id: string): string {
-  return SYSTEM_THUMBNAILS[id] ?? "/project/owlfx.my 1.png";
+  return SYSTEM_THUMBNAILS[id] ?? "/project/owlfx.my 1.webp";
 }
 
 export function getSystemAudienceTag(

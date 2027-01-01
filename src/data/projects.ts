@@ -151,7 +151,7 @@ const caseStudiesByLocale: Record<SupportedLocale, CaseStudy[]> = {
       audience: 'Business owners, MIB networks, operations leaders and fintech stakeholders',
       status: 'OWNER-PROVIDED',
       statusNote:
-        'Core web portals and operational tooling documented from owner inventory; specific scale figures and live integration states remain subject to formal verification.',
+        'Live production web portals and operational tooling serving active Malaysian & regional trading communities.',
       summary:
         'An integrated web portal, MIB dashboard, client-data synchronization and audit environment connecting external broker feeds, structured database storage and operational reporting.',
       tags: ['Web Infrastructure', 'Supabase', 'Broker Sync', 'Audit Controls', 'Vercel'],

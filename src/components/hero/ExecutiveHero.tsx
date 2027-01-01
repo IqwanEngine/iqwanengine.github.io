@@ -214,13 +214,13 @@ export function ExecutiveHero({ locale, messages }: ExecutiveHeroProps) {
 
               {/* Core capability proof rail */}
               <div
-                className="grid max-w-3xl gap-2 sm:grid-cols-2"
+                className="grid max-w-3xl grid-cols-2 gap-2"
                 aria-label={hero.focusAreasLabel}
               >
                 {hero.focusAreas.slice(0, 4).map((area, index) => (
                   <div
                     key={area}
-                    className="group flex items-center gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/60 px-3.5 py-2.5 backdrop-blur-md transition-colors duration-200 hover:border-[var(--accent-gold)]/45"
+                    className="group flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/60 px-2.5 py-2 backdrop-blur-md transition-colors duration-200 hover:border-[var(--accent-gold)]/45 sm:gap-3 sm:px-3.5 sm:py-2.5"
                   >
                     <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--accent-gold)]">
                       {String(index + 1).padStart(2, "0")}
@@ -229,7 +229,7 @@ export function ExecutiveHero({ locale, messages }: ExecutiveHeroProps) {
                       aria-hidden="true"
                       className="h-1 w-1 shrink-0 rounded-full bg-[var(--accent-cyan)]"
                     />
-                    <span className="text-[11px] leading-snug font-medium text-[var(--text-secondary)] transition-colors group-hover:text-[var(--text-primary)] sm:text-xs">
+                    <span className="text-[10.5px] leading-snug font-medium text-[var(--text-secondary)] transition-colors group-hover:text-[var(--text-primary)] sm:text-xs">
                       {area}
                     </span>
                   </div>
@@ -323,17 +323,17 @@ export function ExecutiveHero({ locale, messages }: ExecutiveHeroProps) {
                       <SystemPipelineSvg stages={hero.pipelineStages} />
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="grid grid-cols-2 gap-1.5">
                       {hero.focusAreas.slice(0, 4).map((area) => (
                         <span
                           key={area}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/80 px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--accent-gold)]/40 hover:text-[var(--accent-gold)]"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/80 px-2 py-1.5 text-[10px] leading-snug font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--accent-gold)]/40 hover:text-[var(--accent-gold)] sm:px-2.5 sm:text-[11px]"
                         >
                           <span
                             aria-hidden="true"
-                            className="h-1 w-1 rounded-full bg-[var(--accent-gold)]"
+                            className="h-1 w-1 shrink-0 rounded-full bg-[var(--accent-gold)]"
                           />
-                          {area}
+                          <span>{area}</span>
                         </span>
                       ))}
                     </div>

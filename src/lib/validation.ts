@@ -1,7 +1,23 @@
-import type {
-  ProviderDeliveryEventType,
-  ProviderDeliveryWebhookPayload,
-} from "@/types/resume-request";
+// ==========================================
+// Engineered by IqwanEngine (I.E)
+// File: src/lib/validation.ts
+// Purpose: Client/Shared text sanitization and email format validation
+// ==========================================
+
+export type ProviderDeliveryEventType =
+  | "accepted"
+  | "delivered"
+  | "bounced"
+  | "failed";
+
+export interface ProviderDeliveryWebhookPayload {
+  request_id?: string;
+  provider_message_id?: string;
+  event: ProviderDeliveryEventType;
+  timestamp?: string;
+  error_reason?: string;
+  permanent_failure?: boolean;
+}
 
 const EMAIL_PATTERN =
   /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;

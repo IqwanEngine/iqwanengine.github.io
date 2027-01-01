@@ -96,11 +96,11 @@ export function CapabilitySummary({
                     </p>
                   </div>
 
-                  <ul className="grid gap-1.5 sm:grid-cols-2">
+                  <ul className="grid grid-cols-2 gap-1.5">
                     {group.capabilities.map((capability) => (
                       <li
                         key={capability}
-                        className="flex items-start gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/75 px-2 py-1.5 font-mono text-[10px] leading-snug text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-[var(--border-active)]"
+                        className="flex items-start gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/75 px-2 py-1.5 font-mono text-[10px] leading-snug text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-[var(--border-active)] last:odd:col-span-2"
                       >
                         <span
                           aria-hidden="true"
@@ -152,19 +152,19 @@ export function CapabilitySummary({
                 {messages.principlesTitle}
               </h2>
 
-              <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <ol className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
                 {messages.principles.map((principle) => (
                   <li
                     key={principle.number}
-                    className="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-gold)]/45 hover:bg-[var(--bg-surface)]/50"
+                    className="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 p-2.5 transition-all duration-300 last:odd:col-span-2 hover:-translate-y-1 hover:border-[var(--accent-gold)]/45 hover:bg-[var(--bg-surface)]/50 sm:p-3.5 lg:last:odd:col-span-1"
                   >
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--accent-gold)]/70 via-[var(--accent-gold)]/30 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                     />
 
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--accent-gold)] sm:text-xs">
                         {principle.number}
                       </span>
                       <span
@@ -173,10 +173,10 @@ export function CapabilitySummary({
                       />
                     </div>
 
-                    <h3 className="mt-2.5 text-[13px] font-semibold tracking-tight text-[var(--text-primary)]">
+                    <h3 className="mt-1.5 text-[12px] leading-snug font-semibold tracking-tight text-[var(--text-primary)] sm:mt-2.5 sm:text-[13px]">
                       {principle.title}
                     </h3>
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-1 text-[10px] leading-relaxed text-[var(--text-secondary)] sm:mt-1.5 sm:text-[11px]">
                       {principle.description}
                     </p>
                   </li>

@@ -27,7 +27,7 @@ const SHOWCASE_TARGETS: Array<{
   {
     id: "owlalgo-tv",
     anchor: "#system-02-qfx",
-    index: "SYSTEM 02",
+    index: "PROJECT 01",
     roleEn: "PINE / QUANT",
     roleMs: "PINE / KUANT",
   },
