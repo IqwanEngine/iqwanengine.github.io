@@ -5,6 +5,7 @@
 // ==========================================
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CapabilitySummary } from "@/components/architecture/CapabilitySummary";
 import { ExecutiveHero } from "@/components/hero/ExecutiveHero";
 import { PortalCards } from "@/components/home/PortalCards";
 import { SystemsShowcase } from "@/components/home/SystemsShowcase";
@@ -37,6 +38,10 @@ export default async function LocaleHomePage({
   return (
     <>
       <ExecutiveHero locale={locale} messages={messages} />
+      <CapabilitySummary
+        locale={locale}
+        messages={messages.homePage.capabilities}
+      />
       <SystemsShowcase locale={locale} messages={messages.homePage.showcase} />
       <PortalCards locale={locale} messages={messages.homePage.portals} />
     </>

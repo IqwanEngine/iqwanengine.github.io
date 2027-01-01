@@ -7,14 +7,20 @@ import {
   SectionHeader,
   TelemetryBadge,
 } from "@/components/ui";
-import {
-  getSandboxCopy,
-  type SandboxLabTabId,
-} from "@/data/sandbox-mock-data";
+import { getSandboxCopy, type SandboxLabTabId } from "@/data/sandbox-mock-data";
 import type { SupportedLocale } from "@/types/project";
 import { GuardrailSimulator } from "./GuardrailSimulator";
 import { LedgerAuditSimulator } from "./LedgerAuditSimulator";
 import { QfxRiskSimulator } from "./QfxRiskSimulator";
+import type { CoreShape } from "@/components/visuals/QuantitativeCoreCanvas";
+import type { SandboxVerdictToneState } from "./SandboxCockpitBackdrop";
+import { SandboxCoreStage } from "./SandboxCoreStage";
+
+const SHAPE_BY_TAB: Record<SandboxLabTabId, CoreShape> = {
+  "module-a-qfx": "sphere",
+  "module-b-ledger": "knot",
+  "module-c-guardrail": "lattice",
+};
 
 export interface SandboxShellProps {
   locale: SupportedLocale;
@@ -25,99 +31,6 @@ const TAB_ORDER: SandboxLabTabId[] = [
   "module-b-ledger",
   "module-c-guardrail",
 ];
-
-function LabCircuitVisual({ ariaLabel }: { ariaLabel: string }) {
-  return (
-    <svg
-      viewBox="0 0 340 150"
-      role="img"
-      aria-label={ariaLabel}
-      className="h-auto w-full max-w-md"
-      fill="none"
-    >
-      <title>{ariaLabel}</title>
-
-      {/* Circuit base traces */}
-      <g className="sandbox-circuit-base">
-        <path d="M18 75 H78" />
-        <path d="M262 75 H322" />
-        <path d="M170 24 V48" />
-        <path d="M170 102 V126" />
-        <path d="M78 75 C104 75 104 42 130 42 H142" />
-        <path d="M198 42 H210 C236 42 236 75 262 75" />
-        <path d="M78 75 C104 75 104 108 130 108 H142" />
-        <path d="M198 108 H210 C236 108 236 75 262 75" />
-      </g>
-
-      {/* Animated signal pulses */}
-      <path d="M18 75 H78" className="sandbox-circuit-flow" />
-      <path
-        d="M78 75 C104 75 104 42 130 42 H142"
-        className="sandbox-circuit-flow sandbox-circuit-delay-1"
-      />
-      <path
-        d="M198 42 H210 C236 42 236 75 262 75"
-        className="sandbox-circuit-flow sandbox-circuit-flow-cyan sandbox-circuit-delay-2"
-      />
-      <path
-        d="M78 75 C104 75 104 108 130 108 H142"
-        className="sandbox-circuit-flow sandbox-circuit-flow-cyan"
-      />
-      <path
-        d="M198 108 H210 C236 108 236 75 262 75"
-        className="sandbox-circuit-flow sandbox-circuit-delay-1"
-      />
-      <path d="M262 75 H322" className="sandbox-circuit-flow sandbox-circuit-delay-2" />
-
-      {/* Terminal nodes */}
-      <circle cx="18" cy="75" r="4" className="sandbox-node-pulse" fill="var(--accent-gold)" />
-      <circle cx="322" cy="75" r="4" className="sandbox-node-pulse" fill="var(--accent-cyan)" />
-
-      {/* Outer ring + core */}
-      <circle
-        cx="170"
-        cy="75"
-        r="42"
-        stroke="var(--border-active)"
-        strokeDasharray="4 6"
-        className="portal-ring"
-      />
-      <circle
-        cx="170"
-        cy="75"
-        r="30"
-        stroke="var(--accent-gold)"
-        strokeOpacity="0.55"
-        className="sandbox-core-pulse"
-      />
-      <rect
-        x="149"
-        y="54"
-        width="42"
-        height="42"
-        rx="10"
-        fill="var(--bg-elevated)"
-        stroke="var(--accent-gold)"
-        strokeWidth="1.4"
-      />
-      <path
-        d="M159 75 L167 83 L182 66"
-        stroke="var(--accent-gold)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Small status nodes */}
-      <circle cx="170" cy="24" r="3.5" fill="var(--accent-gold)" className="sandbox-node-pulse" />
-      <circle cx="170" cy="126" r="3.5" fill="var(--accent-cyan)" className="sandbox-node-pulse" />
-      <circle cx="136" cy="42" r="2.5" fill="var(--accent-gold)" />
-      <circle cx="136" cy="108" r="2.5" fill="var(--accent-cyan)" />
-      <circle cx="204" cy="42" r="2.5" fill="var(--accent-cyan)" />
-      <circle cx="204" cy="108" r="2.5" fill="var(--accent-gold)" />
-    </svg>
-  );
-}
 
 function TabIcon({ id }: { id: SandboxLabTabId }) {
   if (id === "module-a-qfx") {
@@ -174,8 +87,11 @@ function TabIcon({ id }: { id: SandboxLabTabId }) {
 export function SandboxShell({ locale }: SandboxShellProps) {
   const copy = getSandboxCopy(locale);
   const [activeTab, setActiveTab] = useState<SandboxLabTabId>("module-a-qfx");
+  const [verdictTone, setVerdictTone] =
+    useState<SandboxVerdictToneState>("neutral");
 
   const simulationBanner = copy.simulationModeBanner;
+  const activeShape = SHAPE_BY_TAB[activeTab];
 
   return (
     <Section
@@ -183,15 +99,14 @@ export function SandboxShell({ locale }: SandboxShellProps) {
       spacing="default"
       className="relative isolate overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-obsidian)]"
     >
-      {/* Ambient Telemetry Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
       >
-        <div className="h-[26rem] w-[52rem] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,185,76,0.10)_0%,transparent_70%)] blur-3xl" />
+        <div className="h-[24rem] w-[48rem] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.08)_0%,transparent_70%)] blur-3xl" />
       </div>
 
-      <Container className="flex flex-col gap-6 sm:gap-8">
+      <Container className="relative z-10 flex flex-col gap-6 sm:gap-8">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <SectionHeader
@@ -207,22 +122,26 @@ export function SandboxShell({ locale }: SandboxShellProps) {
         </div>
 
         {/* Front Visual Banner */}
-        <div className="glass-panel relative overflow-hidden rounded-[var(--radius-lg)] px-4 py-5 sm:px-6 sm:py-6">
+        <div className="glass-panel relative overflow-hidden rounded-xl px-3.5 py-3.5 sm:px-4 sm:py-4">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
           />
-          <div className="grid items-center gap-5 lg:grid-cols-12 lg:gap-8">
-            <div className="flex justify-center lg:col-span-5 lg:justify-start">
-              <LabCircuitVisual ariaLabel={copy.labVisualAriaLabel} />
+          <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-6">
+            <div className="flex justify-center lg:col-span-4 lg:justify-start">
+              <SandboxCoreStage
+                shape={activeShape}
+                tone={verdictTone}
+                locale={locale}
+              />
             </div>
-            <div className="flex flex-col gap-3 lg:col-span-7">
-              <p className="text-sm leading-relaxed font-medium text-[var(--text-primary)] sm:text-base">
+            <div className="flex flex-col gap-2.5 lg:col-span-8">
+              <p className="text-xs leading-relaxed font-medium text-[var(--text-primary)] sm:text-sm">
                 {copy.labBanner}
               </p>
               <div
                 role="note"
-                className="flex items-start gap-2.5 rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-dim)] px-3.5 py-2.5"
+                className="flex items-start gap-2.5 rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-dim)] px-3 py-2"
               >
                 <span
                   aria-hidden="true"
@@ -231,11 +150,11 @@ export function SandboxShell({ locale }: SandboxShellProps) {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-gold)] opacity-55" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-gold)]" />
                 </span>
-                <div className="flex flex-col gap-1">
-                  <p className="font-mono text-[11px] leading-relaxed text-[var(--accent-gold)]">
+                <div className="flex flex-col gap-0.5">
+                  <p className="font-mono text-[10px] leading-relaxed text-[var(--accent-gold)]">
                     {simulationBanner}
                   </p>
-                  <p className="font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
+                  <p className="font-mono text-[10px] leading-relaxed text-[var(--text-muted)]">
                     {copy.noNetworkGuarantee}
                   </p>
                 </div>
@@ -332,7 +251,7 @@ export function SandboxShell({ locale }: SandboxShellProps) {
           role="tabpanel"
           id={`sandbox-panel-${activeTab}`}
           aria-labelledby={`sandbox-tab-${activeTab}`}
-          className="min-w-0"
+          className="sandbox-result-enter min-w-0"
         >
           {activeTab === "module-a-qfx" ? (
             <QfxRiskSimulator
@@ -341,6 +260,7 @@ export function SandboxShell({ locale }: SandboxShellProps) {
               copy={copy.moduleA}
               sharedCopy={copy}
               simulationBanner={simulationBanner}
+              onVerdictToneChange={setVerdictTone}
             />
           ) : null}
           {activeTab === "module-b-ledger" ? (
@@ -350,6 +270,7 @@ export function SandboxShell({ locale }: SandboxShellProps) {
               copy={copy.moduleB}
               sharedCopy={copy}
               simulationBanner={simulationBanner}
+              onVerdictToneChange={setVerdictTone}
             />
           ) : null}
           {activeTab === "module-c-guardrail" ? (
@@ -359,6 +280,7 @@ export function SandboxShell({ locale }: SandboxShellProps) {
               copy={copy.moduleC}
               sharedCopy={copy}
               simulationBanner={simulationBanner}
+              onVerdictToneChange={setVerdictTone}
             />
           ) : null}
         </div>

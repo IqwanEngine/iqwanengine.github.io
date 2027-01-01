@@ -35,6 +35,7 @@ export interface GuardrailSimulatorProps {
   copy: SandboxSectionCopy["moduleC"];
   sharedCopy: SandboxSectionCopy;
   simulationBanner?: string;
+  onVerdictToneChange?: (tone: "success" | "danger" | "neutral") => void;
 }
 
 const DEFAULT_PRESET = GUARDRAIL_PRESET_CASES[0]!;
@@ -54,13 +55,16 @@ function resolvePresetInput(
   preset: GuardrailPresetCase,
   locale: SupportedLocale,
 ): string {
-  return locale === "ms" ? (preset.sampleInputMs ?? preset.sampleInput) : preset.sampleInput;
+  return locale === "ms"
+    ? (preset.sampleInputMs ?? preset.sampleInput)
+    : preset.sampleInput;
 }
 
 export function GuardrailSimulator({
   locale,
   copy,
   sharedCopy,
+  onVerdictToneChange,
 }: GuardrailSimulatorProps) {
   const defaultInput = resolvePresetInput(DEFAULT_PRESET, locale);
   const [activeCaseId, setActiveCaseId] =
@@ -72,6 +76,7 @@ export function GuardrailSimulator({
   );
   const [runCount, setRunCount] = useState(0);
   const [resetNotice, setResetNotice] = useState(0);
+  const [copiedReport, setCopiedReport] = useState(false);
 
   useEffect(() => {
     if (!resetNotice) return;
@@ -95,9 +100,7 @@ export function GuardrailSimulator({
 
     if (preset.simulateBurstCount) {
       setRequestCounter(preset.simulateBurstCount);
-      setResult(
-        simulateGuardrailBurst(presetInput, preset.simulateBurstCount),
-      );
+      setResult(simulateGuardrailBurst(presetInput, preset.simulateBurstCount));
       setRunCount((prev) => prev + 1);
       return;
     }
@@ -155,8 +158,33 @@ export function GuardrailSimulator({
   const explanation =
     locale === "ms" ? result.explanationMs : result.explanationEn;
 
+  useEffect(() => {
+    onVerdictToneChange?.(isSafe ? "success" : "danger");
+  }, [isSafe, onVerdictToneChange]);
+
+  const windowPct = Math.round(
+    Math.min(
+      1,
+      result.maxRequestsPerWindow > 0
+        ? result.requestCountInWindow / result.maxRequestsPerWindow
+        : 1,
+    ) * 100,
+  );
+
+  const handleCopyReport = async () => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(JSON.stringify(result, null, 2));
+      }
+    } catch {
+      // Clipboard access is optional; feedback still confirms the local report.
+    }
+    setCopiedReport(true);
+    window.setTimeout(() => setCopiedReport(false), 2400);
+  };
+
   return (
-    <Panel className="overflow-hidden border-[var(--border-active)] bg-[var(--bg-surface)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
+    <Panel className="glass-3d overflow-hidden rounded-2xl border-[var(--border-active)] bg-[var(--bg-surface)]/75 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
       <PanelHeader
         title={`${copy.code} — ${copy.title}`}
         meta={
@@ -343,6 +371,19 @@ export function GuardrailSimulator({
                 />
                 {copy.outputHeading}
               </span>
+              <button
+                type="button"
+                onClick={handleCopyReport}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[var(--text-secondary)] uppercase transition-colors hover:border-[var(--accent-gold)]/55 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+              >
+                {copiedReport
+                  ? locale === "ms"
+                    ? "✓ Disalin"
+                    : "✓ Copied"
+                  : locale === "ms"
+                    ? "Salin JSON"
+                    : "Copy JSON"}
+              </button>
             </div>
 
             <SandboxVerdictBanner
@@ -354,6 +395,44 @@ export function GuardrailSimulator({
               }
               headline={explanation}
             >
+              <div className="mb-3 flex items-center gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/75 p-3.5">
+                <svg
+                  viewBox="0 0 80 80"
+                  aria-hidden="true"
+                  className="h-16 w-16 shrink-0 -rotate-90"
+                  fill="none"
+                >
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="32"
+                    pathLength={100}
+                    className="gauge-track"
+                  />
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="32"
+                    pathLength={100}
+                    className={`gauge-fill ${
+                      isSafe ? "gauge-fill-safe" : "gauge-fill-danger"
+                    }`}
+                    strokeDasharray={`${windowPct} 100`}
+                  />
+                </svg>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                    {copy.windowCounterLabel}
+                  </p>
+                  <p className="tabular-nums mt-0.5 font-display text-lg font-semibold text-[var(--text-primary)]">
+                    {result.requestCountInWindow} /{" "}
+                    {result.maxRequestsPerWindow}{" "}
+                    <span className="text-xs font-normal text-[var(--text-secondary)]">
+                      {copy.windowCounterUnit}
+                    </span>
+                  </p>
+                </div>
+              </div>
               <dl className="grid gap-2.5 sm:grid-cols-2">
                 <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
                   <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">

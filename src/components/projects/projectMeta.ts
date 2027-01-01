@@ -44,7 +44,7 @@ export const CLEAN_STATUS_VARIANTS: Record<
   IMPLEMENTED: "operational",
   "IN-PROGRESS": "gold",
   PROPOSED: "neutral",
-  "OWNER-PROVIDED": "gold",
+  "OWNER-PROVIDED": "warning",
   SIMULATED: "warning",
   "NEEDS-VERIFICATION": "warning",
 };

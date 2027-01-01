@@ -137,7 +137,7 @@ export function ResumeRequestModal({
               aria-describedby={
                 fieldErrors.fullName ? "executive-brief-name-error" : undefined
               }
-              className="w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-obsidian)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-gold)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--focus-ring)]"
+              className="min-h-[44px] w-full rounded-lg border border-[var(--border-active)] bg-[var(--bg-obsidian)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-gold)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--focus-ring)]"
             />
             {fieldErrors.fullName ? (
               <p
@@ -176,7 +176,7 @@ export function ResumeRequestModal({
               aria-describedby={
                 fieldErrors.email ? "executive-brief-email-error" : undefined
               }
-              className="w-full rounded-[var(--radius-sm)] border border-[var(--border-active)] bg-[var(--bg-obsidian)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-gold)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--focus-ring)]"
+              className="min-h-[44px] w-full rounded-lg border border-[var(--border-active)] bg-[var(--bg-obsidian)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-gold)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--focus-ring)]"
             />
             {fieldErrors.email ? (
               <p
@@ -191,7 +191,7 @@ export function ResumeRequestModal({
 
           <div
             aria-live="polite"
-            className="space-y-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]"
+            className="glass-3d space-y-1.5 rounded-xl border-white/10 px-3.5 py-3 text-xs leading-relaxed text-[var(--text-secondary)]"
           >
             <p>{messages.states.handoffNotice}</p>
             <p className="text-[11px] text-[var(--text-muted)]">

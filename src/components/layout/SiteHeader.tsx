@@ -6,19 +6,13 @@ import { useState } from "react";
 import { ResumeRequestModal } from "@/components/resume/ResumeRequestModal";
 import { Button, Container } from "@/components/ui";
 import type { Messages } from "@/data/messages";
-import {
-  getPrimaryNavItems,
-  isPrimaryNavItemActive,
-} from "@/data/navigation";
+import { getPrimaryNavItems, isPrimaryNavItemActive } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/cn";
 import { buildLocalePath, normalizePathname } from "@/lib/i18n";
 import type { SupportedLocale } from "@/types/project";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import {
-  MobileNavDrawer,
-  type MobileSocialItem,
-} from "./MobileNavDrawer";
+import { MobileNavDrawer, type MobileSocialItem } from "./MobileNavDrawer";
 import { smoothScrollToTop } from "./ScrollToTopOnRoute";
 
 export interface SiteHeaderProps {
@@ -33,7 +27,6 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
 
   const homePath = buildLocalePath(locale);
   const navItems = getPrimaryNavItems(locale);
-
 
   const handleBrandClick = () => {
     if (normalizePathname(pathname) === normalizePathname(homePath)) {
@@ -59,7 +52,7 @@ export function SiteHeader({ locale, messages }: SiteHeaderProps) {
         {messages.accessibility.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/80 shadow-[0_8px_24px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/75 shadow-[0_10px_34px_-18px_rgba(229,185,76,0.22),0_8px_24px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl">
         <Container>
           <div className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
             {/* Brand Lockup */}

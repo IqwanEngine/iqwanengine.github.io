@@ -146,10 +146,14 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          "glass-panel w-full rounded-xl bg-slate-900/80 text-[var(--text-primary)] shadow-2xl focus:outline-none",
+          "glass-3d relative w-full overflow-hidden rounded-2xl bg-slate-900/85 text-[var(--text-primary)] shadow-2xl focus:outline-none",
           modalSizeClasses[size],
         )}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
+        />
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
           <div className="space-y-1">
             <h2

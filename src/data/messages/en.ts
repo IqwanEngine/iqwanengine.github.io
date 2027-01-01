@@ -102,7 +102,7 @@ export const enMessages: Messages = {
       headline:
         "Trading Automation, MIB Portals & AI Systems Built to Run 24/7.",
       supportingCopy:
-        "I engineer Python automation, broker-ready portals and algorithmic trading pipelines that remove manual work and keep operations moving around the clock.",
+        "I architect institutional databases, MIB and IB trading ecosystems, TradingView/Pine engines and Python/MT5 automation that remove manual work and keep operations running around the clock.",
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",
       primaryCta: "Explore Projects",
       secondaryCta: "Try Live Sandbox",
@@ -118,10 +118,10 @@ export const enMessages: Messages = {
         "Trading automation, MIB portals and AI systems engineered to run reliably around the clock.",
       focusAreasLabel: "Core Capabilities",
       focusAreas: [
-        "Trading Automation",
-        "MIB & Broker Portals",
-        "AI & Telegram Bots",
-        "Security-First Builds",
+        "Database Architecture & Migration",
+        "MIB / IB Trading Ecosystems",
+        "Pine Script & TradingView Engines",
+        "Python / MT5 & Applied AI",
       ],
       interfaceMetaLabel: "System Status",
       interfaceMetaValue:
@@ -209,56 +209,73 @@ export const enMessages: Messages = {
       ],
     },
     capabilities: {
-      eyebrow: "04 // CAPABILITY MAP",
-      title: "Engineering Capabilities & Working Principles",
+      eyebrow: "01 // CORE ENGINEERING PILLARS",
+      title: "Institutional Systems, Built End-to-End",
       description:
-        "Practical engineering domains grounded in delivered workflows, with verifiable evidence types rather than synthetic skill scores.",
+        "Four production disciplines that turn broker operations, quantitative logic and automation into systems decision-makers can trust — each grounded in delivered work and verifiable evidence.",
       scopeLabel: "Scope",
       evidenceLabel: "Evidence Types",
+      pillarLabel: "PILLAR",
       groups: [
         {
-          id: "workflow-automation",
-          domain: "Workflow Automation",
+          id: "database-architecture",
+          domain: "Database Architecture & Migration",
           scope:
-            "API integration, scheduled jobs, operational reminders, data sync",
-          evidence: "Workflow diagram, before/after process, sample run log",
-        },
-        {
-          id: "python-engineering",
-          domain: "Python Engineering",
-          scope:
-            "Automation scripts, data processing, backend utilities, integration services",
-          evidence: "Selected code, repository snapshot, test result",
-        },
-        {
-          id: "web-data-infrastructure",
-          domain: "Web & Data Infrastructure",
-          scope:
-            "Frontend systems, dashboards, Supabase, API-connected workflows",
-          evidence: "Architecture diagram, sanitized UI screenshots",
-        },
-        {
-          id: "quantitative-systems",
-          domain: "Quantitative Systems",
-          scope:
-            "Pine Script, alert payloads, risk logic, MT5 execution bridge",
+            "Supabase/PostgreSQL schemas, Row-Level Security, Google Sheets-to-Supabase migrations, real-time CRM databases, automated compliance and ledger reconciliation.",
+          capabilities: [
+            "PostgreSQL / Supabase schemas",
+            "Row-Level Security policies",
+            "Sheets → Supabase migrations",
+            "Real-time CRM databases",
+            "Automated ledger reconciliation",
+          ],
           evidence:
-            "Signal-to-execution diagram, test cases, dummy webhook payload",
+            "Migration table, RLS policy notes, sanitized schema screenshots",
         },
         {
-          id: "applied-ai",
-          domain: "Applied AI",
+          id: "trading-ecosystems",
+          domain: "Full-Stack Trading Ecosystems",
           scope:
-            "Local/cloud AI workflows, assistant interfaces, content pipelines",
-          evidence: "Workflow diagram, model boundary, sample output",
-        },
-        {
-          id: "operational-security",
-          domain: "Operational Security",
-          scope:
-            "Access separation, secret management, validation, audit logging",
+            "Multi-role MIB, BDM and IB portals, registration and onboarding funnels, clearance desks and executive command dashboards.",
+          capabilities: [
+            "MIB / BDM / IB portals",
+            "Onboarding & registration funnels",
+            "Clearance & verification desks",
+            "Executive command dashboards",
+            "Role-verified RBAC",
+          ],
           evidence:
-            "Threat boundary diagram, configuration notes, test evidence",
+            "RBAC flow, sanitized portal screenshots, audit script output",
+        },
+        {
+          id: "pine-script-engineering",
+          domain: "TradingView & Pine Script Engineering",
+          scope:
+            "Custom SMC, Order Block, FVG and liquidity engines with structured alert payloads, Cloudflare Worker relays and Pine-to-MT5 webhook logic.",
+          capabilities: [
+            "SMC / Order Block / FVG engines",
+            "Liquidity & structure mapping",
+            "Structured alert payloads",
+            "Cloudflare Worker relays",
+            "Pine-to-MT5 webhooks",
+          ],
+          evidence:
+            "Signal-to-execution diagram, dummy webhook payload, published script link",
+        },
+        {
+          id: "algorithmic-automation",
+          domain: "Algorithmic Automation, Python/MT5 & Applied AI",
+          scope:
+            "Deterministic FastAPI execution pipelines, lot and risk guardrails, Telegram multi-bot community gatekeepers, AI workflows and desktop HUD telemetry.",
+          capabilities: [
+            "FastAPI execution pipelines",
+            "Lot & risk guardrails",
+            "MT5 bridge automation",
+            "Telegram multi-bot gatekeepers",
+            "AI workflows & desktop HUD",
+          ],
+          evidence:
+            "Risk test cases, sandbox simulator results, bot flow screenshots",
         },
       ],
       principlesEyebrow: "08 // WORKING APPROACH",

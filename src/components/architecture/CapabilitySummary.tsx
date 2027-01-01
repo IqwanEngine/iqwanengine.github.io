@@ -1,8 +1,9 @@
+// ==========================================
+// Engineered by IqwanEngine (I.E)
+// File: src/components/architecture/CapabilitySummary.tsx
+// Purpose: 3D Architectural Capability Grid — four institutional engineering pillars
+// ==========================================
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
   Container,
   LinkButton,
   Panel,
@@ -11,6 +12,7 @@ import {
   Section,
   SectionHeader,
 } from "@/components/ui";
+import { QuantitativeCoreCanvas } from "@/components/visuals/QuantitativeCoreCanvas";
 import type { Messages } from "@/data/messages";
 import { buildLocalePath } from "@/lib/i18n";
 import type { SupportedLocale } from "@/types/project";
@@ -27,92 +29,111 @@ export function CapabilitySummary({
   return (
     <Section
       spacing="default"
-      className="relative isolate overflow-hidden bg-[var(--bg-obsidian)]"
+      className="relative isolate overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-obsidian)]"
     >
-      {/* Ambient Telemetry Glow */}
+      <QuantitativeCoreCanvas
+        variant="ambient"
+        tone="cyan"
+        interactive={false}
+        className="-z-10 opacity-30"
+      />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center overflow-hidden"
-      >
-        <div className="h-[26rem] w-[52rem] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.09)_0%,transparent_70%)] blur-3xl" />
-      </div>
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#070b14_0%,rgba(7,11,20,0.72)_35%,rgba(7,11,20,0.86)_100%)]"
+      />
 
-      <Container className="space-y-16">
-        {/* Capabilities Matrix */}
-        <div>
-          <SectionHeader
-            eyebrow={messages.eyebrow}
-            title={messages.title}
-            description={messages.description}
-          />
+      <Container className="space-y-8">
+        <SectionHeader
+          eyebrow={messages.eyebrow}
+          title={messages.title}
+          description={messages.description}
+        />
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="scene-3d">
+          <div className="grid gap-4 md:grid-cols-2">
             {messages.groups.map((group, idx) => (
-              <Card
+              <article
                 key={group.id}
-                surface="surface"
-                className="group relative flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-gold)]/45 hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,0.75)]"
+                className="group glass-3d monolith-card monolith-card-deep relative flex flex-col overflow-hidden rounded-2xl"
               >
-                {/* Top Specular Hairline */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/35 to-transparent opacity-60 transition-opacity duration-200 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/55 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(229,185,76,0.16),transparent_68%)] opacity-70 transition-opacity duration-500 group-hover:opacity-100"
                 />
 
-                <CardHeader className="space-y-3 border-b border-[var(--border-hairline)] pb-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[var(--accent-gold)]">
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--accent-gold)]"
-                      />
+                <div className="relative flex items-start justify-between gap-3 border-b border-white/8 px-4 py-3.5">
+                  <div className="flex items-start gap-2.5">
+                    <span className="font-display text-3xl leading-none font-semibold tracking-tighter text-[var(--accent-gold)]/85 sm:text-4xl">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent"
-                    />
+                    <div className="flex flex-col gap-0.5 pt-0.5">
+                      <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                        {messages.pillarLabel}{" "}
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-base leading-tight font-semibold tracking-tight text-[var(--text-primary)] sm:text-lg">
+                        {group.domain}
+                      </h3>
+                    </div>
                   </div>
-                  <CardTitle className="text-base tracking-tight text-[var(--text-primary)]">
-                    {group.domain}
-                  </CardTitle>
-                </CardHeader>
+                  <span
+                    aria-hidden="true"
+                    className="mt-1 h-2 w-2 shrink-0 rotate-45 bg-[var(--accent-gold)]/80"
+                  />
+                </div>
 
-                <CardContent className="flex flex-1 flex-col justify-between gap-5 pt-4 text-sm">
-                  {/* Scope */}
-                  <div className="space-y-1.5">
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                <div className="flex flex-1 flex-col gap-3 px-4 py-4">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[9px] tracking-[0.16em] text-[var(--text-muted)] uppercase">
                       {messages.scopeLabel}
                     </p>
-                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
                       {group.scope}
                     </p>
                   </div>
 
-                  {/* Evidence Callout Box */}
-                  <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3.5 py-3">
+                  <ul className="grid gap-1.5 sm:grid-cols-2">
+                    {group.capabilities.map((capability) => (
+                      <li
+                        key={capability}
+                        className="flex items-start gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/75 px-2 py-1.5 font-mono text-[10px] leading-snug text-[var(--text-secondary)] transition-colors duration-200 group-hover:border-[var(--border-active)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[var(--accent-cyan)]"
+                        />
+                        <span>{capability}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="relative mt-auto overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3 py-2.5">
                     <div
                       aria-hidden="true"
-                      className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/70 transition-colors duration-200 group-hover:bg-[var(--accent-gold)]"
+                      className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-gold)]/80 transition-colors duration-200 group-hover:bg-[var(--accent-gold)]"
                     />
-                    <div className="space-y-1 pl-1">
-                      <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--accent-gold)] uppercase">
+                    <div className="space-y-0.5 pl-1.5">
+                      <p className="font-mono text-[9px] tracking-[0.16em] text-[var(--accent-gold)] uppercase">
                         {messages.evidenceLabel}
                       </p>
-                      <p className="font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <p className="font-mono text-[10px] leading-relaxed text-[var(--text-secondary)]">
                         {group.evidence}
                       </p>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </article>
             ))}
           </div>
         </div>
 
         {/* Operating Principles Panel */}
-        <div className="relative shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]">
-          <Panel>
+        <div className="relative scene-3d-tight">
+          <Panel className="glass-3d rounded-2xl">
             <PanelHeader
               title={messages.principlesEyebrow}
               meta={
@@ -121,24 +142,22 @@ export function CapabilitySummary({
                 </span>
               }
             />
-            <PanelBody className="relative space-y-7 overflow-hidden p-5 sm:p-7">
-              {/* Top Specular Hairline */}
+            <PanelBody className="relative space-y-5 overflow-hidden p-4 sm:p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/35 to-transparent"
               />
 
-              <h2 className="max-w-2xl text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+              <h2 className="section-display max-w-2xl text-[var(--text-primary)]">
                 {messages.principlesTitle}
               </h2>
 
-              <ol className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+              <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {messages.principles.map((principle) => (
                   <li
                     key={principle.number}
-                    className="group relative flex flex-col overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] p-4 transition-all duration-200 hover:border-[var(--accent-gold)]/45 hover:bg-[var(--bg-surface)]/40"
+                    className="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-gold)]/45 hover:bg-[var(--bg-surface)]/50"
                   >
-                    {/* Subtle Top Accent on Hover */}
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[var(--accent-gold)]/70 via-[var(--accent-gold)]/30 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
@@ -154,17 +173,16 @@ export function CapabilitySummary({
                       />
                     </div>
 
-                    <h3 className="mt-3 text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+                    <h3 className="mt-2.5 text-[13px] font-semibold tracking-tight text-[var(--text-primary)]">
                       {principle.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-secondary)]">
                       {principle.description}
                     </p>
                   </li>
                 ))}
               </ol>
 
-              {/* Footer Action Bar */}
               <div className="flex flex-col gap-4 border-t border-[var(--border-hairline)] pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2.5">
                   <span

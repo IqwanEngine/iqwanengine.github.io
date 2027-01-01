@@ -29,6 +29,7 @@ export interface LedgerAuditSimulatorProps {
   copy: SandboxSectionCopy["moduleB"];
   sharedCopy: SandboxSectionCopy;
   simulationBanner?: string;
+  onVerdictToneChange?: (tone: "success" | "danger" | "neutral") => void;
 }
 
 type LedgerScenario = "seeded" | "clean";
@@ -37,10 +38,12 @@ export function LedgerAuditSimulator({
   locale,
   copy,
   sharedCopy,
+  onVerdictToneChange,
 }: LedgerAuditSimulatorProps) {
   const [scenario, setScenario] = useState<LedgerScenario>("seeded");
-  const [auditResult, setAuditResult] =
-    useState<LedgerSimulationResult | null>(null);
+  const [auditResult, setAuditResult] = useState<LedgerSimulationResult | null>(
+    null,
+  );
   const [activePreset, setActivePreset] = useState<LedgerScenario | null>(null);
   const [copied, setCopied] = useState(false);
   const [runCount, setRunCount] = useState(0);
@@ -108,7 +111,22 @@ export function LedgerAuditSimulator({
   const hasDiscrepancy =
     (auditResult?.report.summary.discrepancy_count ?? 0) > 0;
 
-  const statusLabel = (status: "MATCHED" | "DISCREPANCY_FLAGGED" | "PENDING") =>
+  const totalRecords = auditResult?.report.summary.total_records ?? 0;
+  const matchedCount = auditResult?.report.summary.matched_count ?? 0;
+  const matchedPct =
+    totalRecords > 0 ? Math.round((matchedCount / totalRecords) * 100) : 0;
+
+  useEffect(() => {
+    if (!auditResult) {
+      onVerdictToneChange?.("neutral");
+      return;
+    }
+    onVerdictToneChange?.(hasDiscrepancy ? "danger" : "success");
+  }, [auditResult, hasDiscrepancy, onVerdictToneChange]);
+
+  const statusLabel = (
+    status: "MATCHED" | "DISCREPANCY_FLAGGED" | "PENDING",
+  ) =>
     status === "MATCHED"
       ? copy.statusMatched
       : status === "DISCREPANCY_FLAGGED"
@@ -116,7 +134,7 @@ export function LedgerAuditSimulator({
         : copy.statusPending;
 
   return (
-    <Panel className="overflow-hidden border-[var(--border-active)] bg-[var(--bg-surface)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
+    <Panel className="glass-3d overflow-hidden rounded-2xl border-[var(--border-active)] bg-[var(--bg-surface)]/75 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
       <PanelHeader
         title={`${copy.code} — ${copy.title}`}
         meta={
@@ -167,12 +185,10 @@ export function LedgerAuditSimulator({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {(
-                [
-                  { key: "seeded" as const, label: copy.presetSeeded },
-                  { key: "clean" as const, label: copy.presetClean },
-                ]
-              ).map((preset) => {
+              {[
+                { key: "seeded" as const, label: copy.presetSeeded },
+                { key: "clean" as const, label: copy.presetClean },
+              ].map((preset) => {
                 const isSelected = activePreset === preset.key;
                 return (
                   <button
@@ -279,6 +295,40 @@ export function LedgerAuditSimulator({
                 : copy.verdictHeadlineMatched
             }
           >
+            <div className="mb-3 flex items-center gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/75 p-3.5">
+              <svg
+                viewBox="0 0 80 80"
+                aria-hidden="true"
+                className="h-16 w-16 shrink-0 -rotate-90"
+                fill="none"
+              >
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="32"
+                  pathLength={100}
+                  className="gauge-track"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="32"
+                  pathLength={100}
+                  className={`gauge-fill ${
+                    hasDiscrepancy ? "gauge-fill-danger" : "gauge-fill-safe"
+                  }`}
+                  strokeDasharray={`${matchedPct} 100`}
+                />
+              </svg>
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                  {copy.matchedCountLabel}
+                </p>
+                <p className="tabular-nums mt-0.5 font-display text-lg font-semibold text-[var(--text-primary)]">
+                  {matchedCount} / {totalRecords}
+                </p>
+              </div>
+            </div>
             <dl className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)]/85 px-3.5 py-3">
                 <dt className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">

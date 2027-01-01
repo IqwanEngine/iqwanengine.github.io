@@ -100,9 +100,9 @@ export const msMessages: Messages = {
     hero: {
       eyebrow: "AUTOMASI SISTEM, ALGO TRADING & AI // MALAYSIA",
       headline:
-        "Automasi Dagangan, Portal MIB & Sistem AI Yang Beroperasi 24/7.",
+        "Sistem Dagangan Institusi, Portal MIB & Automasi AI Yang Beroperasi 24/7.",
       supportingCopy:
-        "Saya membina automasi Python, portal sedia-broker dan pipeline dagangan algoritmik yang menghapuskan kerja manual serta memastikan operasi berjalan tanpa henti.",
+        "Saya membina seni bina pangkalan data institusi, ekosistem dagangan MIB dan IB, enjin TradingView/Pine serta automasi Python/MT5 yang menghapuskan kerja manual dan memastikan operasi berjalan tanpa henti.",
       identityLine: "HAIRUL IQWAN // I.E — IQWANENGINE",
       primaryCta: "Terokai Projek",
       secondaryCta: "Cuba Sandbox Langsung",
@@ -118,10 +118,10 @@ export const msMessages: Messages = {
         "Automasi dagangan, portal MIB dan sistem AI yang direka untuk beroperasi dengan stabil sepanjang masa.",
       focusAreasLabel: "Keupayaan Utama",
       focusAreas: [
-        "Automasi Dagangan",
-        "Portal MIB & Broker",
-        "Bot AI & Telegram",
-        "Sistem Terjamin Selamat",
+        "Seni Bina & Migrasi Pangkalan Data",
+        "Ekosistem Dagangan MIB / IB",
+        "Enjin Pine Script & TradingView",
+        "Automasi Python / MT5 & AI",
       ],
       interfaceMetaLabel: "Status Sistem",
       interfaceMetaValue:
@@ -209,56 +209,73 @@ export const msMessages: Messages = {
       ],
     },
     capabilities: {
-      eyebrow: "04 // PETA KEUPAYAAN",
-      title: "Keupayaan Kejuruteraan & Prinsip Kerja",
+      eyebrow: "01 // TONGGAK KEJURUTERAAN TERAS",
+      title: "Sistem Institusi, Dibina Hujung-ke-Hujung",
       description:
-        "Domain kejuruteraan praktikal berdasarkan aliran kerja sebenar dengan jenis bukti yang boleh disemak, tanpa skor peratusan rekaan.",
+        "Empat disiplin produksi yang mengubah operasi broker, logik kuantitatif dan automasi menjadi sistem yang boleh dipercayai oleh pembuat keputusan — setiap satu berasaskan kerja sebenar dan bukti yang boleh disemak.",
       scopeLabel: "Skop Keupayaan",
       evidenceLabel: "Jenis Bukti",
+      pillarLabel: "TONGGAK",
       groups: [
         {
-          id: "workflow-automation",
-          domain: "Automasi Aliran Kerja",
+          id: "database-architecture",
+          domain: "Seni Bina & Migrasi Pangkalan Data",
           scope:
-            "Integrasi API, tugasan berjadual, peringatan operasi, penyelarasan data",
+            "Skema Supabase/PostgreSQL, Row-Level Security, migrasi Google Sheets ke Supabase, pangkalan data CRM masa nyata, pematuhan automatik dan penyelarasan ledger.",
+          capabilities: [
+            "Skema PostgreSQL / Supabase",
+            "Dasar Row-Level Security",
+            "Migrasi Sheets → Supabase",
+            "Pangkalan data CRM masa nyata",
+            "Penyelarasan ledger automatik",
+          ],
           evidence:
-            "Rajah aliran kerja, proses sebelum/selepas, contoh log larian",
+            "Jadual migrasi, nota dasar RLS, tangkapan skrin skema yang disanitasi",
         },
         {
-          id: "python-engineering",
-          domain: "Kejuruteraan Python",
+          id: "trading-ecosystems",
+          domain: "Ekosistem Dagangan Full-Stack",
           scope:
-            "Skrip automasi, pemprosesan data, utiliti backend, servis integrasi",
-          evidence: "Kod terpilih, gambaran repositori, keputusan ujian",
-        },
-        {
-          id: "web-data-infrastructure",
-          domain: "Infrastruktur Web & Data",
-          scope:
-            "Sistem frontend, papan pemuka, Supabase, aliran kerja bersambung API",
-          evidence: "Rajah seni bina, tangkapan skrin UI yang disanitasi",
-        },
-        {
-          id: "quantitative-systems",
-          domain: "Sistem Kuantitatif",
-          scope:
-            "Pine Script, payload amaran, logik risiko, jambatan pelaksanaan MT5",
+            "Portal MIB, BDM dan IB berbilang peranan, corong pendaftaran dan onboarding, meja clearance serta papan pemuka arahan eksekutif.",
+          capabilities: [
+            "Portal MIB / BDM / IB",
+            "Corong onboarding & pendaftaran",
+            "Meja clearance & pengesahan",
+            "Papan pemuka arahan eksekutif",
+            "RBAC disahkan peranan",
+          ],
           evidence:
-            "Rajah isyarat-ke-pelaksanaan, kes ujian, contoh payload webhook dummy",
+            "Aliran RBAC, tangkapan skrin portal disanitasi, output skrip audit",
         },
         {
-          id: "applied-ai",
-          domain: "AI Gunaan",
+          id: "pine-script-engineering",
+          domain: "Kejuruteraan TradingView & Pine Script",
           scope:
-            "Aliran kerja AI tempatan/awan, antaramuka pembantu, pipeline kandungan",
-          evidence: "Rajah aliran kerja, sempadan model, contoh output",
+            "Enjin SMC, Order Block, FVG dan kecairan tersuai dengan payload amaran berstruktur, relay Cloudflare Worker dan logik webhook Pine-ke-MT5.",
+          capabilities: [
+            "Enjin SMC / Order Block / FVG",
+            "Pemetaan kecairan & struktur",
+            "Payload amaran berstruktur",
+            "Relay Cloudflare Worker",
+            "Webhook Pine-ke-MT5",
+          ],
+          evidence:
+            "Rajah isyarat-ke-pelaksanaan, payload webhook dummy, pautan skrip diterbitkan",
         },
         {
-          id: "operational-security",
-          domain: "Keselamatan Operasi",
+          id: "algorithmic-automation",
+          domain: "Automasi Algoritma, Python/MT5 & AI Gunaan",
           scope:
-            "Pengasingan akses, pengurusan rahsia, pengesahan input, log audit",
-          evidence: "Rajah sempadan ancaman, nota konfigurasi, bukti ujian",
+            "Pipeline pelaksanaan FastAPI deterministik, kawalan lot dan risiko, gatekeeper komuniti multi-bot Telegram, aliran kerja AI dan telemetri HUD desktop.",
+          capabilities: [
+            "Pipeline pelaksanaan FastAPI",
+            "Kawalan lot & risiko",
+            "Automasi jambatan MT5",
+            "Gatekeeper multi-bot Telegram",
+            "Aliran kerja AI & HUD desktop",
+          ],
+          evidence:
+            "Kes ujian risiko, keputusan simulator sandbox, tangkapan skrin aliran bot",
         },
       ],
       principlesEyebrow: "08 // KAEDAH KERJA",

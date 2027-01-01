@@ -1,12 +1,12 @@
-import type { HTMLAttributes, ReactNode } from 'react';
-import { cn } from '@/lib/cn';
+import type { HTMLAttributes, ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
-export type SectionSpacing = 'compact' | 'default' | 'spacious';
+export type SectionSpacing = "compact" | "default" | "spacious";
 
 const spacingClasses: Record<SectionSpacing, string> = {
-  compact: 'py-8 sm:py-12',
-  default: 'py-10 sm:py-16',
-  spacious: 'py-10 sm:py-16 lg:py-20',
+  compact: "py-6 sm:py-9",
+  default: "py-8 sm:py-12",
+  spacious: "py-10 sm:py-14",
 };
 
 export interface SectionProps extends HTMLAttributes<HTMLElement> {
@@ -16,7 +16,7 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
 }
 
 export function Section({
-  spacing = 'default',
+  spacing = "default",
   bordered = false,
   className,
   children,
@@ -26,7 +26,7 @@ export function Section({
     <section
       className={cn(
         spacingClasses[spacing],
-        bordered && 'border-t border-[var(--border-hairline)]',
+        bordered && "border-t border-[var(--border-hairline)]",
         className,
       )}
       {...props}

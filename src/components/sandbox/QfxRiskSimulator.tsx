@@ -30,6 +30,7 @@ export interface QfxRiskSimulatorProps {
   copy: SandboxSectionCopy["moduleA"];
   sharedCopy: SandboxSectionCopy;
   simulationBanner?: string;
+  onVerdictToneChange?: (tone: "success" | "danger" | "neutral") => void;
 }
 
 type QfxPresetKey = "validXau" | "validEur" | "highRiskReject" | "schemaFail";
@@ -41,6 +42,7 @@ export function QfxRiskSimulator({
   locale,
   copy,
   sharedCopy,
+  onVerdictToneChange,
 }: QfxRiskSimulatorProps) {
   const [formState, setFormState] = useState<QfxSimulationInput>(() => ({
     ...QFX_DEFAULT_INPUT,
@@ -62,6 +64,7 @@ export function QfxRiskSimulator({
   );
   const [runCount, setRunCount] = useState(0);
   const [resetNotice, setResetNotice] = useState(0);
+  const [copiedReport, setCopiedReport] = useState(false);
 
   useEffect(() => {
     if (!resetNotice) return;
@@ -69,7 +72,10 @@ export function QfxRiskSimulator({
     return () => window.clearTimeout(timer);
   }, [resetNotice]);
 
-  const applyPreset = (preset: QfxSimulationInput, presetKey: QfxPresetKey | null) => {
+  const applyPreset = (
+    preset: QfxSimulationInput,
+    presetKey: QfxPresetKey | null,
+  ) => {
     setFormState({ ...preset });
     setBalanceInput(String(preset.balanceUsd));
     setRiskInput(String(preset.riskPercent));
@@ -143,6 +149,32 @@ export function QfxRiskSimulator({
   const isRiskApproved = result.riskDecision === "APPROVED";
   const isAccepted = isValidationPass && isRiskApproved;
 
+  useEffect(() => {
+    onVerdictToneChange?.(isAccepted ? "success" : "danger");
+  }, [isAccepted, onVerdictToneChange]);
+
+  const riskCap = result.metrics.maxAllowedRiskPercent;
+  const riskQuotaPct = Math.round(
+    Math.min(
+      1,
+      Math.max(0, riskCap > 0 ? result.metrics.riskPercent / riskCap : 0),
+    ) * 100,
+  );
+  const riskWithinCap =
+    result.metrics.riskPercent > 0 && result.metrics.riskPercent <= riskCap;
+
+  const handleCopyReport = async () => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(JSON.stringify(result, null, 2));
+      }
+    } catch {
+      // Clipboard access is optional; feedback still confirms the local report.
+    }
+    setCopiedReport(true);
+    window.setTimeout(() => setCopiedReport(false), 2400);
+  };
+
   const validationLabel = isValidationPass
     ? sharedCopy.statusPass
     : sharedCopy.statusFail;
@@ -166,7 +198,7 @@ export function QfxRiskSimulator({
   ];
 
   return (
-    <Panel className="overflow-hidden border-[var(--border-active)] bg-[var(--bg-surface)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
+    <Panel className="glass-3d overflow-hidden rounded-2xl border-[var(--border-active)] bg-[var(--bg-surface)]/75 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
       <PanelHeader
         title={`${copy.code} — ${copy.title}`}
         meta={
@@ -509,6 +541,66 @@ export function QfxRiskSimulator({
                 >
                   {copy.riskCheckLabel}: {riskDecisionLabel}
                 </TelemetryBadge>
+                <button
+                  type="button"
+                  onClick={handleCopyReport}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-obsidian)] px-3 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-[var(--text-secondary)] uppercase transition-colors hover:border-[var(--accent-gold)]/55 hover:text-[var(--accent-gold)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                >
+                  {copiedReport
+                    ? locale === "ms"
+                      ? "✓ Disalin"
+                      : "✓ Copied"
+                    : locale === "ms"
+                      ? "Salin JSON"
+                      : "Copy JSON"}
+                </button>
+              </div>
+            </div>
+
+            <div
+              className={`glass-3d flex items-center gap-4 rounded-xl border p-4 ${
+                riskWithinCap
+                  ? "border-[var(--status-operational)]/35"
+                  : "border-[var(--status-blocked)]/35"
+              }`}
+            >
+              <svg
+                viewBox="0 0 80 80"
+                aria-hidden="true"
+                className="h-20 w-20 shrink-0 -rotate-90"
+                fill="none"
+              >
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="32"
+                  pathLength={100}
+                  className="gauge-track"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="32"
+                  pathLength={100}
+                  className={`gauge-fill ${
+                    riskWithinCap ? "gauge-fill-safe" : "gauge-fill-danger"
+                  }`}
+                  strokeDasharray={`${riskQuotaPct} 100`}
+                />
+              </svg>
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                  {copy.riskPercentLabel}
+                </p>
+                <p className="tabular-nums mt-1 font-display text-xl font-semibold text-[var(--text-primary)]">
+                  {result.metrics.riskPercent.toFixed(2)}%
+                  <span className="ml-1 text-xs font-normal text-[var(--text-secondary)]">
+                    / ≤ {riskCap.toFixed(2)}%
+                  </span>
+                </p>
+                <p className="mt-1 font-mono text-[10px] leading-relaxed text-[var(--text-muted)]">
+                  {copy.specRiskCapLabel}
+                </p>
               </div>
             </div>
 
@@ -674,9 +766,8 @@ export function QfxRiskSimulator({
                   </dt>
                   <dd className="tabular-nums mt-1 text-[var(--text-primary)]">
                     {locale === "ms" ? "Langkah" : "Step"}{" "}
-                    {spec.lotStep.toFixed(2)} | Min{" "}
-                    {spec.minLot.toFixed(2)} | {locale === "ms" ? "Maks" : "Max"}{" "}
-                    {spec.maxLot.toFixed(2)}
+                    {spec.lotStep.toFixed(2)} | Min {spec.minLot.toFixed(2)} |{" "}
+                    {locale === "ms" ? "Maks" : "Max"} {spec.maxLot.toFixed(2)}
                   </dd>
                 </div>
                 <div className="rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/30 bg-[var(--bg-surface)]/85 px-3 py-2.5">

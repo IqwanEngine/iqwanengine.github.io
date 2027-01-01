@@ -26,7 +26,7 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
   ].filter((item): item is { label: string; href: string } => item !== null);
 
   return (
-    <footer className="relative isolate z-10 overflow-hidden border-t border-white/10 bg-[#070B14]/85 backdrop-blur-xl">
+    <footer className="relative isolate z-10 overflow-hidden border-t border-white/10 bg-[#070B14]/88 backdrop-blur-xl">
       {/* Top Specular Hairline */}
       <div
         aria-hidden="true"

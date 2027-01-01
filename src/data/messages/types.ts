@@ -149,10 +149,12 @@ export interface Messages {
       description: string;
       scopeLabel: string;
       evidenceLabel: string;
+      pillarLabel: string;
       groups: Array<{
         id: string;
         domain: string;
         scope: string;
+        capabilities: string[];
         evidence: string;
       }>;
       principlesEyebrow: string;

@@ -51,7 +51,7 @@ export function SecurityOverview({
           {/* Honest Trust Boundary Banner */}
           <div
             role="note"
-            className="relative overflow-hidden rounded-xl border border-[var(--accent-gold)]/35 bg-[var(--bg-surface)]/70 px-4 py-3.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.65)] sm:px-5 sm:py-4"
+            className="glass-3d relative overflow-hidden rounded-2xl border-[var(--accent-gold)]/35 px-4 py-3.5 sm:px-5 sm:py-4"
           >
             <div
               aria-hidden="true"
@@ -81,11 +81,14 @@ export function SecurityOverview({
           </div>
 
           {/* Human-First Security Pillars */}
-          <section className="space-y-4" aria-labelledby="security-pillars-heading">
+          <section
+            className="space-y-4"
+            aria-labelledby="security-pillars-heading"
+          >
             <div className="max-w-2xl space-y-2">
               <h2
                 id="security-pillars-heading"
-                className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl"
+                className="section-display text-[var(--text-primary)]"
               >
                 {content.hero.pillarsHeading}
               </h2>
@@ -98,7 +101,7 @@ export function SecurityOverview({
               {content.pillars.map((pillar) => (
                 <Panel
                   key={pillar.id}
-                  className="group flex h-full flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-gold)]/40 hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,0.75)]"
+                  className="glass-3d monolith-card group flex h-full flex-col rounded-2xl"
                 >
                   <PanelHeader
                     title={pillar.title}
@@ -141,7 +144,7 @@ export function SecurityOverview({
           {isFull ? (
             <>
               {/* Privacy & Retention */}
-              <Panel>
+              <Panel className="glass-3d rounded-2xl">
                 <PanelHeader
                   title={content.privacySection.eyebrow}
                   meta={
@@ -188,7 +191,7 @@ export function SecurityOverview({
               </Panel>
 
               {/* Collapsible Technical Specs */}
-              <details className="group relative overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/60 shadow-[0_18px_44px_-26px_rgba(0,0,0,0.7)]">
+              <details className="glass-3d group relative overflow-hidden rounded-2xl border-white/10">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/35 to-transparent"
@@ -280,18 +283,20 @@ export function SecurityOverview({
                               {content.cspSection.tradeoffHeading}
                             </h4>
                             <ul className="space-y-2">
-                              {content.cspSection.tradeoffPoints.map((point) => (
-                                <li
-                                  key={point}
-                                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)]"
-                                >
-                                  <span
-                                    aria-hidden="true"
-                                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-operational)]"
-                                  />
-                                  <span>{point}</span>
-                                </li>
-                              ))}
+                              {content.cspSection.tradeoffPoints.map(
+                                (point) => (
+                                  <li
+                                    key={point}
+                                    className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)]"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-operational)]"
+                                    />
+                                    <span>{point}</span>
+                                  </li>
+                                ),
+                              )}
                             </ul>
                           </div>
                         </div>
@@ -318,7 +323,9 @@ export function SecurityOverview({
                   <div className="space-y-3">
                     <div className="max-w-3xl space-y-1.5">
                       <h3 className="text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
-                        {content.headersSection.eyebrow}{" // "}{content.headersSection.title}
+                        {content.headersSection.eyebrow}
+                        {" // "}
+                        {content.headersSection.title}
                       </h3>
                       <p className="text-xs leading-relaxed text-[var(--text-muted)]">
                         {content.headersSection.note}
@@ -413,20 +420,22 @@ export function SecurityOverview({
                     </div>
 
                     <ul className="mt-3 grid gap-2.5">
-                      {content.supabaseRlsSection.requirements.map((req, idx) => (
-                        <li
-                          key={req}
-                          className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/35 px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-0.5 shrink-0 font-mono text-[11px] font-semibold text-[var(--accent-gold)]"
+                      {content.supabaseRlsSection.requirements.map(
+                        (req, idx) => (
+                          <li
+                            key={req}
+                            className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/35 px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]"
                           >
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <span>{req}</span>
-                        </li>
-                      ))}
+                            <span
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 font-mono text-[11px] font-semibold text-[var(--accent-gold)]"
+                            >
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <span>{req}</span>
+                          </li>
+                        ),
+                      )}
                     </ul>
                   </div>
 
@@ -545,7 +554,7 @@ export function SecurityOverview({
               </div>
             </>
           ) : (
-            <div className="relative overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/70 px-4 py-4 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.65)] sm:px-5">
+            <div className="glass-3d relative overflow-hidden rounded-2xl border-white/10 px-4 py-4 sm:px-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)]/35 to-transparent"
